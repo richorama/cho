@@ -513,4 +513,104 @@ theorem berryEquator_determinant_nonselection :
   rw [berryCarrierForm_trace _ _ berrySparseWeight_sum,
     berryCarrierForm_trace _ _ berryEquator_uniform_weight_sum]
 
+/-- Add the same globally defined smooth one-form to every carrier line.
+Because it is added in both charts, the clutching law is unchanged. -/
+def berryCarrierFormCentralShift (base : ℝ) (w : Fin 432 → ℝ) (cshift x y dx dy : ℝ)
+    (i : Fin 432) : ℝ :=
+  berryCarrierForm base w x y dx dy i + cshift * berryAzimuth x y dx dy / 2
+
+theorem berryCarrierFormCentralShift_overlap (w : Fin 432 → ℝ) (cshift x y z dx dy : ℝ)
+    (hs : x ^ 2 + y ^ 2 + z ^ 2 = 1) (hn : -1 < z) (hp : z < 1) (i : Fin 432) :
+    berryCarrierFormCentralShift (berryNorthForm x y z dx dy) w cshift x y dx dy i -
+      berryCarrierFormCentralShift (berrySouthForm x y z dx dy) w cshift x y dx dy i =
+        berrySparseWeight i * berryTransitionForm x y dx dy := by
+  rw [berryCarrierFormCentralShift]
+  calc
+      (berryCarrierForm (berryNorthForm x y z dx dy) w x y dx dy i +
+          cshift * berryAzimuth x y dx dy / 2) -
+          (berryCarrierForm (berrySouthForm x y z dx dy) w x y dx dy i +
+            cshift * berryAzimuth x y dx dy / 2) =
+          berryCarrierForm (berryNorthForm x y z dx dy) w x y dx dy i -
+            berryCarrierForm (berrySouthForm x y z dx dy) w x y dx dy i := by ring
+      _ = berrySparseWeight i * berryTransitionForm x y dx dy :=
+        berryCarrierForm_overlap w x y z dx dy hs hn hp i
+
+theorem berryCarrierFormCentralShift_trace (base : ℝ) (w : Fin 432 → ℝ)
+    (hw : ∑ i, w i = 1) (cshift x y dx dy : ℝ) :
+    ∑ i, berryCarrierFormCentralShift base w cshift x y dx dy i =
+      base + 432 * (cshift * berryAzimuth x y dx dy / 2) := by
+  calc
+    ∑ i, berryCarrierFormCentralShift base w cshift x y dx dy i =
+        (∑ i, berryCarrierForm base w x y dx dy i) +
+          ∑ _i : Fin 432, cshift * berryAzimuth x y dx dy / 2 := by
+            simp only [berryCarrierFormCentralShift, Finset.sum_add_distrib]
+    _ = base + 432 * (cshift * berryAzimuth x y dx dy / 2) := by
+      rw [berryCarrierForm_trace base w hw]
+      simp
+
+/-- The shift changes determinant holonomy along the equator while retaining
+the same winding-one clutching loop. -/
+def berryEquatorCentralShiftRate (w : Fin 432 → ℝ) (cshift : ℝ) (i : Fin 432) (_ : ℝ) : ℝ :=
+  -(w i + cshift) / 2
+
+theorem berryEquatorCentralShiftRate_eq_form (w : Fin 432 → ℝ) (cshift : ℝ)
+    (i : Fin 432) (t : ℝ) :
+    berryEquatorCentralShiftRate w cshift i t =
+      berryCarrierFormCentralShift
+        (berryNorthForm (Real.cos t) (-Real.sin t) 0 (-Real.sin t) (-Real.cos t))
+        w cshift (Real.cos t) (-Real.sin t) (-Real.sin t) (-Real.cos t) i := by
+  have ha :
+      berryAzimuth (Real.cos t) (-Real.sin t) (-Real.sin t) (-Real.cos t) = -1 := by
+    unfold berryAzimuth
+    nlinarith [Real.sin_sq_add_cos_sq t]
+  change -(w i + cshift) / 2 =
+    berryEquatorRate w i t +
+      cshift * berryAzimuth (Real.cos t) (-Real.sin t) (-Real.sin t) (-Real.cos t) / 2
+  rw [berryEquatorRate_eq, ha]
+  ring
+
+theorem berryEquatorCentralShiftIntegral (w : Fin 432 → ℝ) (cshift : ℝ) (i : Fin 432) :
+    -(∫ t in (0 : ℝ)..(2 * Real.pi), berryEquatorCentralShiftRate w cshift i t) =
+      Real.pi * (w i + cshift) := by
+  simp_rw [berryEquatorCentralShiftRate]
+  rw [intervalIntegral.integral_const]
+  simp
+  ring
+
+def berryEquatorCentralShiftHolonomy (w : Fin 432 → ℝ) (cshift : ℝ) :
+    Matrix (Fin 432) (Fin 432) ℂ :=
+  Matrix.diagonal fun i =>
+    (Circle.exp (-(∫ t in (0 : ℝ)..(2 * Real.pi),
+      berryEquatorCentralShiftRate w cshift i t)) : ℂ)
+
+theorem berryEquatorCentralShiftHolonomy_det (w : Fin 432 → ℝ)
+    (hw : ∑ i, w i = 1) (cshift : ℝ) :
+    (berryEquatorCentralShiftHolonomy w cshift).det =
+      Complex.exp (((Real.pi * (1 + 432 * cshift) : ℝ) : ℂ) * Complex.I) := by
+  rw [berryEquatorCentralShiftHolonomy, Matrix.det_diagonal]
+  simp only [Circle.coe_exp, berryEquatorCentralShiftIntegral, Complex.ofReal_mul]
+  rw [← Complex.exp_sum]
+  have hsum : ∑ i : Fin 432, (w i + cshift) = 1 + 432 * cshift := by
+    rw [Finset.sum_add_distrib, hw]
+    have hconst : (∑ _i : Fin 432, cshift) = 432 * cshift := by
+      rw [Finset.sum_const, Finset.card_fin, nsmul_eq_mul]
+      norm_num
+    rw [hconst]
+  simp_rw [mul_assoc, ← Finset.mul_sum, ← Finset.sum_mul, ← Complex.ofReal_sum, hsum]
+
+theorem berryEquatorCentralShift_det_switch :
+    (berryEquatorCentralShiftHolonomy berrySparseWeight 0).det = -1 ∧
+      (berryEquatorCentralShiftHolonomy berrySparseWeight (1 / 432)).det = 1 := by
+  constructor
+  · rw [berryEquatorCentralShiftHolonomy_det _ berrySparseWeight_sum]
+    have harg :
+        ((Real.pi * (1 + 432 * (0 : ℝ)) : ℝ) : ℂ) * Complex.I =
+          (Real.pi : ℂ) * Complex.I := by norm_num
+    rw [harg, Complex.exp_pi_mul_I]
+  · rw [berryEquatorCentralShiftHolonomy_det _ berrySparseWeight_sum]
+    have harg :
+        ((Real.pi * (1 + 432 * (1 / 432 : ℝ)) : ℝ) : ℂ) * Complex.I =
+          2 * (Real.pi : ℂ) * Complex.I := by norm_num; ring
+    rw [harg, Complex.exp_two_pi_mul_I]
+
 end CHO

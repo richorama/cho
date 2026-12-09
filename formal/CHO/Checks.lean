@@ -47,6 +47,7 @@ public import CHO.Spectral
 public import CHO.DiagonalSpectral
 public import CHO.SpectralCompletion
 public import CHO.WZLevel
+public import CHO.WZMatrixHolonomy
 public import Mathlib.Tactic.NormNum
 public import Mathlib.Analysis.Analytic.Uniqueness
 
@@ -2743,6 +2744,12 @@ example :
 #print axioms wzPhaseMean_abs_lower_bound
 #print axioms wzBiInvariantPhaseCost_lower_bound
 #print axioms wzBiInvariantPhaseCost_uniform_minimum
+#print axioms wzPhaseHolonomy_unitary
+#print axioms wzPhaseHolonomy_det
+#print axioms wzPhaseHolonomy_det_eq_neg_one_iff
+#print axioms wzPhaseGenerator_norm_sq
+#print axioms wzPhaseGenerator_conjugation_cost
+#print axioms wzCarrierGenerator_norm_lower_bound
 #print axioms wzSpinorOnly_meanSquare
 #print axioms wzSpinorOnlyRms_phase_lower_bound
 #print axioms wzSpinorOnlyRms_phase_minimum
@@ -2908,6 +2915,10 @@ example (v : SpinorSphere) :
 #print axioms berryCarrierForm_overlap
 #print axioms berryEquator_parallel
 #print axioms berryEquator_determinant_nonselection
+#print axioms berryCarrierFormCentralShift_overlap
+#print axioms berryCarrierFormCentralShift_trace
+#print axioms berryEquatorCentralShiftHolonomy_det
+#print axioms berryEquatorCentralShift_det_switch
 #print axioms berryEquator_sparse_rms
 #print axioms berryEquator_uniform_rms
 #print axioms berryEquator_rms_lower_bound

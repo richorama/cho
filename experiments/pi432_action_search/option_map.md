@@ -521,16 +521,22 @@ then, treat it as a viable reformulation, not a derivation or a promotion.
 give a sharper conditional construction. For `N=432` carrier phases with
 determinant holonomy `−1`, every phase lift sums to an odd multiple of `pi`.
 The normalized Hilbert--Schmidt phase length has minimum `pi/N`, attained
-when the phase is distributed equally. The Lean proof establishes the exact
-lower bound and an attaining vector for real phase lists; it does not formalize
-their identification with matrix holonomies or geodesic distance. For normalized L1 and operator-norm
-phase lengths, the minimum value is also `pi/N`, although the minimizing
-vectors need not coincide.
+when the phase is distributed equally. Lean's `CHO/WZMatrixHolonomy.lean`
+now encodes a phase lift as a diagonal matrix with determinant equal to the
+exponential of the total phase, and proves that the matrix is unitary and has
+determinant `−1` exactly when the phase sum is an odd multiple of `pi`. Its
+diagonal skew-Hermitian generator has squared Frobenius norm exactly the sum
+of squared phases, and this normalized generator cost is invariant under
+unitary conjugation. Thus the phase-list bound is also a matrix-generator norm
+bound. This does **not** establish that the norm is the shortest geodesic
+distance to a particular holonomy or formalize path length on `U(n)`. For
+normalized L1 and operator-norm phase lengths, the minimum value is also
+`pi/N`, although the minimizing vectors need not coincide.
 
-This avoids the fractional WZ-phase ambiguity: the quantity is a geodesic
-distance of the holonomy, not a divided action lift. It closes the
-**conditional scaling step** from determinant half-turn plus rank `N` to
-`pi/N`. It does not derive that the CHO carrier has rank 432, that its
+This avoids the fractional WZ-phase ambiguity at the level of a phase-lift
+norm, rather than a divided action lift. It closes the **conditional scaling
+step** from determinant half-turn plus rank `N` to `pi/N` for this generator
+cost, but not the shortest-geodesic claim. It does not derive that the CHO carrier has rank 432, that its
 determinant holonomy is `−1`, or that CHO dynamics minimizes this geodesic
 action. Those remain the bridge obligations; this is not yet a physical
 derivation of `pi/432`. The carrier bundle and connection realizing this
@@ -538,6 +544,23 @@ determinant sector must also be constructed. If its determinant line is the
 slice Berry line with `c₁=±1`, the existing `OP²` contraction obstructs
 extending that ordinary line bundle over the full target; the route would then
 be a boundary action or require an enlarged target/extra structure.
+
+### Clutching does not select the determinant half-turn
+
+Lean's `berryCarrierFormCentralShift_overlap` and
+`berryEquatorCentralShift_det_switch` in `CHO/BerryDeterminant.lean` establish
+a useful negative result at the chart-form level. Adding the same globally
+defined one-form to all 432 carrier components leaves the north/south
+clutching equation unchanged, while the modeled equatorial determinant
+holonomy is `exp(i*pi*(1 + 432*c))`: it is `−1` at `c=0` and `+1` at
+`c=1/432`. Thus the winding-one clutching loop alone does not force the
+determinant holonomy to be `−1`; an independent symmetry or dynamical
+selection rule is needed for the geodesic bridge.
+
+This is not a formal Chern-class argument, a packaged bundled smooth
+connection, or a CHO-derived selection rule. It shows that the determinant
+sector is additional connection data even with the clutching law fixed; it
+does not supply the missing physical principle.
 
 The bounded comparison adds a concrete variational advantage: the uniform
 phase's squared RMS cost is strictly below the sparse one-mode half-turn
