@@ -31,17 +31,20 @@ can still check every line here, by hand and by machine.
   This is categorically different from the *outer* triality of
   $D_4=\mathrm{Spin}(8)$, which permutes three **inequivalent** $8$-dimensional
   modules $8_v,8_s,8_c$.
-- **Theorem B (Schur rigidity).** The unique invariant mean of a rank-one
-  projector on an irreducible real $G$-module of dimension $d$ is $\tfrac1d\,I$.
+- **Theorem B (Schur rigidity).** The normalized Haar mean of a rank-one
+  orthogonal projector on an irreducible orthogonal real module of a compact
+  group $G$, of dimension $d$, is $\tfrac1d\,I$.
   $\Delta_9$ ($\dim 16$) is $\mathrm{Spin}(9)$-irreducible, giving the flat weight
   $1/16$; $\mathfrak{J}_3(\mathbb{O})$ ($\dim 27$) is **reducible** under $F_4$
-  ($27=1\oplus 26$) but **irreducible** under the cubic-norm group $E_6$, giving
-  the flat weight $1/27$. The flat $1/27$ is forced by $E_6$, not by its
-  subgroup $F_4$.
+  ($27=1\oplus 26$). The real cubic-norm group $E_6$ has scalar commutant,
+  yielding the **algebraic scalar projection** $I/27$, but is noncompact and
+  nonorthogonal: a probability-average interpretation of this projection
+  is not established.
 - **Theorem C (Freudenthal-cubic seesaw).** For the characteristic cubic
   $t^3-T_1t^2+T_2t-N_3$ of an element (coefficients the three $F_4$ invariants),
-  Vieta gives eigenvalue product $m_1m_2m_3=N_3$, hence $m_2m_3=|N_3|/m_1$: the
-  light pair's product is the cubic norm divided by the heaviest eigenvalue.
+  Vieta gives eigenvalue product $m_1m_2m_3=N_3$, hence $m_2m_3=N_3/m_1$ for
+  $m_1\ne0$, and $|m_2||m_3|=|N_3|/|m_1|$: the light pair's product is the
+  cubic norm divided by the heaviest eigenvalue, with signs retained.
 - **Theorem D (Cayley–Hamilton / degree-3 minimal identity).** Every element
   $X\in\mathfrak{J}_3(\mathbb{O})$ satisfies its own characteristic cubic,
   $X^3-T_1X^2+T_2X-N_3E=0$ (Jordan powers, $E$ the identity) — the degree-3
@@ -54,8 +57,9 @@ Every constituent fact is **classical** and is cited rather than claimed. The
 contribution is the *assembly* into four clean, decoupled, checkable statements,
 plus four observations: (A) that the frame $S_3$ being inner is exactly what
 exempts the idempotent picture from an *outer-triality* obstruction; (B) the
-crisp $F_4$-reducible / $E_6$-irreducible dichotomy that pins the flat $1/27$ to
-the cubic-norm group; (C) reading Vieta on the cubic norm as a seesaw; and (D)
+distinction between the compact $1/16$ mean and the real $E_6$ scalar
+projection $I/27$, whose probability interpretation remains open; (C) reading
+Vieta on the cubic norm as a seesaw; and (D)
 recording the *spectral* (C) and *operator* (Cayley–Hamilton) faces of the one
 characteristic cubic side by side. Each
 is backed by an executable witness ([compute/jordan_standalone_theorems.py](compute/jordan_standalone_theorems.py))
@@ -95,6 +99,30 @@ re-implement them) and adds the decoupled theorem-layer statements. "Decoupled"
 refers to the *theorems and their proofs*, not to the code: the reused helpers are
 pure linear algebra with no physical content.
 
+**Lean verification (partial).** [formal/README.md](formal/README.md) records
+kernel-checked proofs of the real factorization and Jordan eigenvalue
+correspondence used in Theorem C, and of its seesaw identity with a nonzero
+denominator and explicit sign conventions. It also records proofs of the
+scalar trace-normalization step in Theorem B (conditional on scalarity), and
+the cubic element identity of Theorem D for an explicit 27-real-coordinate
+Hermitian octonionic model. The latter includes a checked identification of
+the coordinate product with symmetrized matrix multiplication, not an assumed
+cubic identity. The general Jordan identity and fourth-power associativity
+are also proved for this model, with mathlib's `IsCommJordan` interface
+registered. A simultaneous primitive orthogonal Jordan frame, spectral
+decomposition, and multiplicity-preserving characteristic factorization are
+proved for every element, including repeated roots. The proofs do not
+establish exceptional-group representations, invariant averages, or Theorem A.
+They do establish exact cubic degree under an explicit
+nonzero coordinate-minor condition for arbitrary elements, and show that this
+condition holds after arbitrarily small perturbations in a fixed diagonal
+direction. The trace form's positive definiteness, formal reality, and the
+equivalence of Gram-determinant positivity with independence are also checked.
+In particular, the `E6` averaging hypotheses in
+Theorem B are not discharged by the normalization proof. The numerical
+witnesses below remain numerical evidence, not Lean proofs of these missing
+constructions.
+
 ---
 
 ## 2. The exceptional Jordan algebra and its symmetry groups
@@ -122,9 +150,11 @@ coefficients are the elementary symmetric functions of the (real) eigenvalues
 - $\mathrm{Spin}(9)\subset F_4$, the stabiliser of a primitive idempotent
   ($\dim 36$); the quotient $F_4/\mathrm{Spin}(9)=\mathbb{O}P^2$ is the Cayley
   projective plane (Freudenthal 1951).
-- $E_6$, the reduced structure group ($\dim 78$), the connected group preserving
-  the cubic norm $N_3$ up to scale; it acts irreducibly on the $27$ (Springer;
-  Jacobson 1971). $F_4\subset E_6$ is the subgroup additionally fixing $I$.
+- $E_6$, the real reduced structure group ($\dim 78$), preserving the cubic
+  norm $N_3$ exactly; it acts irreducibly on the real $27$ (Springer;
+  Jacobson 1971). This real form is noncompact. $F_4\subset E_6$ is the
+  subgroup additionally fixing $I$. Preservation up to scale instead
+  describes the larger structure group.
 
 A **Jordan frame** is a complete system $\{e_1,e_2,e_3\}$ of orthogonal primitive
 idempotents: $e_i\circ e_j=\delta_{ij}e_i$, $\sum_i e_i=I$, each $e_i$ primitive.
@@ -190,35 +220,58 @@ of Theorem A.
 > $\Delta_9$ ($d=16$) is $\mathrm{Spin}(9)$-irreducible, so its invariant mean is
 > $\tfrac1{16}I$; $\mathfrak{J}_3(\mathbb{O})$ ($d=27$) is **reducible** under
 > $F_4$ (the decomposition $27=1\oplus 26$ leaves the trace direction with weight
-> $\tfrac13$, so the mean is **not** flat), but is **irreducible** under $E_6$, so
-> its $E_6$-invariant mean is $\tfrac1{27}I$. Hence on the product module the
-> invariant mean is $\tfrac1{16}\cdot\tfrac1{27}=\tfrac1{432}$ per direction.
+> $\tfrac13$ for a primitive-idempotent input, so that mean is **not** flat).
+> Separately, if a trace-one endomorphism is projected onto the scalar
+> commutant, its scalar coefficient is $1/d$. This algebraic normalization
+> gives $1/27$ on the real $E_6$ carrier, but does not construct an invariant
+> probability measure there.
 
-**Proof.** The average $M=\int_G gPg^{-1}dg$ is $G$-invariant, so by Schur's lemma
-on the real irreducible $V$ it is a scalar $\lambda I$; taking traces,
+**Proof.** Since the action is orthogonal, each $gPg^{-1}$ is self-adjoint,
+and so is the average $M$. Its real eigenspaces are $G$-invariant. By
+irreducibility there is a single eigenvalue, so $M=\lambda I$; taking traces,
 $\lambda d=\operatorname{tr}P=1$, whence $\lambda=1/d$. For $\Delta_9$ this gives
 $1/16$. For $\mathfrak{J}_3(\mathbb{O})$ under $F_4$ the module is **not**
 irreducible — $I$ spans a fixed line, $27=1\oplus 26$ — so Schur does not force a
 scalar, and indeed the trace direction retains weight $1/3$ (one of three
-diagonal idempotents); the mean is not flat. Passing to the larger group $E_6$,
-which acts irreducibly on the $27$, Schur applies and the mean is $1/27$. The
-product is $1/432$. $\qquad\blacksquare$
+diagonal idempotents); the mean is not flat. The separate scalar-projection
+claim follows immediately from $\operatorname{tr}(\lambda I)=d\lambda$.
+$\qquad\blacksquare$
+
+**Correction: real $E_6$ is not a compact averaging group on this carrier.**
+In the matrix layout of Section 2, the invertible transformations
+$$
+D_s(d_1,d_2,d_3;z_1,z_2,z_3)
+ = (s^2d_1,s^{-2}d_2,d_3;s^{-1}z_1,sz_2,z_3),\qquad s>0,
+$$
+preserve the cubic norm and form an identity-connected family. But
+$D_s e_1=s^2e_1$, so $D_2$ multiplies the squared norm of $e_1$ by $16$.
+In fact no positive-definite quadratic form can be invariant under $D_2$:
+its positive value on $e_1$ would have to equal $16$ times itself.
+The determinant invariance, inverse, and metric obstruction are proved in
+[formal/CHO/CubicNormSymmetry.lean](formal/CHO/CubicNormSymmetry.lean).
+
+The Frobenius projection onto a scalar commutant still gives
+$P\mapsto(\operatorname{tr}P/27)I$ algebraically. This is not refuted by
+noncompactness. What fails is its identification here with a normalized
+compact Haar average of orthogonal pure-state projectors. Conjugation by
+$D_s$ preserves idempotency but need not preserve self-adjointness;
+congruence preserves positivity but need not preserve trace or fix $I/27$,
+even after trace normalization. Switching to the compact $E_6$ complex $27$
+requires a different carrier: it is not the same real $27$.
 
 **Witness.** [compute/jordan_standalone_theorems.py](compute/jordan_standalone_theorems.py)
 `schur_weights`: $\mathrm{Spin}(9)$ commutant $=1$ and mean diagonal $=0.0625=1/16$
 (off-diagonal $\sim 10^{-16}$); $F_4$ commutant $=2$ (reducible $1\oplus 26$),
-trace-direction weight $\approx 0.333$; $E_6$ commutant $=1$, mean diagonal
+trace-direction weight $\approx 0.333$; $E_6$ commutant $=1$, scalar-projection diagonal
 $=0.037037=1/27$ (off-diagonal $\sim 10^{-16}$), with the $E_6$ algebra closing at
-$\dim 78$. The Reynolds/Schur construction is detailed in
+$\dim 78$. The explicit dilation obstruction is also checked in
 [compute/epsilon_measure_schur.py](compute/epsilon_measure_schur.py) and
 [foundations/08_epsilon_measure_theorem.md](foundations/08_epsilon_measure_theorem.md).
 
-**The observation.** The crisp point is the **dichotomy**: the flat weight $1/27$
-is *not* a normalisation choice and is *not* available from $F_4$ — it is forced
-precisely by enlarging to the cubic-norm group $E_6$ under which the $27$ is
-irreducible. The pair $(1/16,1/27)$, and their product $1/432$, are theorems of
-Schur's lemma applied to two specific irreducibles, with the $1/27$ pinned to
-$E_6$ rather than $F_4$.
+**The observation.** The distinction is between a compact orthogonal
+probability average and an algebraic scalar projection. The number $1/27$
+survives the latter calculation, but an invariant transition measure and
+the product-measure interpretation of $1/432$ remain open.
 
 ---
 
@@ -226,7 +279,7 @@ $E_6$ rather than $F_4$.
 
 > **Theorem C.** Let $X\in\mathfrak{J}_3(\mathbb{O})$ have characteristic cubic
 > $t^3-T_1t^2+T_2t-N_3$ with eigenvalues ordered by magnitude
-> $|m_1|\ge|m_2|\ge|m_3|$. Then Vieta's relation gives
+> $|m_1|\ge|m_2|\ge|m_3|$. For $m_1\ne0$, Vieta's relation gives
 > $$
 > m_1m_2m_3=N_3,\qquad\text{hence}\qquad m_2m_3=\frac{N_3}{m_1},\quad |m_2m_3|=\frac{|N_3|}{|m_1|}.
 > $$
@@ -244,6 +297,20 @@ dominated by $m_1m_2$ when $|m_3|\ll|m_2|$, giving $m_2=O(\text{ord }q)$; then
 $m_3=N_3/(m_1m_2)=O(\text{ord }Q-q)$, valid (i.e. $|m_3|\le|m_2|$) exactly when
 $2q\le Q$. $\qquad\blacksquare$
 
+**Formal spectral bridge.** [The Lean proof](formal/CHO/Spectral.lean)
+factors the characteristic cubic into three real linear factors, including
+multiplicities. It proves that a scalar is a root exactly when it has a
+nonzero idempotent $e$ with $X\circ e=me$. This is a Jordan eigenvalue,
+not an arbitrary eigenvalue of left multiplication. For every element,
+[Lean also proves](formal/CHO/SpectralCompletion.lean) a complete orthogonal
+frame of primitive eigen-idempotents, a spectral decomposition, and a
+characteristic-polynomial factorization with those eigenvalues counted with
+multiplicity. Primitivity is established against decompositions in the full
+Albert algebra. Distinct roots use explicit polynomial projectors; repeated
+roots are covered nonconstructively by compactness, including scalar elements.
+Every trace-two idempotent is also proved to split into two orthogonal primitive
+idempotents. The order-cascade corollary remains outside the formal verification.
+
 **Witness.** [compute/jordan_standalone_theorems.py](compute/jordan_standalone_theorems.py)
 `freudenthal_seesaw` verifies the exact identity $|m_2m_3-|N_3|/m_1|/(|N_3|/m_1)\sim
 10^{-15}$ over random strongly-hierarchical elements; `order_cascade` checks the
@@ -253,7 +320,7 @@ is in [compute/generation_cascade.py](compute/generation_cascade.py). The exact
 Vieta identity is the asserted theorem; the order corollary is a leading-order
 diagnostic.
 
-**The observation.** Read structurally, $m_2m_3=|N_3|/m_1$ is a **seesaw**: fixing
+**The observation.** Read structurally, $m_2m_3=N_3/m_1$ is a **seesaw**: fixing
 the cubic norm $N_3$, making one eigenvalue large depresses the product of the
 other two. This is nothing more than Vieta on the Freudenthal cubic, but stating
 it that way makes the cubic-norm invariant $N_3$ the controlling quantity of a
@@ -303,6 +370,27 @@ by exactly the three $F_4$ invariants $(T_1,T_2,N_3)$. Recording them together
 makes explicit that the cubic norm $N_3$ controls both the eigenvalue seesaw and
 the element's own algebraic closure.
 
+**Formal proof (element identities).**
+[`Albert.cayley_hamilton`](formal/CHO/Albert.lean) proves the displayed
+element identity for every choice of the 27 real coordinates. The model's
+matrix layout and Jordan product are checked by `toMatrix_hermitian` and
+`toMatrix_jordan`; the octonion multiplication, conjugation, norm composition,
+and alternativity are explicit in [formal/CHO/Octonion.lean](formal/CHO/Octonion.lean).
+[`Albert.jordan_identity`](formal/CHO/Jordan.lean) also proves the general
+Jordan identity using a linearized cubic identity and the associative trace
+form, and derives fourth-power associativity.
+[`Albert.exact_cubic_of_diagonalMinor`](formal/CHO/JordanMinimal.lean) proves
+exact degree three for any element with a nonzero diagonal-coordinate minor.
+[`Albert.exists_small_perturbation_exact_cubic`](formal/CHO/JordanMinimal.lean)
+proves that every element can be perturbed by arbitrarily small multiples of
+`diag(0,1,2)` to satisfy this condition; only finitely many multiples fail it.
+[`Albert.trace_square_pos`](formal/CHO/TraceForm.lean) and
+`Albert.sum_squares_eq_zero` establish the positive trace form and formal
+reality; [`Albert.traceGram_pos_iff_powers_independent`](formal/CHO/TraceGram.lean)
+establishes the corresponding Gram determinant criterion. Genericity is proved
+in the explicit perturbative sense, rather than as an open-dense topology
+theorem. All-order power associativity remains unformalized.
+
 ---
 
 ## 7. Provenance and novelty (stated plainly)
@@ -318,7 +406,7 @@ the element's own algebraic closure.
 | Generic minimal (Cayley–Hamilton) identity of a cubic Jordan algebra | classical | Springer 1962; Jacobson 1968; McCrimmon 2004 |
 | **Decoupled assembly of A, B, C, D with machine witnesses** | this note | — |
 | **Obs. A:** inner frame $S_3$ exempts the picture from an outer-triality obstruction | this note | — |
-| **Obs. B:** $F_4$-reducible / $E_6$-irreducible dichotomy pins flat $1/27$ to $E_6$ | this note | — |
+| **Obs. B:** compact Schur means must be distinguished from the real $E_6$ scalar projection $I/27$ | this note, corrected | — |
 | **Obs. C:** Vieta on the cubic norm read as a seesaw | this note | — |
 | **Obs. D:** spectral (C) and operator (Cayley–Hamilton) faces of one cubic recorded together | this note | — |
 

@@ -18,7 +18,7 @@ Both point at the same reframe:
                          / (number of quantum states) ,
 
 i.e. eps0^2 is a CHERN / FLUX-PER-STATE density. The numerator pi is already
-action-selected (foundations/02_action.md). This module attacks the denominator:
+geometrically identified on a chosen slice (foundations/02_action.md). This module attacks the denominator:
 is 432 a forced GEOMETRIC state count, closing residual R3?
 
 The geometric claim under test
@@ -180,7 +180,7 @@ def main():
     n_states = dim_op2 * 27
     eps0_sq = np.pi / n_states
     print("[C] Flux-per-state assembly")
-    print("    numerator   : Berry flux pi   (action-selected, 02_action.md)")
+    print("    numerator   : chosen-slice Berry flux pi (not action-selected)")
     print(f"    denominator : dim OP^2 x dim J3(O) = {dim_op2} x 27 = {n_states}")
     print(f"    eps0^2 = pi / {n_states} = {eps0_sq:.8f}")
     print(f"    target pi/432         = {np.pi/432:.8f}")

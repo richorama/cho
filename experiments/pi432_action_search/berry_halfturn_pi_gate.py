@@ -7,9 +7,10 @@ turn embeds its own octonion table and imports nothing from compute/). PURE
 stdlib + fractions (exact) -- there are NO floating-point numbers anywhere in the
 proof: every geometric phase is the argument of an exact Gaussian-rational number.
 
-It attacks the NUMERATOR of pi/432, the partner of f4_breaking_vacuum_gate.py
-(which derived the denominator 432 = 16 x 27 from the spontaneous F4 -> Spin(9)
-breaking). The candidate coefficient is
+It attacks the candidate NUMERATOR of pi/432, alongside
+f4_breaking_vacuum_gate.py, which computes 16 Goldstone directions and a
+27-dimensional Albert algebra. Their product is 432, but the physical product
+carrier and its normalization are not derived. The candidate coefficient is
 
     pi/432 = (primitive half-turn flux  pi) x (1 / carrier 432).
 
@@ -52,27 +53,30 @@ PROVED (exact, asserted tripwires; EXIT 0 standalone and inside the sweep):
       gamma = (1/2) x 2 pi = pi. The numerator pi is therefore the geometric
       half-turn flux of the minimal transition loop on OP^2, pinned to an exact
       rational multiple (1) of pi -- not a fitted constant;
-  [D] FIRST CHERN NUMBER ONE. The two hemispheres each carry flux pi, so the
-      Berry line bundle over the transition CP^1 has total curvature flux
+  [D] BERRY LINE-BUNDLE CHERN NUMBER. The two hemispheres each carry flux pi, so
+      the Berry line bundle over the transition CP^1 has total curvature flux
       (1/2)(4 pi) = 2 pi and first Chern number c1 = 2 pi / 2 pi = 1 (exact, as a
-      rational multiple of pi). Hence the primitive WZ level is k = 1: level 0 is
-      trivial, |k| > 1 are multiples, and the minimal nonzero flux quantum is the
-      half-turn pi;
-  [E] THE PRODUCT. Combining with f4_breaking_vacuum_gate.py (carrier
-      16 x 27 = 432) the coefficient factorises as pi/432 = (half-turn pi) /
-      (16 x 27): BOTH the numerator pi (this gate, exact geometric half-turn) and
-      the denominator 432 (the breaking gate, exact representation dimensions) are
-      now derived from the carrier geometry rather than inserted.
+      rational multiple of pi). This computes the Chern number of this geometric
+      Berry bundle; it does not select which integer-level WZ term appears in a
+      physical action.
+  [E] CANDIDATE PRODUCT ARITHMETIC. The dimensions 16 and 27 multiply to 432,
+      so the candidate expression is pi/432 = pi/(16 x 27). This gate derives
+      the half-turn pi on a chosen OP^2 slice; neither the physical
+      flux-over-carrier normalization nor the external product-carrier
+      interpretation follows from this arithmetic.
 
 OPEN (unchanged; stated, not hidden):
-  * that the physical seed/WZ COUPLING equals this geometric phase divided by the
-    FULL carrier (the flux-over-carrier normalisation) is the Schur-flatness
-    input of wz_flux_normalization_gate.py, NOT re-derived here;
-  * that CHO dynamics must place exactly this oriented level-one WZ term in the
-    action is the action-origin obligation, still open (criterion (1));
+  * that the physical seed/WZ COUPLING equals this geometric phase divided by a
+    432-dimensional product carrier is not derived here; the factorization and
+    trace normalization remain separate assumptions;
+  * that CHO dynamics selects the physical WZ level and places this oriented
+    term in the action is open (criterion (1)); c1=1 of the Berry bundle alone
+    does not force the action's integer level;
   * the intrinsicness of the pi to the octonionic (non-slice) geodesic 2-spheres
-    is cited from compute/berry_pi_intrinsic_op2.py (F4-isometry argument), not
-    re-derived; this gate hardens the COMPLEX-slice computation to exactness.
+    is not established by F4 isometry alone. In particular, the slice sphere
+    contracts in OP^2 (formal/CHO/BerrySlice.lean), so its c1=1 Berry line bundle
+    cannot extend to a global line bundle over OP^2. The exact slice calculation
+    remains valid; a global WZ term needs additional structure.
 
 KILL: had the octant Bargmann invariant not had argument pi/4, or the equatorial
 4-gon not been a negative real (argument pi), or the half-solid-angle identity
@@ -250,31 +254,33 @@ def main() -> bool:
     assert 2 * arg_eq == solid_hemi, "phase != half the hemisphere solid angle"
     print("    => the minimal great-circle (half-turn) flux is EXACTLY pi")
 
-    # [D] first Chern number one ----------------------------------------------
+    # [D] Chern number of the selected Berry line bundle ----------------------
     total_flux = 2 * arg_eq            # two hemispheres, each pi  -> 2 (units of pi)
     chern = total_flux / Fr(2)         # c1 = total flux / 2 pi
     print("\n[D] Berry line bundle over the transition CP^1")
     print(f"    total curvature flux = {total_flux} * pi = (1/2)(4 pi) = 2 pi")
-    print(f"    first Chern number c1 = {chern}   (primitive WZ level k = 1)")
+    print(f"    first Chern number c1 = {chern}   (for this Berry line bundle)")
     assert total_flux == Fr(2), "full-sphere flux must be 2 pi"
     assert chern == Fr(1), "first Chern number must be 1"
 
-    # [E] the product pi/432 ---------------------------------------------------
-    carrier = 16 * 27                  # from f4_breaking_vacuum_gate.py
+    # [E] candidate product arithmetic ---------------------------------------
+    product_dim = 16 * 27              # candidate factor dimensions
     print("\n[E] The coefficient")
     print(f"    numerator   (this gate)            : pi  (half-turn, c1 = 1)")
-    print(f"    denominator (f4_breaking_vacuum)   : 16 x 27 = {carrier}")
-    print(f"    coefficient                        : pi / {carrier}")
-    assert carrier == 432, "carrier must be 432"
+    print(f"    candidate dimension product        : 16 x 27 = {product_dim}")
+    print(f"    candidate arithmetic               : pi / {product_dim}")
+    assert product_dim == 432, "16 x 27 must be 432"
 
     # [V] verdict --------------------------------------------------------------
     print("\n[V] Sandbox verdict")
     print("    coherent projectors are exact J3(O) primitives   : PASS")
     print("    octant phase = pi/4 = 1/2 solid angle (exact)     : PASS")
     print("    half-turn flux = pi exactly (negative-real sign)  : PASS")
-    print("    first Chern number c1 = 1 (primitive level)       : PASS")
-    print("    numerator pi derived; pi/432 = pi/(16 x 27)       : numerator DERIVED")
-    print("    flux-over-carrier normalisation + CHO action      : OPEN")
+    print("    Berry line-bundle first Chern number c1 = 1       : PASS")
+    print("    extension of this line bundle over all of OP^2    : OBSTRUCTED")
+    print("    (slice sphere contracts in OP^2; see formal/CHO/BerrySlice.lean)")
+    print("    candidate arithmetic pi/432 = pi/(16 x 27)       : PASS")
+    print("    physical carrier, WZ level, and normalization     : OPEN")
     print("=" * 78)
     return True
 

@@ -1,10 +1,11 @@
 """Flux-normalization uniqueness gate -- what forces the 1/432 in Phi = pi/432.
 
-SCOPE (diagnostic / exploratory, QUARANTINED). The companion gates fixed the two
-factors of the seed coupling:
+SCOPE (diagnostic / exploratory, QUARANTINED). For the selected Jordan/Peirce
+carrier, companion gates identify the candidate pieces of the seed coupling:
 
     numerator   pi   -- exact Berry half-turn        (berry_halfturn_pi_gate.py)
-    denominator 432  -- exact F4 -> Spin(9) breaking  (f4_breaking_vacuum_gate.py)
+    denominator 432  -- dim(Delta_9) * dim(J3(O))
+                         (F4/Spin(9) Peirce geometry)
 
 What was never analysed is the *division*: why is the coupling the flux divided by
 the FULL carrier dimension 432, and not by some other normalisation? The existing
@@ -43,8 +44,11 @@ PROVED (exact, asserted; standalone EXIT 0; full sweep PASS):
   [E] Phi = pi * (1/432); 16 Schur-forced, 27 (hence 432) tracial/democracy-forced.
 
 OPEN: that CHO dynamics SELECTS the democratic (tracial / maximally-mixed) trace
-over the other 5 parameters of Spin(9)-invariant normalisations. This gate pins the
-residual freedom in the *value* down to exactly that ONE named principle.
+over the other 5 parameters of Spin(9)-invariant normalisations. This gate is
+conditional on the `Delta_9 x J3(O)` carrier and does not establish that this
+carrier is selected over alternatives such as a dimension-matched `Spin(9) x G2`
+representation. It pins the trace-normalisation freedom for the chosen carrier
+to exactly that ONE named principle, not the physical carrier-selection problem.
 
 KILL: had Delta_9's commutant not been 1 (16 not Schur-forced) or had J3(O)'s
 commutant been 1 (27 already forced by invariance, making democracy unnecessary),
@@ -223,9 +227,9 @@ def main() -> bool:
     weight = Fr(1, CARRIER_DIM)
     print("\n[E] The coefficient")
     print(f"    half-turn flux (berry_halfturn)      : pi")
-    print(f"    carrier 16 x 27 (f4_breaking_vacuum) : {CARRIER_DIM}")
-    print(f"    unique tracial normalisation         : 1/{CARRIER_DIM}")
-    print(f"    Phi = pi * {weight}  (16 Schur-forced; 27 democracy-forced)")
+    print(f"    assumed carrier dimension 16 x 27    : {CARRIER_DIM}")
+    print(f"    trace weight if democracy is chosen  : 1/{CARRIER_DIM}")
+    print(f"    conditional Phi = pi * {weight} (16 Schur; 27 tracial)")
     assert weight == Fr(1, 432)
     assert SPIN9_SPINOR_DIM * J3O_DIM == 432
 
@@ -233,7 +237,8 @@ def main() -> bool:
     print("    commutators span traceless (unique trace Tr/n)    : PASS")
     print("    Delta_9 irreducible (commutant 1) => 1/16 Schur    : PASS")
     print("    J3(O) reducible (commutant 6) => 1/27 needs democ. : PASS")
-    print("    value pi/432 has no free continuous parameter      : given democracy")
+    print("    value pi/432 has no free continuous parameter      : given carrier + democracy")
+    print("    physical carrier and democracy selected by CHO     : OPEN")
     print("    CHO dynamics selects the democratic trace          : OPEN")
     print("=" * 78)
     return True

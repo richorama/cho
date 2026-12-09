@@ -4,6 +4,13 @@ This is the working map after the probation closeout. It separates what has been
 tried from what remains plausible. The goal is to avoid repeating dead routes
 while keeping enough lateral freedom to find the actual action.
 
+The Berry half-turn discussed below is a result on a chosen complex `CP1`
+slice, not a global `OP2` Berry term. The slice contracts inside `OP2`, so its
+`c1 = ±1` Berry line bundle cannot extend to a line bundle on `OP2`. Lean
+checks the contraction; the Chern-class implication is not formalized. WZ
+level, product carrier, measure normalization and their physical selection
+remain open even where older probe summaries describe conditional candidates.
+
 ## Already Tried And Ruled Out As Direct Solutions
 
 1. Finite spectral-action heat-kernel coefficient `a4/a2`.
@@ -60,7 +67,13 @@ Best hope: derive the `16 x 27` carrier as quantized orbit data and the bare `pi
 as minimal transition flux, while the same moment map supplies an `F4`-breaking
 Hamiltonian whose eigenvalues are not hand-inserted.
 
-Entry probe: `moment_map_orbit_quantization.py`.
+The direct `OP^2` Hamiltonian route is now ruled out: `OP^2 = F4/Spin(9)` has
+no `Spin(9)`-fixed covector in `f4*`, so an equivariant moment map would be zero.
+The surviving question is whether a larger symplectic carrier/reduction derives
+the product orbit and its level, rather than choosing them.
+
+Entry probes: `moment_map_orbit_quantization.py` and
+`moment_map_op2_obstruction.py`.
 
 ### 2. WZ / Anomaly / Inflow
 
@@ -115,38 +128,25 @@ half-turn `pi`, and Schur normalization gives `pi/432`. This kills the continuou
 coefficient but does not derive the oriented WZ term, the carrier, or the choice
 of primitive level from CHO dynamics.
 
-`uniqueness_gate.py` sharpens the carrier side, reframing existence as
-uniqueness. It does not produce 432 again; it measures how much freedom survives
-the Schur-flat requirement. Exact divisor arithmetic shows: (i) 432 has nine
-nontrivial factor pairs and at least three are CHO-meaningful (e.g. `16*27`,
-`18*24`, `6*72`), so naive integer numerology is non-unique and KILLED; but
-(ii) among the divisors of 432, only `16` and `27` are dimensions of irreducible
-modules of the CHO structure-group chain, so `(16, 27)` is the UNIQUE
-two-irreducible-factor carrier. This is a genuine conditional rigidity. It is
-conditional on three named knobs the gate does not derive: the two-factor
-ansatz, E6-vs-F4 normalization of the `27` (under F4 it splits `1 + 26`, weight
-`1/3` not `1/27`), and primitive WZ level one. KILL: any inequivalent CHO-
-consistent `(carrier, group, level)` that also gives `pi/432` would make it a
-genuine free knob.
+`uniqueness_gate.py` finds a unique **dimension split** in its declared catalog:
+`16*27`. It does not choose the acting groups or carrier geometry. In particular,
+`G2` has a distinct real irreducible 27, `Sym^2_0(R^7)`, with the same Schur
+factor as the E6 27, though it is not the Albert Jordan module. `SO(16)` also
+has a real irreducible 16-dimensional vector representation. Thus
+`Spin(9) × G2` is an explicit competing product representation with the same
+dimension and Schur weight, but not the same Jordan geometry. F4's action on
+`J3(O)` instead splits `1 + 26`, so it does not give a flat `1/27` average.
+Likewise, WZ filling-independence allows every integer level including zero;
+`|k|=1` is the primitive nonzero choice, not a result of integrality.
 
-`multi_factor_carrier_gate.py` attacks the first of those three knobs -- the
-two-factor ansatz. It enumerates every multiplicative decomposition of 432 into
-irreducible-module dimensions and finds FIVE (one `k=2`: `16*27`; two `k=3`:
-`3*9*16`, `6*8*9`; two `k=4`: `3*3*3*16`, `3*3*6*8`). So two factors are NOT
-forced by irreducibility alone, and knob (1) is real. But of the five, the
-exceptional Jordan factor `27=J3(O)` appears in exactly ONE -- the carrier
-`16*27`; every other decomposition avoids the `27` or shatters it into `3*3*3`,
-whose tensor cube is SU(3)-reducible (`10+8+8+1`) and therefore cannot carry the
-flat `1/27` Schur weight that fixes the `1/432`. Hence requiring the `27` to
-enter as the E6-irreducible `J3(O)` (knob 2) ALREADY forces the two-factor shape
-(knob 1): the two knobs collapse into one structural requirement about how the
-`27` enters. A supporting exact fact points the same way -- the F4 alternative
-dimension `26` does not divide 432 at all, so no multiplicative carrier can use
-it. Net effect: the three named residual knobs reduce to two independent ones
-(how the `27` enters; the WZ level). Diagnostic only; it sharpens the rigidity
-and moves no Bayes credit. KILL: any inequivalent `k>=3` carrier built from
-irreducible factors that ALSO contained the irreducible `27` would keep knob (1)
-independent and break the collapse.
+`multi_factor_carrier_gate.py` finds five factorizations into catalogued
+irreducible dimensions, so two factors are not forced by irreducibility alone.
+Once the E6/J3(O) 27-dimensional factor is assumed, `(16,27)` is the only
+dimension decomposition containing it. These are conditional arithmetic
+constraints, not a derivation of the carrier, group, or level. The exact negative
+is that dimension and Schur data alone cannot distinguish the G2 27 from the
+Jordan 27 or select a nonzero primitive WZ level. A CHO-derived Jordan carrier
+and action-level selection would be needed to separate these alternatives.
 
 `unified_boundary_wz_jordan_action.py` now provides that single effective action
 candidate at the sandbox level. It is F4-covariant because the ordered boundary
@@ -155,33 +155,35 @@ through boundary data. It still remains below theorem status because the boundar
 free-energy action itself has not been derived from full CHO dynamics.
 
 `boundary_variation_gate.py` attacks the first missing input. On `OP2 x OP2`, the
-endpoint-overlap functional `B(P,Q)=Tr(P o Q)` has gradient descent to `B=0`, so
-it variationally forces an orthogonal primitive endpoint pair and hence a Jordan
-frame completion. This removes the need to impose orthogonality by hand. It does
-not derive the ordering: `B(P,Q)=B(Q,P)`, so the WZ orientation remains the live
-boundary-data gap.
+endpoint-overlap functional `B(P,Q)=Tr(P o Q)` descends toward zero in sampled
+trials; this is not a proof of global flow convergence. Lean proves that zero is
+a global minimum and is equivalent to Jordan orthogonality for idempotents, and
+that trace-one endpoints at zero complete to a primitive Jordan frame. It does
+not derive the ordering: `B(P,Q)=B(Q,P)`, so the boundary-data gap remains open.
 
 `boundary_metric_origin_gate.py` narrows the origin of that overlap term. It
 checks that `Tr(P o Q)` is the rank-one transition probability, equals
 `cos^2(theta/2)` on the boundary `CP1`, and is preserved by `F4`; therefore it is
-the canonical invariant two-point contrast on `OP2`. This still does not derive
-the boundary action coefficient or explain why CHO dynamics chooses the linear
-monotone, but it removes the sense that the overlap cost is an arbitrary scalar.
+the canonical invariant two-point contrast on `OP2`. Lean now checks its exact
+transition-projector formula and endpoint range in the Albert model. This still
+does not derive the boundary action coefficient or explain why CHO dynamics
+chooses the linear monotone, but it removes the sense that the overlap cost is
+an arbitrary scalar.
 
 `oriented_wz_boundary_gate.py` narrows that gap. It distinguishes the oriented WZ
 action `+pi(1-cos theta)` from the reversed action `-pi(1-cos theta)`. At the
 great-circle half-turn the unit holonomies coincide because `exp(i*pi)=exp(-i*pi)`,
-so the orientation cannot be read from U(1) alone; it must be carried by the
-oriented WZ chain/action. Conditional on that oriented boundary, grade order is
-fixed as `(0,1,2)` and reverses to `(2,1,0)` under boundary reversal. The remaining
-frontier is deriving this oriented boundary term from the CHO action.
+and the two real action values differ by the allowed `2*pi` filling shift.
+Their signs alone do not supply a filling-independent ordering. The code assigns
+grades to the already ordered frame; deriving this ordering and the boundary
+term from the CHO action remain open.
 
 `wz_chain_origin_gate.py` narrows the WZ origin. The primitive Berry/WZ curvature
 on the transition `CP1` has full-sphere action `2*pi`, hence first Chern number
 `1`; level one is the primitive nontrivial integral WZ chain, level zero is
-trivial, and higher levels are multiples. This connects orientation and
-integrality, but the microscopic CHO action still has to supply this boundary
-chain.
+trivial, and higher levels are multiples. This connects curvature and
+integrality, but ordering remains open and the microscopic CHO action still
+has to supply this boundary chain.
 
 `action_origin_unification_gate.py` is the current anti-treadmill check. It
 assembles the overlap boundary term, oriented WZ term, integer level, Schur
@@ -267,21 +269,19 @@ exactly the 16-dimensional Peirce-1/2 spinor (`= dim F4/Spin(9) = dim OP^2`), wi
 exactly on the rank-one idempotents (the `OP^2` vacuum manifold) and is strictly
 positive off them (`1/8` on a rank-two point, `4/27` on the maximally mixed
 state), so the vacuum is selected by an invariant potential and is flat along
-precisely the 16 Goldstone directions. The two intrinsic numbers of the vacuum,
-16 Goldstones and `27 = dim J3(O)`, multiply to the carrier `432`, so the
-denominator of `pi/432` is the breaking data rather than an inserted integer.
-This lifts criterion (2) from "spontaneous in principle / S3 shadow" to an
-explicit F4 -> Spin(9) vacuum on the real Lie algebra; what stays open is the
-`pi` numerator (Berry/WZ half-turn) and the WZ level one, i.e. criterion (3)'s
-value. Diagnostic only; moves no Bayes credit. KILL: had the stabiliser not been
+precisely the 16 Goldstone directions. The 16 Goldstone and 27 Albert dimensions
+multiply to 432, but this does not derive an external tensor-product carrier or
+its `1/432` measure. This lifts criterion (2) from "spontaneous in principle /
+S3 shadow" to an explicit F4 -> Spin(9) vacuum on the real Lie algebra; the
+physical carrier and its normalization remain open. Diagnostic only; moves no
+Bayes credit. KILL: had the stabiliser not been
 36-dimensional, or the Goldstone image not been exactly the 16-dim spinor, or the
 invariant potential not vanished precisely on the rank-one idempotents, the
 spontaneous F4 -> Spin(9) breaking with one generation of Goldstones would be
 false and this route would die.
 
-`berry_halfturn_pi_gate.py` is the numerator partner of the breaking gate. The
-breaking gate fixed the denominator `432 = 16 x 27`; this gate derives the `pi`
-numerator, exactly and without floating point. On the `OP^2` vacuum manifold the
+`berry_halfturn_pi_gate.py` derives the geometric `pi` half-turn, exactly and
+without floating point. On the `OP^2` vacuum manifold the
 minimal transition two-sphere is the `CP^1` of rank-one idempotents built from a
 complex 2-plane. Five of its points (`|0>,|+>,|+i>,|->,|-i>`) have
 Gaussian-rational projectors, verified here to be genuine primitive idempotents of
@@ -292,42 +292,39 @@ argument of a Gaussian-rational Bargmann product. The octant geodesic triangle
 gives `<0|+><+|+i><+i|0> = 1+i`, argument exactly `pi/4` = half the `pi/2` octant
 solid angle (so the half-solid-angle law is an output, not an assumption); the
 equatorial great circle gives `(1+i)^4 = -4`, argument exactly `pi` with loop
-holonomy `exp(i pi) = -1` (the SU(2) double-cover sign flip), so the minimal
-half-turn flux is exactly `pi` and the Berry line bundle has first Chern number
-`c1 = 1` (primitive WZ level one). This hardens the prior float computations
+holonomy `exp(i pi) = -1` (the SU(2) double-cover sign flip), so the geometric
+half-turn flux is exactly `pi` and the chosen Berry line bundle has first Chern
+number `c1 = 1`. This hardens the prior float computations
 (`compute/berry_pi_intrinsic_op2.py`, `wz_chain_origin_gate.py`, which assume the
 `pi(1-cos theta)` law and check it numerically) into an exact statement on the
-carrier's own idempotents. Net: `pi/432 = (half-turn pi)/(16 x 27)` now has both
-factors derived from the carrier geometry, advancing criterion (3) -- the
-numerator is a forced geometric invariant rather than physical input. What stays
-open is the flux-over-carrier normalisation (why the coupling is flux divided by
-the full carrier; the Schur-flatness input of `wz_flux_normalization_gate.py`)
-and that CHO dynamics must place exactly this oriented level-one WZ term in the
-action (criterion (1)). Diagnostic only; moves no Bayes credit. KILL: had the
+carrier's own idempotents. The half-turn `pi` is a geometric result and
+`16 x 27 = 432` is candidate dimension arithmetic; it does not follow that the
+physical coefficient is their quotient. The product-carrier identification,
+flux-over-carrier normalisation, and physical WZ integer level remain open.
+Diagnostic only; moves no Bayes credit. KILL: had the
 octant Bargmann invariant not had argument `pi/4`, or the equatorial 4-gon not
 been a negative real (argument `pi`), or the half-solid-angle identity failed at
 these exact points, the "numerator = geometric half-turn" identification would be
-false and the `pi` side of the route would die.
+false and the geometric-half-turn result would fail. The Chern number alone
+does not select the integer WZ level in the physical action.
 
-`flux_normalization_uniqueness_gate.py` closes the last input on the *value* of
-`pi/432`: the division itself. The numerator `pi` (berry_halfturn) and the
-denominator `432 = 16 x 27` (f4_breaking_vacuum) were both derived, but why the
-coupling is flux divided by the FULL carrier was only declared -- a single "Schur
-weight" in `wz_flux_normalization_gate.py`. This gate proves the split exactly.
-The unique-trace theorem -- the commutators in `M_n` span the codimension-one
-traceless subspace, verified `n = 2..6` -- makes `Tr/n` the unique normalised
-tracial functional, so on the carrier algebra `M_432` the democratic weight
-`1/432` (the maximally-mixed carrier state) is forced by traciality. Symmetry
-alone gives strictly less: `Delta_9` is irreducible under `Spin(9)` (commutant
+`flux_normalization_uniqueness_gate.py` studies trace normalization conditional
+on the selected `Delta_9 x J3(O)` carrier. The unique-trace theorem -- the
+commutators in `M_n` span the codimension-one traceless subspace, verified
+`n = 2..6` -- makes `Tr/n` the unique normalised tracial functional, so on the
+assumed carrier algebra `M_432` the democratic weight `1/432` is forced by
+traciality. It does not derive that carrier from CHO dynamics or rule out
+dimension-matched alternatives such as `Spin(9) x G2`.
+Symmetry alone gives strictly less: `Delta_9` is irreducible under `Spin(9)` (commutant
 exactly 1), so the `1/16` IS Schur-forced; but `J3(O)` is reducible (commutant
 exactly `6 = 2^2 + 1^2 + 1^2`, two invariant vectors `E11` and `E22+E33`, i.e.
 `27 = 1 + 1 + 9 + 16`), so the `1/27` is NOT -- the Spin(9)-invariant
 normalisations form a 5-parameter family and the democratic `Tr/27` is singled
-out only as the unique tracial one. Net: criterion (3)'s value has no remaining
-free continuous parameter once democracy (= traciality = maximal entropy = the
-uniform carrier state) is adopted; the residual is the SELECTION of that
-principle by CHO dynamics, shared with criterion (1). Diagnostic only; moves no
-Bayes credit. KILL: had `Delta_9`'s commutant not been 1, or `J3(O)`'s commutant
+out only as the unique tracial one. Thus the trace weight has no remaining
+continuous parameter if democracy (= traciality = maximal entropy = the uniform
+carrier state) is adopted for this carrier. The physical carrier and selection
+of that principle by CHO dynamics remain open. Diagnostic only; moves no Bayes
+credit. KILL: had `Delta_9`'s commutant not been 1, or `J3(O)`'s commutant
 been 1, the clean "16 = Schur, 27 = democracy" split would be false.
 
 `free_energy_unification_gate.py` collapses the two open "principle" postulates
@@ -480,6 +477,327 @@ product/doubled-triple shape under-determined. OPEN: the explicit off-diagonal `
 order-one with a concrete real structure -- the genuine criterion (1) realisation
 theorem; this gate proves the doubling necessary, it does not construct the
 operator.
+
+## Bounded Action Go/No-Go (2026-12-04)
+
+`action_go_no_go.py` turns the current candidate's promotion conditions into a
+bounded gate. It separates the filling-independent bare integer-level phase
+from the candidate's actual use of a carrier-divided real half-turn lift:
+changing the filling shifts the proposed `pi/432` density by `2*pi/432`, and
+exponentiating the WZ action after division by 432 likewise fails at level one.
+Therefore the present lift/division is a **no-go as a filling-independent
+observable**. This does not rule out a separately defined invariant observable
+or an enlarged target.
+
+The other conditions remain explicit: integrality does not select nonzero
+primitive level one; the action does not select the `16 x 27` carrier or the
+democratic `1/27` trace; and opposite half-turn phases do not select an ordered
+frame. The Gibbs calculation yields the seed only after its flux and entropy
+functional are supplied. Resume this candidate only if a filling-independent
+observable is specified and these choices are derived without insertion.
+The gate is diagnostic, quarantined, and moves no Bayes credit.
+
+## Filling-Independent Holonomy Candidate (2026-12-04)
+
+`holonomy_distance_observable.py` tests a distinct observable rather than
+dividing the WZ action. For an assumed rank-432 holonomy with one eigenphase
+`pi` and the rest zero, the normalized mean absolute eigenphase is exactly
+`pi/432`; it is conjugation-invariant and depends on the holonomy, not a disk
+filling. This avoids the previous filling-lift failure for that specified
+observable.
+
+It does **not** close the physical bridge. The candidate assumes the rank-432
+carrier and its holonomy representation, and symmetry/filling-independence do
+not select the mean-absolute-phase metric: normalized Hilbert--Schmidt phase
+and operator norm are also conjugation-invariant but give different values.
+The next decisive requirement is an independent CHO action or measurement
+principle that selects this observable and derives its carrier holonomy. Until
+then, treat it as a viable reformulation, not a derivation or a promotion.
+
+## Determinant-Sector Geodesic Bridge (2026-12-04)
+
+`holonomy_geodesic_action.py` and Lean's
+`wzCarrierMeanSquare_phase_lower_bound`/`wzCarrierMeanSquare_phase_minimum`
+give a sharper conditional construction. For `N=432` carrier phases with
+determinant holonomy `−1`, every phase lift sums to an odd multiple of `pi`.
+The normalized Hilbert--Schmidt phase length has minimum `pi/N`, attained
+when the phase is distributed equally. The Lean proof establishes the exact
+lower bound and an attaining vector for real phase lists; it does not formalize
+their identification with matrix holonomies or geodesic distance. For normalized L1 and operator-norm
+phase lengths, the minimum value is also `pi/N`, although the minimizing
+vectors need not coincide.
+
+This avoids the fractional WZ-phase ambiguity: the quantity is a geodesic
+distance of the holonomy, not a divided action lift. It closes the
+**conditional scaling step** from determinant half-turn plus rank `N` to
+`pi/N`. It does not derive that the CHO carrier has rank 432, that its
+determinant holonomy is `−1`, or that CHO dynamics minimizes this geodesic
+action. Those remain the bridge obligations; this is not yet a physical
+derivation of `pi/432`. The carrier bundle and connection realizing this
+determinant sector must also be constructed. If its determinant line is the
+slice Berry line with `c₁=±1`, the existing `OP²` contraction obstructs
+extending that ordinary line bundle over the full target; the route would then
+be a boundary action or require an enlarged target/extra structure.
+
+For factorized `16 × 27` holonomy, Lean now verifies
+`det(A ⊗ B) = det(A)^27 det(B)^16`: a determinant `−1` on the 27-factor
+alone cancels, whereas one on the 16-factor survives. A global scalar `−1`
+on the full even-dimensional carrier also has determinant `+1`. Lean proves
+that a continuous real-orthogonal family on a connected space cannot change
+determinant sign and that complexifying determinant-one real factors preserves
+the product determinant. Thus a connection whose holonomy is in those
+connected real-orthogonal representations cannot realize the proposed
+determinant sector. This restriction does not exclude other complex
+connections, non-factorized structures, or extra boundary data.
+
+There is a further distinction between reaching the determinant sector and
+reaching its unrestricted minimum. For 16 phase angles with odd-`pi` total,
+repeated identically across the 27 modes (the phase model for `A ⊗ I` with
+`det(A) = −1`), Lean proves the normalized RMS phase is at least `pi/16`
+and that this bound is attained. It is therefore 27 times the unrestricted
+`pi/432` minimum. This theorem concerns repeated real phase lists; the link
+to unitary eigenvalues is not formalized. Complex phases on both factors are
+not covered by the spinor-only restriction.
+
+Lean also proves that the unit-winding Berry transition admits no continuous
+closed `n`th root for any `n > 1`, including 27 and 432, regardless of the
+initial root phase. A globally defined uniform fractional phase therefore
+cannot be obtained by rooting this transition. Local roots, different Berry
+data, and other carrier constructions remain possible.
+
+The determinant connection alone does not select the minimum:
+`formal/CHO/BerryDeterminant.lean` checks a trace-free deformation of the
+diagonal connection on the Berry line plus 431 trivial lines. The unchanged
+determinant connection yields determinant `−1` on the same equator for both
+the sparse and central holonomies, but their principal-phase RMS costs are
+`pi/sqrt(432)` and `pi/432`. Central holonomy on this particular loop does
+not require a global phase root. This is a counterexample to selection from
+determinant data alone, not a CHO-derived carrier or action.
+
+The global Yang–Mills test in `formal/CHO/BerryYangMills.lean` sharpens this
+nonselection result for this explicit family. The split summands keep normalized
+fluxes `(1,0,…,0)`, and the energy is
+`pi + (4*pi/3) Σᵢ(wᵢ-sᵢ)²`; it is uniquely minimized by the sparse connection.
+The uniform-equator representative costs `pi + (4*pi/3)(431/432)`, despite
+minimizing the equatorial RMS phase. Thus this natural global action selects
+against the candidate `pi/432` representative in the tested family. This is
+not a no-go for other actions, all connections, or CHO dynamics.
+
+`formal/CHO/BerryYangMillsBounds.lean` extends the lower bound to arbitrary
+continuous axisymmetric diagonal profiles with the same linewise fluxes.
+For central equatorial holonomy `exp(i*pi/432)`, it proves
+`E > pi*(1+431/432)`, even allowing all integer phase branches; sparse
+energy is `pi`. Continuity prevents the unequal hemisphere means from
+both saturating their square bounds. The holonomy-to-hemisphere-integral
+identity is assumed. A Lean-checked infinitely differentiable sigmoid family
+preserves those constraints and approaches the bound, so it is an unattained
+infimum in both the smooth and continuous profile classes. The profiles are
+realized by explicit smooth north/south chart-form expressions with the
+Berry overlap law. The north chart's clockwise equatorial matrix transport
+equation has a unique identity-based solution with holonomy
+`exp(i*pi/432) I` and determinant `-1`, including for profiles arbitrarily
+near the bound. An explicit unitary equatorial gauge is the winding-one
+carrier transition and intertwines the north/south matrix transport
+equations; an explicit south solution has the same holonomy. The smooth
+deformation preserves the chart-form trace pointwise and its profile trace
+is constant. Lean now constructs a topological Berry line bundle and its
+rank-432 direct sum, with unit Bloch eigenframes and the actual winding-one
+matrix transition on the equator; the line bundle has no continuous
+nowhere-zero section. In the clockwise orientation its reverse transition
+matches the chart-transport gauge. A base-preserving homeomorphism identifies
+the line with the Bloch projector eigenvectors, fiberwise complex-linearly and
+norm-preservingly; it also identifies the Albert slice's complex-corner
+eigenvectors after reversing `y`. The actual unitary carrier transition
+satisfies the matrix gauge equation throughout the overlap, intertwining the
+chart transport equations along differentiable overlap paths. Their exterior
+derivatives on sphere tangents agree with the central curvature profile,
+including at the covered poles; the diagonal commutator vanishes and the
+pointwise squared Frobenius norm is the area factor squared times the sum of
+profile squares. Explicit oriented orthonormal latitude frames give a
+longitude-independent curvature density whose latitude–longitude integral
+equals the near-bound profile energy, with central holonomy for the same
+parameter. A smooth structure, bundled connection, identification of this
+coordinate integral with global sphere energy, and bundle transport remain open.
+The later loop and local-transport theorems include off-diagonal matrices:
+Lean proves `E >= pi` and the **strict** central bound
+`E > pi*(1+431/432)` under the stated loop, transport, variation and
+regularity hypotheses, without geodesic-lift assumptions. Continuity of
+frame speed excludes equality, including for off-diagonal curvature. The
+strict result also follows for regular cut-rectangle data with nonzero
+loop winding and pole conditions. Explicit regular rectangle matrix
+transports now realize winding one, the central midpoint and energies
+arbitrarily close to the strict bound, making it an unattained infimum for
+that rectangle class even with off-diagonal competitors. The explicit
+witnesses have unequal curvature norms at the longitude edges, so no
+unitary seam gauge can glue them into sphere connections. This does not
+exclude different sphere-compatible near-bound families, and the hypotheses
+are not derived for arbitrary smooth sphere connections. The rank-432 Bloch clutching loop has winding one;
+two arbitrary chart factors extending over independent simply connected domains
+preserve it. Lean constructs unitary meridian transport for continuous
+skew-adjoint matrix coefficients and proves uniqueness, concatenation, gauge
+covariance and a two-chart factorization. A sharp integral stability estimate
+gives joint continuity of the transport family for jointly continuous
+coefficients on a compact parameter set and closed interval. With jointly
+continuous longitude derivatives of the coefficients, Lean proves interior
+longitude differentiability, the mixed transport equation and the local
+holonomy–curvature variation formula. With regular coefficient data on an
+extended longitude rectangle, it derives endpoint velocity continuity and
+the integration conditions needed for both bounds. A polar-angle formulation
+now transfers both bounds to the weighted angular integral without requiring
+the singular `u`-coordinate meridian coefficient to extend continuously.
+For a differentiable ambient matrix one-form it derives the polar-coordinate
+derivatives and the `sin θ` curvature pullback including its commutator. From
+regular angular coefficients it constructs the transport and derives the
+longitude and mixed derivatives and integration conditions for the strict
+central bound. An explicit smooth polar cut eigenframe realizes a continuous
+nowhere-zero Berry-bundle frame, constant at both poles. Its right-to-left
+frame seam has winding `-1`, while the inverse rank-432 coordinate seam has
+winding `+1`. Its explicit angular gauge is unitary and differentiable; a
+unitary transport square with angular coefficients obeying the gauge-change
+equation has endpoint determinant winding `+1`. For that general coefficient
+theorem, the connection equation and regularity remain assumptions. For compatible regular angular coefficients,
+Lean constructs the transport and winding-one loop and proves the strict
+central bound without a separate winding hypothesis. A sparse noncentral
+angular regression satisfies the same coefficient and seam conditions and
+has coordinate energy `pi`. Lean derives its coefficients from the Bloch
+projector acting on derivatives in the explicit cut eigenframe, with 431
+trivial factors. The rank-432 ambient frame is orthonormal. Any skew-adjoint
+carrier matrix is the compression of a skew-adjoint ambient matrix at a
+point. The frame and lifted smooth skew carrier families are smooth in polar
+coordinates. The explicit lifts of seam-related carrier values agree across
+the seam; full longitude equivariance makes the lifts periodic, but matching
+seam values alone does not establish derivative matching. Ambient perturbations with matching seam values obey the
+full non-Abelian meridian and longitude connection gauge equations, including
+off-diagonal terms; skew perturbations give skew coefficients. This does not
+yet give a global smooth ambient representation or a bundled smooth connection.
+Indeed, `sin θ` is smooth in polar coordinates, periodic in longitude and
+zero at both poles, yet Lean proves it has no differentiable ambient
+extension at the north pole: on a smooth meridian through the pole it becomes
+`sin |t|`.
+Any ambient alternating curvature form evaluated in the oriented polar frame
+has longitude-independent pole values; the north and south frame orientations
+have opposite signs.
+The smooth bundled connection, coefficient and midpoint hypotheses and the
+global energy identification remain unproved for arbitrary sphere
+connections. A supplied two-chart
+transport factorization with a nonzero-winding transition supplies the
+holonomy-loop winding. An explicit sparse cut-rectangle regression has the
+winding-one Bloch endpoint loop and energy exactly `pi`; it is not a
+construction of a smooth sphere bundle connection.
+Nonzero winding requires a seam, rather than a single periodic frame with
+equal seam coefficients. Lean now constructs the continuous transport square
+and proves that a compatible based seam gauge and the normalized endpoint
+holonomy have the same determinant winding; only one-sided gauge derivatives
+are needed. A nonzero-winding seam gauge therefore supplies the topological
+hypothesis for both regular energy bounds. The based seam and holonomy loops,
+gauge-change equation and regular rectangle coefficients are still supplied
+in the general coefficient theorem.
+A cut-sphere Stokes theorem and Jacobi's determinant derivative
+relate non-Abelian curvature trace flux to seam determinant winding. Lean
+constructs the determinant phase, rather than assuming it, for a `C¹` unitary
+seam gauge on the closed interval, including one-sided endpoint derivatives,
+under explicit field, gauge-change and pole assumptions. With a supplied
+two-chart transport factorization and compatible seam gauge, Lean proves
+that seam and normalized clutching windings agree, and that normalized trace
+flux equals this winding under the additional flux hypotheses. No separate
+periodic deformation is needed. A sparse cut-rectangle regression checks
+unit flux for the winding-one Bloch transition.
+
+A standard-geometric loop argument in `NEXT_PHASE_PLAN.md` applies the bounds
+to arbitrary smooth unitary connections with Chern number one, but Lean does
+not yet derive the chart and pole-gauge data, transport factorization or
+regular rectangle hypotheses from an arbitrary smooth connection, derive
+its connection gauge-change equation, derive the required clutching
+factorization, or identify the winding with the topological Chern class.
+Equality of windings does not identify the loops themselves.
+In particular, Lean checks that the smooth exact form `dx` has a meridian
+coefficient with no continuous extension to the poles in `u = cos θ`;
+smoothness of a connection in a sphere frame alone is insufficient for the
+old `u`-coordinate hypotheses. The new polar-angle formulation avoids that
+specific requirement and derives its local curvature formula for an ambient
+one-form, but its global chart and seam hypotheses still need a geometric derivation.
+Lean now constructs the Euclidean sphere measure, proves its cone formula and
+total mass `4π`, and verifies the polar formula for constant densities.
+The three-dimensional spherical map has Jacobian `r² sin θ`, is injective on
+the standard open chart, and covers the sphere modulo a null set. Lean now
+proves that round area is the pushforward of `sin θ`-weighted angular
+measure, including the shift to longitude `0..2π`. It transfers the strict
+central bound to the sphere integral of a continuous density when that
+density matches the supplied polar curvature norm and the existing loop,
+transport, variation and regularity hypotheses hold. Deriving these
+hypotheses and the density matching for an arbitrary smooth bundled
+connection remains open. For the smooth central profiles, Lean identifies a
+continuous sphere density with the squared chart-curvature norms on the two
+hemispheres, and proves its sphere integral approaches the threshold. This
+does not yet assemble those charts into a bundled connection or establish
+global sharpness.
+More generally, Lean now constructs a continuous global density for any
+continuous ambient alternating matrix two-form projected to the
+Berry-plus-trivial carrier, and proves its sphere integral equals the polar
+integral of its full compressed norm. Compatible regular polar data and a
+central midpoint imply the strict bound for that density when their
+curvature equation uses the ambient two-form's compression. The continuity
+and density match of that compression are proved; deriving the connection
+curvature equation and regular data from arbitrary bundled connections is
+still open. An explicit continuous ambient alternating two-form family
+compresses to the central curvature profiles and has sphere energies
+approaching the threshold. A later projected-connection construction
+realizes the same compressed profile and energy, without claiming equality
+of the full ambient two-forms.
+Lean has now constructed a global alternating projected curvature form
+from the carrier projector and a differentiable skew ambient one-form.
+It proves continuity under ambient continuity assumptions, identifies the
+polar curvature equation, and derives the coefficient skewness, pole and
+seam conditions. With regular polar coefficients, Lean constructs unitary
+transport; if its midpoint is central, the strict bound follows for its
+sphere energy. A nonzero off-diagonal example checks the normal term's
+sign. This step assumes coefficient regularity and does not identify
+the transport with bundled holonomy.
+For globally smooth skew ambient one-forms, Lean now derives the polar
+coefficient regularity rather than assuming it. The constructed transport
+and its strict conditional energy bound therefore apply directly to that
+ambient class; the bundled comparison is described below.
+The ambient regularity theorem now assumes `ContDiff ℝ ∞` (genuine `C∞`),
+not `ContDiff ℝ ⊤` (analytic in this mathlib version); a non-analytic smooth
+connection checks the distinction. Lean also extends smooth ambient fields
+from a neighborhood of the sphere, converts carrier-skew tangent
+compressions to a global skew lift, and proves that projected curvature and
+energy are independent of the chosen lift. Compatible local ambient
+representatives now suffice: a smooth partition of unity glues them even
+when their full ambient values differ. Smooth carrier-frame one-forms have
+smooth ambient lifts that preserve compression and skewness and agree under
+tensorial unitary frame changes. Lean now constructs actual smooth north and south Cartesian
+carrier frames, proves their projector and unitary overlap, and derives the
+conditional bound from skew local one-forms obeying that overlap. Smooth
+stereographic chart one-forms now extend to ambient directions by tangent
+projection and pullback; their overlap law need only hold on tangent vectors.
+The projected reference connection satisfies the inhomogeneous Berry overlap
+law. Every smooth unitary connection in the two-chart model has a smooth
+ambient realization, and Lean identifies its chart curvature, round energy,
+and meridian ODE with the projected ones. The strict bound therefore
+holds in the chart model conditional on the two-meridian holonomy.
+Lean also constructs a globally smooth skew ambient deformation whose
+projected curvature has the central profile and energy approaching the
+threshold strictly from above.
+Its clockwise equatorial transport has central holonomy after the actual
+cut-frame seam is included. This establishes realizability in the projected
+ambient model. The cyclic rotation in `BerryCentralRotation.lean` preserves
+the energy and gives exactly the target holonomy on the two-meridian loop
+of the strict bound. Thus `π(1+431/432)` is the unattained infimum in the
+smooth unitary two-chart model. Lean now proves that smooth unitary
+mathlib covariant derivatives yield connections in that model, including
+the local `d + A` formula and the full overlap law. The curvature
+commutator of the bundled derivative gives the same round-area energy,
+and bundled parallel lifts give the same two-meridian holonomy. Thus
+the strict bound also holds for smooth unitary bundled derivatives.
+`BerryBundledRealization.lean` realizes every smooth unitary chart connection
+as a smooth unitary mathlib bundled derivative with the same coefficients.
+The near-threshold family therefore has the same energies and exact
+holonomy in the bundled model, where `π(1+431/432)` is also the unattained
+infimum.
+The sparse matrix-curvature
+witness has energy `pi`, but is not itself a general connection construction.
+Neither the carrier nor the Yang–Mills action is derived from CHO.
 
 ## Graduation Rule
 

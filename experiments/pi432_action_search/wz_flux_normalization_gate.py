@@ -9,12 +9,17 @@ It does not discover a new number; it states the exact conditional derivation:
 
 The hard theorem is still to show that the CHO/Jordan action really normalizes
 the WZ term by the full `Delta_9 x J3(O)` carrier, rather than by a chosen trace.
+The displayed half-flux is a chosen real action lift, not a filling-independent
+number: another filling shifts it by 2*pi. Dividing the WZ action itself by
+432 before exponentiating also changes the quantization condition. This does
+not rule out a separately defined filling-independent observable.
 """
 
 from __future__ import annotations
 
 from dataclasses import dataclass
 from fractions import Fraction
+import cmath
 from math import pi
 
 
@@ -71,6 +76,10 @@ def main() -> bool:
     print("  This is a conditional normalization gate. To graduate, the action must")
     print("  show that the WZ term is averaged over the full Delta_9 x J3(O) carrier")
     print("  by necessity, not by a trace convention chosen after the fact.")
+    print("  A real half-flux lift changes by 2*pi under a filling change.")
+    print("  If the WZ action itself is divided by 432 before exponentiating,")
+    print("  filling independence requires k divisible by 432, not merely integral.")
+    print("  A separately defined observable may evade this specific obstruction.")
 
     print("\n[V] Sandbox verdict")
     print("  Phi = pi/432 from WZ/Schur inputs : CONDITIONALLY DERIVED")
@@ -80,6 +89,12 @@ def main() -> bool:
     assert CARRIER_DIM == 432
     assert SCHUR_WEIGHT == Fraction(1, 432)
     assert PHI > 0.0
+    for level in (1, 432):
+        unnormalized = cmath.exp(2j * pi * level)
+        normalized = cmath.exp(2j * pi * level / CARRIER_DIM)
+        assert abs(unnormalized - 1) < 1e-12
+        assert (abs(normalized - 1) < 1e-12) == (level % CARRIER_DIM == 0)
+    assert (pi / CARRIER_DIM) != (-pi / CARRIER_DIM)
     return True
 
 

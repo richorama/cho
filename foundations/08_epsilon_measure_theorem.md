@@ -67,14 +67,33 @@ A_Weyl x J3(O), with no extra density, stabilizer volume, orbit multiplicity,
 or continuous parameter.
 ```
 
-**Status of H4 (narrowed, not closed).** Several Phase-2 witnesses have peeled the H4 hypothesis down to a single residual:
+**Status of H4 (corrected): normalization remains open for the real `E6` factor.**
+The previous claim that Schur closed normalization was too strong.
 
-- *Normalization* is closed by Schur: [compute/epsilon_measure_schur.py](../compute/epsilon_measure_schur.py) proves the flat `1/16` and `1/27` weights are forced by `Spin(9)`- and `E6`-irreducibility, not chosen.
-- *Separability / minimal multiplicity* are removed by [compute/epsilon_product_irreducible.py](../compute/epsilon_product_irreducible.py): `Delta_9 (x) J3(O)` is irreducible under the factor-wise group `Spin(9) x E6`, so by Schur every spurion (separable or entangled) averages to `I_432/432`. Assumption P collapses to one clause, "factor-wise `Spin(9) x E6` invariance".
-- *The product itself* is reframed by [compute/epsilon_symplectic_volume.py](../compute/epsilon_symplectic_volume.py): `16` and `27` are the Bohr-Sommerfeld / Borel-Weil counts of single coadjoint orbits, and quantization is multiplicative over a direct-product group, so `432 = 16 x 27` is the Liouville volume of one product orbit -- the factorization is an orbit-method theorem given a product symmetry, not an extra assumption (caveat: `OP^2 = F4/Spin(9)` is itself non-symplectic; the carriers are orbits in `so(9)^*`, `e6^*`).
-- *The choice of split* is removed by [compute/epsilon_factor_forcedness.py](../compute/epsilon_factor_forcedness.py): of the ten factorizations of `432`, only `16 x 27` has both factors independently derived, and `432` is a fundamental rep of no single simple group -- so a product realization is forced.
+- The compact orthogonal `Spin(9)` average on the spinor still gives `I_16/16`.
+- The real cubic-norm action on `J3(O)` contains the dilation
+  `(d1,d2,d3;z1,z2,z3) -> (s^2*d1,d2/s^2,d3;z1/s,s*z2,z3)`.
+  It preserves the cubic norm but admits no invariant positive-definite
+  quadratic metric. The determinant invariance, inverse, and metric obstruction
+  are checked in [formal/CHO/CubicNormSymmetry.lean](../formal/CHO/CubicNormSymmetry.lean).
+- [compute/epsilon_measure_schur.py](../compute/epsilon_measure_schur.py)
+  computes a Frobenius projection onto the commutant. When that commutant is
+  scalar, the result is algebraically `I_27/27`; it is not thereby a normalized
+  Haar/probability average for the real `E6` action. The script now reports
+  this distinction and the explicit projector/density obstruction.
+- The product calculations in `epsilon_phase_space_product` and
+  `epsilon_product_irreducible` retain their algebraic scalar-projection
+  content, including independence from separability. They do not remove the
+  missing probability-measure hypothesis.
+- The coadjoint-orbit and factorization counts remain conditional structural
+  diagnostics. Compact `E6`'s complex `27` must not silently replace the real
+  Albert carrier; a real-form/carrier identification and a measure are still needed.
 
-What remains is the sharpened residual: **derive from the CHO action which two coadjoint orbits (the `Spin(9)`-spinor and the `E6`-minimal) the triality-breaking transition quantizes.** That is the single open seam; the normalization, separability, factorization-as-theorem, and choice-of-split sub-questions are discharged above.
+Thus there is not just a single orbit-selection residual: **construct the
+transition measure in a specified representation category, and derive its
+carrier and normalization from the CHO action.** The arithmetic `1/(16*27)`
+is unchanged, but the earlier claim that its probability normalization was
+already discharged is withdrawn. No automatic Bayes-credit change is made.
 
 A complete proof should define:
 

@@ -3,8 +3,9 @@
 This probe attacks residual knob (1) that `uniqueness_gate.py` named but did NOT
 remove.  That gate proved:
 
-    among the DIVISORS of 432, only {16, 27} are irreducible-module dimensions,
-    so (16, 27) is the UNIQUE *two*-irreducible-factor carrier of eps0^2 = pi/432.
+    among factor PAIRS of 432, only (16, 27) has both entries in the declared
+    irreducible-module dimension catalog. Other divisors (3, 6, 8, 9, 36) are
+    irreducible-module dimensions individually.
 
 But it flagged, honestly, that the result is conditional on a *two-factor ansatz*:
 "why a tensor of exactly TWO irreducibles?"  If the carrier were allowed three or
@@ -26,39 +27,31 @@ What this gate establishes (exact integer arithmetic)
       one with k=2, two with k=3, two with k=4 (none with k=1 or k>=5).
   [B] So "exactly two factors" is NOT forced by irreducibility alone: there are
       genuine 3- and 4-factor carriers (e.g. 3*9*16 and 6*8*9). Knob (1) is REAL.
-  [C] BUT the exceptional Jordan factor 27 = J3(O) is RIGIDLY two-factor: of all
-      five decompositions, 27 appears in exactly ONE -- the carrier (16, 27).
-      Every other decomposition either avoids 27 or shatters it into 3*3*3.
-      (The spinor 16, by contrast, is flexible: it sits in three of the five.)
-      Hence requiring J3(O) to enter AS the irreducible 27 forces two factors.
+  [C] BUT if the carrier is already required to contain the Jordan module
+      J3(O) as an irreducible 27, that dimension occurs in exactly ONE of the
+      five decompositions: (16, 27). This is a conditional dimension result,
+      not a choice of group or a derivation of the Jordan carrier.
   [D] Why the dim-27 look-alike is not Schur-equivalent: 3 (x) 3 (x) 3 has the
       right dimension (27) but is REDUCIBLE as an SU(3) module,
           3 (x) 3 (x) 3 = 10 (+) 8 (+) 8 (+) 1   (Fulton-Harris),
       so Schur's lemma gives BLOCK weights (1/10, 1/8, 1/8, 1) on it, never the
       flat 1/27 that the irreducible 27 carries (Theorem B). The flat-1/27 weight
-      -- the very thing that fixes the 1/432 of eps0^2 -- singles out the
-      irreducible 27 over its tensor-cube look-alike.
-  [E] Consequence: knob (1) is NOT independent. Requiring "the 27 is the
-      E6-irreducible J3(O)" (knob 2) AUTOMATICALLY forces the two-factor carrier
-      (knob 1). A supporting exact fact points the same way: the F4 alternative
-      dimension 26 does not even divide 432 (432 / 26 is not an integer), so no
-      multiplicative carrier of 432 can be built from the F4-irreducible 26 --
-      only the E6 reading (27) can. The uniqueness gate's THREE named residual
-      knobs therefore collapse to TWO independent structural choices.
+      -- the very thing that fixes the 1/432 of eps0^2 -- rules out this
+      reducible tensor-cube look-alike, but does not choose among irreducible
+      27-dimensional modules such as E6's and G2's.
+  [E] Conditional consequence: once the carrier is specified to contain the
+      E6/J3(O) 27, the two-factor shape follows arithmetically. This does not
+      derive why CHO must use that module: G2 has a distinct real irreducible 27
+      (Sym^2_0(R^7)) with the same dimension and Schur weight, but without the
+      Albert Jordan structure. F4's 27 instead splits 1+26, and 26 does not
+      divide 432. The group/carrier identity remains open.
 
 Honest scope / what this does NOT do
 ------------------------------------
-This sharpens the rigidity; it does not manufacture a positive.  It does NOT
-derive that the carrier must contain J3(O) (that identification is Theorem B's
-domain = knob 2), nor does it select the WZ level (knob 3), nor derive pi/432
-from a CHO action.  So it moves NO Bayes credit and does NOT flip the scoreboard;
-it only shows the residual freedom in the pi/432 denominator is smaller, and more
-structurally concentrated, than the uniqueness gate left it: two knobs, not three,
-and both are facts about how the 27 enters, not free integers.
-
-KILL: if some inequivalent k>=3 carrier built from irreducible factors ALSO
-contained the irreducible 27 (so 27 were not rigidly two-factor), knob (1) would
-survive as independent and this collapse would be false.
+This sharpens a conditional dimension result; it does not manufacture a positive.
+It does NOT derive that the carrier is J3(O), select E6 rather than another
+group acting irreducibly in dimension 27, select the WZ level, or derive pi/432
+from a CHO action. It moves NO Bayes credit and does NOT flip the scoreboard.
 
 Quarantined: imports only the irrep table from uniqueness_gate (same sandbox),
 nothing from the core model, moves no Bayes credit. No scipy / no numpy. Pure
@@ -149,15 +142,15 @@ def main() -> bool:
     print(f"  => NO: {len(multi_factor)} carriers with 3+ irreducible factors exist,")
     print(f"     so 'exactly two factors' is a genuine ansatz (knob 1 is real).")
 
-    # ---- [C] the 27 is rigidly two-factor --------------------------------
+    # ---- [C] the J3(O) 27 dimension occurs in one decomposition -----------
     contain_27 = sorted(d for d in decomps if JORDAN_DIM in d)
     contain_16 = sorted(d for d in decomps if SPINOR_DIM in d)
-    print("\n[C] But the exceptional Jordan factor 27 = J3(O) is RIGIDLY two-factor")
+    print("\n[C] If J3(O) is already required as an irreducible 27")
     print(f"  decompositions containing the irreducible 27 : {contain_27}")
     print(f"  decompositions containing the spinor 16 ..... : {contain_16}")
-    print(f"  => 27 occurs in exactly {len(contain_27)} decomposition (the carrier); "
+    print(f"  => the dimension 27 occurs in {len(contain_27)} decomposition; "
           f"16 occurs in {len(contain_16)}.")
-    print(f"  Requiring J3(O) to enter AS the irreducible 27 => the carrier is (16, 27).")
+    print("  The unique such factorization is (16, 27), conditional on selecting J3(O).")
 
     # ---- [D] the dim-27 look-alike is reducible --------------------------
     cube_sum = sum(SU3_CUBE_BRANCHING)
@@ -167,24 +160,21 @@ def main() -> bool:
     print(f"  irreducible 27 -> flat Schur weight 1/27 (Theorem B).")
     print(f"  reducible 3^(x)3 -> block weights {tuple(f'1/{b}' for b in SU3_CUBE_BRANCHING)}, "
           f"never a single 1/27.")
-    print(f"  The flat 1/27 (which fixes the 1/432) singles out the irreducible 27.")
+    print("  The flat 1/27 rules out this reducible cube, but not other irrep 27s.")
 
-    # ---- [E] the knob collapse -------------------------------------------
+    # ---- [E] group-origin ambiguity --------------------------------------
     f4_divides = (TARGET % F4_FUNDAMENTAL == 0)
-    print("\n[E] Consequence: knob (1) collapses into knob (2)")
-    print(f"  'the 27 is the E6-irreducible J3(O)' (knob 2) ALREADY forces two factors (knob 1).")
+    print("\n[E] Group/carrier identity is not fixed by dimension or irreducibility")
+    print("  G2 has a distinct real irreducible 27 = Sym^2_0(R^7), not the Albert module.")
     print(f"  Supporting exact fact: the F4 alternative dim 26 divides 432? {f4_divides} "
           f"(432/26 = {TARGET / F4_FUNDAMENTAL:.3f}).")
-    print(f"  So no multiplicative carrier of 432 can use the F4-irreducible 26; only E6's 27.")
-    print(f"  => the uniqueness gate's THREE residual knobs reduce to TWO independent ones:")
-    print(f"     (2') the 27 enters as the E6-irreducible J3(O)  [now also forces the two-factor shape],")
-    print(f"     (3)  the WZ flux sits at the primitive level one (wz_level_integrality_gate.py).")
+    print("  The E6/J3(O) identity must be derived; F4's reducible 1+26 is distinct.")
 
     # ---- [V] verdict ------------------------------------------------------
     print("\n[V] Sandbox verdict")
     print("  two-factor forced by irreducibility alone : NO (5 carriers; k=2,3,4)")
-    print("  two-factor forced GIVEN '27 irreducible'  : YES (27 is rigidly two-factor)")
-    print("  net effect on the pi/432 residual freedom : 3 named knobs -> 2 (knob 1 in knob 2)")
+    print("  two-factor given J3(O) as a factor        : YES (dimension arithmetic)")
+    print("  group/carrier identity from dimensions    : NOT selected (G2 also has an irrep 27)")
     print("  pi/432 forced from CHO dynamics           : still OPEN (no dynamics derived here)")
     print("=" * 78)
 
@@ -195,12 +185,12 @@ def main() -> bool:
     assert len(decomps) == 5
     assert {k: len(v) for k, v in by_k.items()} == {2: 1, 3: 2, 4: 2}
     assert 1 not in by_k and not any(k >= 5 for k in by_k)
-    # [B] k=2 unique carrier, but 3+ factor carriers also exist (knob 1 real)
+    # [B] k=2 unique dimension decomposition, but 3+ factor decompositions exist
     assert two_factor == [(16, 27)]
     assert (3, 9, 16) in decomps and (6, 8, 9) in decomps
     assert (3, 3, 3, 16) in decomps and (3, 3, 6, 8) in decomps
     assert len(multi_factor) == 4
-    # [C] the irreducible 27 is rigidly two-factor; the 16 is not
+    # [C] the J3(O) dimension occurs in only the two-factor decomposition
     assert contain_27 == [(16, 27)]
     assert len(contain_16) == 3
     # every decomposition has the SAME flat weight 1/432 (dim identity), so the
@@ -209,7 +199,8 @@ def main() -> bool:
     # [D] the dim-27 look-alike really is reducible into >1 block, none of dim 27
     assert cube_sum == JORDAN_DIM
     assert len(SU3_CUBE_BRANCHING) > 1 and JORDAN_DIM not in SU3_CUBE_BRANCHING
-    # [E] the F4 reading cannot even multiplicatively reach 432
+    assert "G2" in IRREP_DIMS[JORDAN_DIM]
+    # [E] the F4 26 reading cannot even multiplicatively reach 432
     assert TARGET % F4_FUNDAMENTAL != 0
     return ok
 

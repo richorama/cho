@@ -7,7 +7,8 @@ action-stationarity gates:
 
 1. Does the fixed vacuum collapse the Fano transition class to one stabilizer
    orbit?
-2. Does the written-down free action select the great-circle holonomy theta=pi?
+2. Does the chosen equator have the slice Berry phase theta=pi, and does the
+   proposed full action make it stationary?
 3. Is the trace space still uniquely A_Weyl x J3(O) (16 x 27)?
 
 If all three pass, the remaining seam is a single named gap: the physical ray
@@ -20,38 +21,40 @@ Run:
 
 from __future__ import annotations
 
-from action_derivation import derive_theta_from_action
+from action_derivation import audit_berry_action_candidate
 from spurion_bridge import derive_trace_space, derive_vacuum_orbit
 
 
 def main() -> bool:
     vacuum = derive_vacuum_orbit()
-    action = derive_theta_from_action()
+    action = audit_berry_action_candidate()
     trace_selected, _trace_candidates = derive_trace_space()
 
     print("=" * 78)
     print("  F0 TRANSITION-RAY CONSISTENCY GATE")
-    print("  Vacuum orbit + free action + trace space: do they select one ray?")
+    print("  Vacuum orbit + slice phase + trace space: are they consistent?")
     print("=" * 78)
     print()
     print(f"  vacuum stabilizer selects one orbit : {vacuum.transition_is_single_orbit}")
-    print(f"  action-selected theta is pi         : {action.theta_is_pi}")
-    print(f"  action-selected great circle        : {action.geodesic_selected}")
+    print(f"  chosen slice phase is pi            : {action.slice_phase_is_pi}")
+    print(f"  equator is a kinetic geodesic       : {action.kinetic_term_selects_geodesic}")
+    print(f"  full action variation               : {action.full_action_variation:.8f}")
+    print(f"  full action stationary              : {action.full_action_stationary}")
     print(f"  unique trace space                  : {trace_selected.is_selected}")
     print(f"  trace space dimension               : {trace_selected.dim}")
     print()
 
     all_pass = bool(
         vacuum.transition_is_single_orbit
-        and action.theta_is_pi
-        and action.geodesic_selected
+        and action.slice_phase_is_pi
+        and action.kinetic_term_selects_geodesic
         and trace_selected.is_selected
     )
 
     if all_pass:
-        print("  PASS: the ray representative is consistent across orbit, holonomy,")
-        print("  and trace-space checks.")
-        print("  Residual seam: derive that representative directly from CHO dynamics.")
+        print("  PASS: vacuum orbit, slice holonomy, and trace-space checks are")
+        print("  geometrically consistent. The full candidate action does not select")
+        print("  this loop; derive the physical action from CHO dynamics.")
         return True
 
     print("  FAIL: at least one consistency check did not pass.")

@@ -32,11 +32,14 @@ These survive even if the physics program never closes. See
   triality on the inequivalent `8v, 8s, 8c`, so a Distler–Garibaldi mirror
   obstruction **cannot be posed** — the count-and-chirality route to `N_gen = 3`
   is obstruction-free.
-- **Theorem B — Schur weights.** Schur's lemma forces the flat weights `1/16`
-  (`Spin(9)` on `Δ9`) and `1/27` (`E6` on the `27`; `F4` alone leaves it reducible
-  `1 + 26`), product **`1/432`**.
+- **Theorem B — compact Schur weight and algebraic projection.** The compact
+  orthogonal `Spin(9)` average gives `1/16`. The real `E6` scalar commutant
+  gives the algebraic projection `I_27/27`, not a constructed probability
+  average: cubic-preserving dilations admit no invariant positive metric.
+  The measure interpretation of **`1/432` remains open**.
 - **Theorem C — Freudenthal seesaw.** Vieta on the Freudenthal cubic norm gives the
-  exact relation `m2·m3 = |N3|/m1`.
+  exact signed relation `m2·m3 = N3/m1` for `m1 != 0`, and the magnitude relation
+  `|m2|·|m3| = |N3|/|m1|`.
 - **Theorem D — Cayley–Hamilton.** The degree-3 identity on `J3(O)` underwrites the
   cubic/rank structure used above.
 - **Gauge sector (borrowed but rigorous).** The `C⊗H⊗O` one-generation gauge and
@@ -50,9 +53,11 @@ These survive even if the physics program never closes. See
 
 ## What is NOT proved (open bridges)
 
-- **The `pi/432` measure (F0).** `pi`, `16`, `27` are geometrically triangulated and
-  the flat weights are Schur-forced, but no `F4`-breaking action has been written
-  down that *selects* the normalized-trace measure. This is the Bayes-factor hinge.
+- **The `pi/432` measure (F0).** `pi`, `16`, `27` are geometrically triangulated,
+  but the real `E6` probability-average interpretation of `1/27` is not
+  established, and no `F4`-breaking action selects the normalized transition
+  measure. This is the Bayes-factor hinge; the audit does not automatically
+  change the credit policy.
 - **Yukawa magnitudes / mass spectrum (A3).** A flavour-diagonal element still
   returns only its seeded diagonal; no operator yet produces a hierarchy from
   first principles.

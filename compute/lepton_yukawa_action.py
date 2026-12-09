@@ -1,5 +1,5 @@
 """
-Item 2 — ONE action, ONE Yukawa operator, end-to-end (charged leptons).
+Item 2 — Conditional charged-lepton Yukawa candidate.
 =======================================================================
 
 Context (roadmap item 2, YUKAWA_BRIDGE.md, foundations/02_action.md)
@@ -8,22 +8,24 @@ The critical-evaluation roadmap names this the line between *framework* and
 *theory*: "write down ONE action and derive ONE Yukawa operator from it,
 end-to-end; pick the smallest closable unit (charged leptons)." Until now the
 charged-lepton ingredients were DERIVED but SCATTERED across modules, and the
-first-generation shape factor 1/(4*pi) was only *identified* as a sphere measure
-(epsilon_mixing_coefficients.py, ledger M11), never *forced*.
+first-generation shape factor 1/(4*pi) was *identified* as a sphere measure
+(epsilon_mixing_coefficients.py, ledger M11); its physical use remains open.
 
-This module assembles the single charged-lepton Yukawa operator from ONE object —
-the two-level transition Bloch sphere S^2 = CP^1 on which the candidate action
-S[gamma] of foundations/02_action.md lives — and shows every factor of the lepton
-spectrum traces to that one action's geometry:
+This module assembles a conditional charged-lepton Yukawa candidate using a chosen
+two-level transition sphere S^2 = CP^1. The proposed candidate action on this sphere
+does not select the half-turn: its Berry term has a nonzero first variation there.
+The numerical spectrum below is therefore conditional on the supplied geometric
+knob, continuous-sphere average, Fock trace, and rank-one cascade:
 
     Y_l  (eigenvalues, normalised to m_tau)
         gen-3 (tau) : 1                              (the trace / normalization)
         gen-2 (mu)  : N_F * eps0^2                   (Fock trace x geometric knob)
         gen-1 (e)   : k_l * (N_F * eps0^2)^2         (2nd-order, sphere-averaged)
 
-with, ALL computed (not typed):
+with several inputs and conditional factors:
 
-  * eps0^2 = pi/432              the single forced geometric knob (the eps program);
+  * eps0^2 = pi/432              the candidate geometric knob; its action-level
+                                 derivation and physical measure remain open;
   * N_F = Tr I_Fock = 2^3 = 8    the lepton 2nd-gen coefficient, REUSED as a number-
                                  operator trace on the octonionic Fock module
                                  Lambda^*(C^3) (epsilon_channel_coefficients.py, M3);
@@ -31,29 +33,26 @@ with, ALL computed (not typed):
                                  T_break = theta|tau><tau| lifts exactly ONE level at
                                  first order, so the first generation cannot appear
                                  before SECOND order (spurion_perturbation.py FACT 1);
-  * k_l = 1/(4*pi)               THE NEW STEP. This is the total solid angle of the
-                                 SAME Bloch sphere whose hemisphere (2*pi) gives the
-                                 Berry phase theta = pi of the action's Wess-Zumino
-                                 term. It is FORCED, not chosen, because the
-                                 SU(2)-invariant (uniform / Haar) average of the
+  * k_l = 1/(4*pi)               the normalization of the uniform average on the
+                                 chosen sphere. The SU(2)-invariant (uniform / Haar)
+                                 average of the
                                  rank-one transition projector over that sphere is
                                        (1/4pi) Int_{S^2} dOmega |gamma><gamma| = I_2 / 2,
                                  i.e. Schur's lemma on the irreducible 2-level module
-                                 (the SAME mechanism that forces 1/16 and 1/27 in
+                                 (the SAME mechanism that yields 1/16 and 1/27 in
                                  epsilon_measure_schur.py), and the spherical-average
                                  normalization is 1 / (total solid angle) = 1/(4*pi).
 
-So ONE sphere supplies BOTH the pi (hemisphere solid angle, half -> Berry) AND the
-1/(4*pi) (inverse total solid angle, the 2nd-order channel's invariant-average
-normalization). The lepton Yukawa is then a single Hermitian operator whose
-spectrum is read off the action's geometry end-to-end.
+The chosen sphere supplies both the slice phase pi and the invariant-average
+normalization 1/(4*pi). This does not derive that CHO dynamics selects this
+sphere or average, or that the proposed action produces the Yukawa operator.
 
 What this closes vs leaves open (honest)
 -----------------------------------------
-CLOSES: the charged-lepton Yukawa now exists as ONE operator built from ONE
-action, with the 8 (Fock trace) and the cascade square (rank-one bottleneck)
-derived and 1/(4*pi) FORCED as the same-sphere invariant-average normalization
-(upgraded from "identified" to "forced"). The tau:mu:e spectrum is reproduced at
+CONDITIONAL: the charged-lepton Yukawa candidate is one operator built using the
+chosen transition sphere, with the 8 (Fock trace) and cascade square (rank-one
+bottleneck) reused and 1/(4*pi) fixed as the assumed sphere's invariant-average
+normalization. The tau:mu:e spectrum is reproduced at
 the documented accuracy (mu -2.2%, e -6.3%, the known first-generation outlier).
 
 LEAVES OPEN (NOT faked, do NOT overclaim): (1) WHY the lepton first-generation
@@ -94,7 +93,7 @@ FLAT_TOL = 1e-9     # Schur flatness of the invariant average
 
 
 # --------------------------------------------------------------------------
-# The action's two-level transition Bloch sphere  S^2 = CP^1.
+# The chosen two-level transition Bloch sphere  S^2 = CP^1.
 # A history is a closed ray gamma(t) on this sphere (foundations/02_action.md).
 # --------------------------------------------------------------------------
 def qubit_ray(theta: float, phi: float) -> np.ndarray:
@@ -198,8 +197,8 @@ def rank_one_first_order_count(dim: int = 8, eps: float = 1e-3, trials: int = 24
 # Assemble the SINGLE charged-lepton Yukawa operator.
 # --------------------------------------------------------------------------
 def lepton_yukawa_operator(fock_trace: int, k_l: float) -> np.ndarray:
-    """The single Hermitian charged-lepton Yukawa Y_l on the 3-generation line,
-    normalised to m_tau. Every coefficient is supplied by the action geometry:
+    """A conditional Hermitian charged-lepton Yukawa candidate, normalized to
+    m_tau. Its coefficients are supplied by the stated geometric assumptions:
 
         lambda_tau = 1
         lambda_mu  = fock_trace * eps0^2                  (1st order)
@@ -228,20 +227,20 @@ def spectrum_table(Y: np.ndarray):
 # --------------------------------------------------------------------------
 def main() -> bool:
     print("=" * 78)
-    print("  ITEM 2 — ONE ACTION, ONE YUKAWA OPERATOR (CHARGED LEPTONS)")
+    print("  ITEM 2 — CONDITIONAL CHARGED-LEPTON YUKAWA CANDIDATE")
     print("=" * 78)
-    print("  The single charged-lepton Yukawa assembled from ONE object: the")
-    print("  two-level transition Bloch sphere S^2 the action S[gamma] lives on.")
+    print("  Candidate operator built using the chosen two-level transition sphere.")
+    print("  Its physical selection and CHO action derivation remain open.")
     print(f"  eps0^2 = pi/432 = {EPS0_SQ:.10f}   eps0 = {EPS0:.10f}")
     print()
 
     ok = True
 
-    # [A] ONE sphere: hemisphere solid angle -> Berry pi; total -> 1/(4pi).
+    # [A] Chosen sphere: hemisphere solid angle -> Berry pi; total -> 1/(4pi).
     omega_tot, omega_hemi = solid_angles()
     berry = berry_phase_great_circle()
     print("-" * 78)
-    print("  [A] THE ACTION'S BLOCH SPHERE (one object, two roles)")
+    print("  [A] CHOSEN TRANSITION SPHERE (geometric identities)")
     print("-" * 78)
     print(f"      total solid angle Omega_tot      = {omega_tot:.10f}  (4*pi = {4*PI:.10f})")
     print(f"      hemisphere solid angle           = {omega_hemi:.10f}  (2*pi = {2*PI:.10f})")
@@ -256,11 +255,11 @@ def main() -> bool:
     ok = ok and a_ok
     print()
 
-    # [B] 1/(4pi) FORCED as the SU(2)-invariant average normalization (Schur).
+    # [B] Average normalization on the assumed continuous sphere (Schur).
     A, k_l = invariant_projector_average()
     flat = float(np.max(np.abs(A - 0.5 * np.eye(2))))
     print("-" * 78)
-    print("  [B] 1/(4*pi) IS FORCED (Schur invariant average on the 2-level module)")
+    print("  [B] CONTINUOUS-SPHERE AVERAGE NORMALIZATION (physical use is conditional)")
     print("-" * 78)
     print("      (1/Omega_tot) Int dOmega |gamma><gamma| =")
     print("      " + np.array2string(np.round(A.real, 9), prefix="      "))
@@ -302,11 +301,11 @@ def main() -> bool:
     ok = ok and d_ok
     print()
 
-    # [E] The assembled single operator and its spectrum vs measurement.
+    # [E] The conditional operator candidate and its spectrum vs measurement.
     Y = lepton_yukawa_operator(fock_trace, k_l)
     rows, dev_mu, dev_e = spectrum_table(Y)
     print("-" * 78)
-    print("  [E] THE SINGLE OPERATOR  Y_l = m_tau * diag(1, N_F eps0^2, k_l (N_F eps0^2)^2)")
+    print("  [E] CONDITIONAL OPERATOR  Y_l = m_tau * diag(1, N_F eps0^2, k_l (N_F eps0^2)^2)")
     print("-" * 78)
     print("      gen   predicted (GeV)   measured (GeV)    dev")
     for name, pred, obs, dev in rows:
@@ -333,12 +332,11 @@ def main() -> bool:
     print("=" * 78)
     print("  VERDICT")
     print("=" * 78)
-    print("  The charged-lepton Yukawa is now ONE Hermitian operator built from ONE")
-    print("  action: the same transition sphere S^2 supplies the Berry pi (hemisphere")
-    print("  solid angle) AND the 1/(4*pi) first-generation shape factor (inverse total")
-    print("  solid angle = Schur invariant-average normalization). The 8 is the derived")
-    print("  Fock trace; the cascade square is the rank-one bottleneck. 1/(4*pi) is")
-    print("  upgraded from IDENTIFIED to FORCED.")
+    print("  This is a conditional Hermitian Yukawa candidate built using the chosen")
+    print("  transition sphere: its slice phase is pi and its uniform-average")
+    print("  normalization is 1/(4*pi). The Fock trace 8 and rank-one cascade are")
+    print("  reused inputs. The candidate action does not select this loop or derive")
+    print("  the physical measure or Yukawa operator.")
     print("  OPEN (not faked): why leptons use the continuous-sphere average while")
     print("  quarks use discrete isospin (1/4, 9/4); the trilinear from CHO equations")
     print("  of motion; the ~6% intrinsic m_e residual (M11). F0 NOT promoted; up/down")

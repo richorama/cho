@@ -85,13 +85,11 @@ OBSERVED = {
 # geometric (Pancharatnam-Berry) phase of a rank-one projector transported
 # around a closed loop equals minus half the enclosed solid angle.
 #
-# The minimal non-contractible triality-breaking loop is a great circle. NOTE:
-# `compute/action_derivation.py` + `foundations/02_action.md` upgrade this from
-# "shortest loop" to a variational statement -- the great circle is the unique
-# CLOSED GEODESIC of a written-down free action on the transition sphere, so the
-# loop is action-selected, not hand-picked. It is the geodesic loop on the
-# transition sphere, it encloses a hemisphere of solid angle 2*pi, and it is the
-# shortest loop that exchanges the two triality-adjacent rays. Its Berry phase is
+# The chosen equatorial triality-breaking loop encloses a hemisphere of solid
+# angle 2*pi. Its slice Berry phase is pi. The kinetic term alone makes this a
+# geodesic; the Berry area term has nonzero first variation there, so the full
+# candidate action does not select this loop (see action_derivation.py). Its
+# Berry phase is
 #
 #     gamma = -(1/2) * Omega = -(1/2) * 2*pi = -pi   (mod 2*pi)  ->  |gamma| = pi.
 #
@@ -427,7 +425,7 @@ def print_reuse(theta: float) -> None:
     print("BLOCK 5  ONE OPERATOR ACROSS MASSES, CKM, PMNS, NEUTRINOS")
     print("=" * 78)
     eps2 = epsilon_sq(theta)
-    print(f"single knob epsilon0^2 = theta/{BRIDGE_DIM} = {eps2:.8f}  (theta={theta:.6f})")
+    print(f"conditional epsilon0^2 = theta/{BRIDGE_DIM} = {eps2:.8f}  (slice theta={theta:.6f})")
     print(f"single knob epsilon0   = {np.sqrt(eps2):.8f}")
     print()
     header = f"{'observable':<18} {'channel':<14} {'predicted':>12} {'observed':>12} {'err':>8}"

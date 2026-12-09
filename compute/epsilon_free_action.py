@@ -1,5 +1,5 @@
 """
-Eps0 residual R2 — the weight is the FREE action, forced by symmetry.
+Eps0 residual R2 — two-level symmetry constrains geometry, not the action.
 =====================================================================
 
 Context (foundations/02_action.md, residual R2)
@@ -40,10 +40,10 @@ dynamics is invariant under that two-level symmetry, and then show:
       theta = pi is independent of the one undetermined constant.  Verified
       numerically: great circles stay geodesic and Omega/2 = pi under rescaling.
 
-Conclusion: up to an overall (theta-irrelevant) scale, the free kinetic action
-plus the topological term is the UNIQUE two-level-symmetric action.  A competing
-potential is forbidden by transitivity.  R2 shrinks from "free action chosen" to
-"free action forced by the two-level symmetry, scale irrelevant".
+The invariant metric is round up to scale, and an invariant scalar potential
+is constant. This does not force the free action: an invariant Berry-curvature
+term is allowed and changes the equations of motion, as checked by
+`action_derivation.py`. Other derivative terms are also outside this census.
 
 numpy only.  No scipy.
 
@@ -206,7 +206,8 @@ def invariant_metric_dimension() -> dict:
 
 
 # --------------------------------------------------------------------------
-# [C] theta = pi is independent of the undetermined overall metric scale.
+# [C] Slice Berry flux is independent of the metric scale, but its path is not
+# generally stationary for the full action.
 #
 # Rescaling g -> c g leaves great circles geodesic (geodesic curvature is a
 # conformal-to-scale invariant: a constant rescale does not change which curves
@@ -220,11 +221,11 @@ def solid_angle_hemisphere() -> float:
 
 
 def theta_scale_invariance(scales=(0.25, 1.0, 4.0, 100.0)) -> dict:
-    """[C] theta = (1/2) Omega = pi for every overall metric scale c."""
+    """The chosen hemisphere has Berry flux pi at every metric scale."""
     thetas = []
     for _c in scales:
-        # The Berry/WZ term is topological: independent of the metric and its
-        # scale.  The great circle (geodesic of c*g for any c>0) bounds Omega=2pi.
+        # The geometric Berry flux is independent of the metric scale. This
+        # does not make the loop stationary for the full Berry-plus-kinetic action.
         omega = solid_angle_hemisphere()
         thetas.append(0.5 * omega)
     thetas = np.array(thetas)
@@ -243,12 +244,12 @@ def theta_scale_invariance(scales=(0.25, 1.0, 4.0, 100.0)) -> dict:
 
 def main() -> None:
     print("=" * 78)
-    print("  EPS0 RESIDUAL R2 — THE FREE ACTION IS FORCED BY THE TWO-LEVEL SYMMETRY")
+    print("  EPS0 RESIDUAL R2 — TWO-LEVEL SYMMETRY CONSTRAINS THE METRIC")
     print("=" * 78)
     print("  The rank-one transition kernel |tau><tau| + complement is a two-level")
-    print("  system with U(2) symmetry -> SO(3) on the Bloch sphere S^2. Assuming")
-    print("  only that the spurion dynamics respects that symmetry, the round-metric")
-    print("  free action + topological term is the UNIQUE invariant action.")
+    print("  system with U(2) symmetry -> SO(3) on the Bloch sphere S^2. If the")
+    print("  dynamics has this full symmetry, its metric is round up to scale and")
+    print("  invariant scalar potentials are constant; the full action is not fixed.")
     print()
 
     # [A]
@@ -262,8 +263,7 @@ def main() -> None:
     print(f"      total invariants up to quadratic order    : dim "
           f"{pot['inv_total_up_to_quadratic']}")
     verdict = "PASS" if pot["passes"] else "FAIL"
-    print(f"      [{verdict}] the only invariant potential is a constant -> no force,")
-    print("             no competing potential term in the action")
+    print(f"      [{verdict}] under full SO(3), invariant scalar potentials are constant")
     print()
 
     # [B]
@@ -286,7 +286,7 @@ def main() -> None:
     # [C]
     sca = theta_scale_invariance()
     print("-" * 78)
-    print("  [C] theta = pi IS INDEPENDENT OF THE UNDETERMINED METRIC SCALE")
+    print("  [C] CHOSEN-SLICE BERRY FLUX IS INDEPENDENT OF METRIC SCALE")
     print("-" * 78)
     for c, th in zip(sca["scales"], sca["thetas"]):
         print(f"      metric scale c = {c:>7.2f}  ->  theta = (1/2)Omega = {th:.6f}")
@@ -301,16 +301,15 @@ def main() -> None:
     print("  VERDICT")
     print("=" * 78)
     if all_pass:
-        print("  R2 status: REFRAMED (free action forced by two-level symmetry).")
+        print("  R2 status: PARTIAL (metric geometry constrained; dynamics open).")
         print("  * Invariant potential = constant -> no competing potential (transitivity).")
         print("  * Invariant metric = round, unique up to scale (isotropy irreducibility).")
-        print("  * theta = pi independent of that scale (topological + geodesic).")
+        print("  * the chosen slice's Berry flux pi is independent of that scale.")
         print()
-        print("  The residual R2 shrinks from 'the free action was chosen' to 'the free")
-        print("  kinetic action + topological term is the UNIQUE two-level-symmetric")
-        print("  action, up to a theta-irrelevant scale'. What is NOT derived here is the")
-        print("  MICROSCOPIC origin of that two-level symmetry from the CHO lattice action")
-        print("  A4 -- that remains the honest residual, now a symmetry-origin question.")
+        print("  The invariant metric and scalar potential are constrained under the")
+        print("  stated assumptions, but an invariant Berry term is allowed and")
+        print("  contributes to the equations of motion. The full action and its")
+        print("  microscopic origin from CHO dynamics remain open.")
     else:
         print("  R2 status: OPEN — an invariance check did not pass; see blocks above.")
     print()

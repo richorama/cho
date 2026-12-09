@@ -1,9 +1,8 @@
 """WZ chain-origin gate for the oriented boundary term.
 
-`oriented_wz_boundary_gate.py` showed that an oriented WZ action supplies the
-sign needed to order the boundary frame. `wz_level_integrality_gate.py` showed
-that filling-independence quantizes the coefficient. This gate connects those two
-facts to the geometry of the transition `CP1`.
+`oriented_wz_boundary_gate.py` compares opposite action lifts, whose phases
+coincide at a half-turn. `wz_level_integrality_gate.py` quantizes the coefficient.
+This gate connects the latter to the geometry of the transition `CP1`.
 
 On the transition sphere, the primitive Berry/WZ curvature is half the solid
 angle form. Its full-sphere integral is
@@ -11,7 +10,7 @@ angle form. Its full-sphere integral is
     (1/2) * 4*pi = 2*pi,
 
 so the first Chern number is one. Thus level `k=1` is the primitive nontrivial
-integral WZ chain; `k=0` is topologically trivial and cannot orient the boundary,
+integral WZ chain; `k=0` is topologically trivial,
 while `|k|>1` is an integral multiple of the primitive generator.
 
 Honest status
@@ -20,6 +19,9 @@ This narrows two action-origin obligations: the oriented WZ term is the canonica
 primitive integral `CP1` WZ term, and level one is the minimal nontrivial Chern
 sector. It still does not derive that full CHO dynamics must put this term into
 the boundary action, nor does it derive the carrier or entropy principle.
+The slice contracts in OP2 (formal/CHO/BerrySlice.lean), so its nontrivial
+Berry line bundle cannot extend as a line bundle over the full OP2 target.
+This does not invalidate the slice calculation or exclude other enlarged targets.
 
 No scipy. Pure geometry/arithmetic plus the existing oriented WZ convention.
 Run:
@@ -48,7 +50,7 @@ class LevelClassRow:
     chern_number: int
     primitive: bool
     half_turn: float
-    orients_boundary: bool
+    nontrivial_class: bool
 
 
 def solid_angle_cap(theta: float) -> float:
@@ -73,7 +75,7 @@ def level_class_table() -> tuple[LevelClassRow, ...]:
                 chern_number=level,
                 primitive=abs(level) == 1,
                 half_turn=half_turn_action(level),
-                orients_boundary=level != 0,
+                nontrivial_class=level != 0,
             )
         )
     return tuple(rows)
@@ -131,7 +133,7 @@ def main() -> bool:
         print(
             f"  k={row.level:+d} sphere_action={row.sphere_action:+.12f} "
             f"c1={row.chern_number:+d} primitive={row.primitive} "
-            f"half_turn={row.half_turn:+.12f} orients={row.orients_boundary}"
+            f"half_turn={row.half_turn:+.12f} nontrivial={row.nontrivial_class}"
         )
 
     print("\n[D] Filling independence")
@@ -142,20 +144,21 @@ def main() -> bool:
     print(f"  forward half-turn action : {forward:.12f}")
     print(f"  reverse half-turn action : {reverse:.12f}")
     print(f"  unit holonomy gap        : {unit_gap:.3e}")
-    print("  The unit holonomy at the half-turn is the same, but the primitive")
-    print("  integral WZ chain carries the oriented action sign.")
+    print("  The unit holonomy at the half-turn is the same; the opposite signs")
+    print("  of the displayed action lifts are not filling-invariant.")
 
     print("\n[V] Sandbox verdict")
     print("  oriented WZ term as primitive CP1 class : PASS")
     print("  primitive level-one sector              : PASS, geometrically narrowed")
     print("  CHO action containing this WZ chain      : OPEN")
+    print("  c1=1 bundle extended over all of OP2     : OBSTRUCTED")
     print("=" * 78)
 
     assert abs(solid_sphere - 4.0 * PI) < TOL
     assert abs(primitive_action_sphere - 2.0 * PI) < TOL
     assert abs(chern - 1.0) < TOL
     assert all(abs(action - gate_action) < TOL for _theta, action, gate_action in cap_rows)
-    assert any(row.level == 0 and not row.orients_boundary for row in level_rows)
+    assert any(row.level == 0 and not row.nontrivial_class for row in level_rows)
     assert any(row.level == 1 and row.primitive and row.half_turn > 0.0 for row in level_rows)
     assert any(row.level == -1 and row.primitive and row.half_turn < 0.0 for row in level_rows)
     assert any(row.level == 2 and not row.primitive for row in level_rows)

@@ -13,8 +13,8 @@ Key subtlety
 ------------
 At the geodesic half-turn, the unit holonomy is `exp(i*pi) = exp(-i*pi) = -1`.
 So the phase as a point on U(1) does NOT by itself distinguish the two
-orientations. The oriented WZ action does: the oriented disk area changes sign
-under boundary reversal.
+orientations. A chosen real-valued lift of the action changes sign, but changing
+the filling shifts it by 2*pi at level one, so its sign is not filling-invariant.
 
 What this gate proves conditionally
 -----------------------------------
@@ -23,15 +23,13 @@ What this gate proves conditionally
 * Reversing the boundary orientation sends `S_WZ -> -S_WZ`.
 * For the great-circle boundary, the two unit holonomies coincide at `-1`, so the
   orientation must be tracked as an oriented action/chain, not only as `exp(iS)`.
-* Once an orientation is supplied, the orthogonal endpoint pair and Jordan
-  completion carry the ordered grades `(0,1,2)`; reversing the WZ orientation
-  reverses the endpoint grades.
+* The code assigns grades `(0,1,2)` and `(2,1,0)` to opposite orderings;
+  it does not derive this assignment from the WZ action.
 
 What remains open
 -----------------
-This is still conditional. It shows the WZ term has exactly the right
-orientation data, but it does not derive from full CHO dynamics that this
-oriented WZ boundary term is the physical one.
+At the half-turn, selecting an ordering requires additional data or a dynamical
+argument; neither follows from the sign of a filling-dependent action lift.
 
 No scipy. Uses existing compute/ OP2/Berry conventions.
 Run:
@@ -186,7 +184,7 @@ def main() -> bool:
 
     print("\n[B] Half-turn subtlety")
     print("  At theta=pi/2, exp(i*pi)=exp(-i*pi)=-1, so U(1) holonomy alone")
-    print("  cannot orient the pair. The oriented WZ action/chain carries the sign.")
+    print("  cannot orient the pair. The sign of a real action lift depends on filling.")
 
     print("\n[C] Oriented frame grades")
     print(f"  start-end overlap       : {frame['start_end_overlap']:.3e}")
@@ -201,8 +199,8 @@ def main() -> bool:
     print(f"  worst trace residual    : {f4_transport[2]:.3e}")
 
     print("\n[V] Sandbox verdict")
-    print("  WZ orientation sign        : PASS")
-    print("  grade ordering from sign   : PASS, conditional on oriented WZ boundary")
+    print("  opposite action lifts       : PASS, filling-dependent")
+    print("  grade ordering from WZ     : OPEN; grades are assigned")
     print("  derivation from CHO action : OPEN")
     print("=" * 78)
 
@@ -215,6 +213,11 @@ def main() -> bool:
     assert equator.unit_holonomy_gap < TOL_EXACT
     assert abs(abs(equator.forward_phase) - PI) < TOL_PHASE
     assert abs(abs(equator.reverse_phase) - PI) < TOL_PHASE
+    for level in (-2, -1, 0, 1, 2):
+        forward = level * equator.forward_action
+        reverse = level * equator.reverse_action
+        assert abs(np.exp(1j * forward) - np.exp(1j * reverse)) < TOL_EXACT
+        assert abs((forward - 2 * PI * level) - reverse) < TOL_EXACT
     assert abs(frame["start_end_overlap"]) < TOL_EXACT
     assert frame["middle_idempotent"] < TOL_EXACT
     assert abs(frame["middle_trace"] - 1.0) < TOL_EXACT

@@ -1,12 +1,12 @@
 """
 F0 product-phase-space witness: why Delta_9 x J3(O), and what remains open.
 
-`epsilon_measure_schur.py` closed the normalization half of H4:
-  * Spin(9) irreducibility on Delta_9 forces 1/16,
-  * E6 irreducibility on J3(O) forces 1/27,
-  * so the flat weight is pi * (1/16) * (1/27) = pi/432.
+CORRECTION: `epsilon_measure_schur.py` establishes a compact Spin(9) mean
+I/16 and an algebraic real E6 scalar commutant projection I/27, not an E6
+probability average. The real cubic-norm action is noncompact and admits
+no invariant positive quadratic metric. H4 normalization stays open.
 
-The remaining F0 seam is not those weights; it is the PRODUCT identification:
+Another F0 seam is the PRODUCT identification:
 
     phase space = Delta_9 x J3(O)
 
@@ -20,21 +20,21 @@ This module makes one explicit structural assumption and pressure-tests it:
       with minimal multiplicity one in each sector.
 
 Under P, the canonical carrier is the tensor product Delta_9 x J3(O), and the
-invariant average of a product rank-one projector factorizes:
+algebraic scalar projection of a product rank-one projector factorizes:
 
     <|u><u| x |v><v|> = <|u><u|>_Spin(9) x <|v><v|>_E6
                        = (I_16/16) x (I_27/27)
                        = I_432/432.
 
-So pi/432 follows mechanically from irreducibility + sector independence.
+The conditional arithmetic pi/432 follows; a probability measure does not.
 
 What this closes:
-  * the normalization and factorization ONCE independent commuting sectors are
-    granted.
+  * the scalar-projection factorization, given independent sector actions.
 
 What remains open (honest):
   * derive Assumption P itself from the CHO action / one-operator construction,
     rather than taking it as representation architecture.
+  * construct a suitable transition probability measure for the real E6 factor.
 
 Run:
     PYTHONDONTWRITEBYTECODE=1 python3 compute/epsilon_phase_space_product.py
@@ -161,7 +161,7 @@ def main():
     print(f"      commutant dim on J3(O) (27)       : {comm27}  (1 = irreducible)")
     print()
 
-    print("  [B] Factorized Reynolds average under Assumption P")
+    print("  [B] Factorized scalar projections (not an E6 probability average)")
     print(f"      max|<P16>-I/16|                   : {fact['err16']:.2e}")
     print(f"      max|<P27>-I/27|                   : {fact['err27']:.2e}")
     print(f"      max|<P16 x P27>-I/432|            : {fact['err432']:.2e}")
@@ -188,9 +188,9 @@ def main():
     checks = {
         "Spin(9) irreducible on Delta_9 (commutant 1)": comm16 == 1,
         "E6 irreducible on J3(O) (commutant 1)": comm27 == 1,
-        "factorized average gives I/16": fact["err16"] < 1e-9,
-        "factorized average gives I/27": fact["err27"] < 1e-9,
-        "product average gives I/432": fact["err432"] < 1e-9,
+        "compact average gives I/16": fact["err16"] < 1e-9,
+        "algebraic scalar projection gives I/27": fact["err27"] < 1e-9,
+        "product scalar projection gives I/432": fact["err432"] < 1e-9,
         "pi-weighted value equals pi/432": abs(PI * fact["mean432"] - TARGET) < 1e-12,
     }
     width = max(len(k) for k in checks)
@@ -200,9 +200,9 @@ def main():
     print()
     print("  AUDIT STATUS:", "PASS" if ok_all else "FAIL",
           "- under Assumption P, Delta_9 x J3(O) yields the exact 1/432 factor.")
-    print("  THEOREM STATUS: NORMALIZATION + FACTORIZATION CLOSED under sector")
-    print("                  independence; the live F0 seam is deriving Assumption P")
-    print("                  from the CHO action / one-operator dynamics.")
+    print("  THEOREM STATUS: algebraic factorization only; H4 normalization OPEN.")
+    print("                  Sector independence and a transition probability measure")
+    print("                  for the real E6 carrier still need justification.")
     print()
 
     return ok_all

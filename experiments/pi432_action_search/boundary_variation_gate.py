@@ -16,16 +16,22 @@ For primitive idempotents, B is in [0,1]. The global minima are orthogonal pairs
 B=0, and then the Jordan completion R = I - P - Q is the third primitive
 idempotent of the frame.
 
-What this gate proves conditionally
------------------------------------
+What this gate checks numerically
+---------------------------------
 * The F4-orbit gradient of B vanishes at equal endpoints (maximum) and orthogonal
   endpoints (minimum).
 * Random endpoint pairs flow monotonically to B ~ 0 under boundary-gradient
   descent on OP2 x OP2.
 * The descended endpoints complete to a primitive Jordan frame.
 
+Separately, formal/CHO/BoundaryFrame.lean proves exactly that idempotent
+overlaps are nonnegative, vanish iff the Jordan product is zero, and are at
+most one for a trace-one second idempotent. It also proves frame completion
+for two trace-one idempotents with zero overlap.
+
 What this gate does NOT prove
 -----------------------------
+The finite descent trials do not prove global convergence of the flow.
 The overlap term is symmetric: B(P,Q)=B(Q,P). It forces an unordered orthogonal
 pair, not the ordered WZ boundary pair. The orientation/order still has to come
 from the WZ term, a descent construction, or another dynamical input.
@@ -183,7 +189,7 @@ def main() -> bool:
 
     print("\n[A] Boundary functional")
     print("  B(P,Q) = Tr(P o Q) on OP2 x OP2")
-    print("  Descent of B forces endpoint contrast; B=0 means orthogonal endpoints.")
+    print("  Lean proves B >= 0 and B=0 iff the idempotents are Jordan-orthogonal.")
 
     print("\n[B] Critical endpoint pairs")
     for name, (value, grad) in table.items():
@@ -209,7 +215,7 @@ def main() -> bool:
     print("  but the WZ orientation/order still has to be derived separately.")
 
     print("\n[V] Sandbox verdict")
-    print("  orthogonal boundary pair from variation : PASS")
+    print("  sampled descent toward orthogonal pair  : PASS; global convergence unproved")
     print("  ordered WZ boundary pair                : OPEN")
     print("  full boundary action from CHO dynamics  : OPEN")
     print("=" * 78)

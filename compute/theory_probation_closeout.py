@@ -79,9 +79,9 @@ DURABLE_CORE = (
         "count-and-chirality route via three F4-equivalent OP^2 idempotents",
     ),
     CoreItem(
-        "Schur weights 1/16 and 1/27",
+        "conditional trace weights 1/16 and 1/27",
         "epsilon_measure_schur",
-        "irreducibility forces the flat measure weights; F4 control stays honest",
+        "compact Spin(9) averaging gives 1/16; the 1/27 trace weight is conditional",
     ),
     CoreItem(
         "Freudenthal cubic seesaw",
@@ -91,17 +91,17 @@ DURABLE_CORE = (
     CoreItem(
         "OP^2 / Berry geometry",
         "berry_sigma_model_op2",
-        "topological kinetic pi survives while the seed-selection no-go stays explicit",
+        "slice Berry phase pi and the invariant-potential no-go remain valid",
     ),
     CoreItem(
-        "intrinsic OP^2 Berry pi",
+        "slice Berry phase and F4 metric transport",
         "berry_pi_intrinsic_op2",
-        "the pi is F4-intrinsic and tied to orthogonal idempotents, not a slice artifact",
+        "real overlap transport does not establish a global OP^2 Berry connection",
     ),
     CoreItem(
         "F4-breaking seed direction",
         "f4_breaking_seed_op2",
-        "the rank-one spurion gives the critical-point direction, but not magnitudes",
+        "distinct-spectrum frame data select critical points; rank-one alone is degenerate",
     ),
 )
 

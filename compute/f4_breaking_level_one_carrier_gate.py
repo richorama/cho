@@ -49,7 +49,7 @@ from epsilon_a4_two_level import (
     commutant_dimension,
     double_cover,
     klein_four_subgroup,
-    su2_lie_algebra_dimension,
+    traceless_antihermitian_span_dimension,
     tetrahedral_group,
 )
 from f4_breaking_primitive_level_gate import (
@@ -73,7 +73,7 @@ class TwoLevelWitness:
     q8_order: int
     commutant_dim: int
     burnside_span_dim: int
-    su2_lie_dim: int
+    traceless_antihermitian_span_dim: int
     carrier_dim: int
     passes: bool
 
@@ -112,7 +112,9 @@ def two_level_witness() -> TwoLevelWitness:
         q8_order=len(quaternion_group),
         commutant_dim=commutant_dimension(quaternion_group),
         burnside_span_dim=span_dim,
-        su2_lie_dim=su2_lie_algebra_dimension(quaternion_group),
+        traceless_antihermitian_span_dim=traceless_antihermitian_span_dimension(
+            quaternion_group
+        ),
         carrier_dim=carrier_dim,
         passes=(
             len(a4_group) == 12
@@ -121,7 +123,7 @@ def two_level_witness() -> TwoLevelWitness:
             and commutant_dimension(quaternion_group) == 1
             and span_dim == 4
             and carrier_dim == 2
-            and su2_lie_algebra_dimension(quaternion_group) == 3
+            and traceless_antihermitian_span_dimension(quaternion_group) == 3
         ),
     )
     return witness
@@ -192,7 +194,10 @@ def main() -> bool:
     print(f"  |Q8|                              : {witness.q8_order}")
     print(f"  Q8 commutant dimension             : {witness.commutant_dim}")
     print(f"  Burnside span dimension            : {witness.burnside_span_dim} = dim M2(C)")
-    print(f"  SU(2) Lie algebra dimension        : {witness.su2_lie_dim}")
+    print(
+        "  traceless anti-Hermitian span dim   : "
+        f"{witness.traceless_antihermitian_span_dim}"
+    )
     print(f"  transition carrier dimension       : {witness.carrier_dim}")
 
     print("\n[B] CP^1 Borel-Weil quantization by WZ level")

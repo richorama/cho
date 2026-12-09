@@ -564,7 +564,9 @@ CONTRACTS = {
         VERDICT_OPEN,
         "Do not present the inverse-spectral scaffold as a forced mass operator.",
         open_bridges=("Find a chirality-odd algebra-internal Dirac operator with constants-out greater than knobs-in.",),
-        kill_conditions=("The allowed operator class remains underconstrained.",),
+        kill_conditions=("The allowed operator class remains underconstrained.",
+                         "The one-generation negative result is presented as selecting "
+                         "the 432-dimensional carrier or its 16x27 factorization."),
     ),
     "spectral_action_432": contract(
         "spectral_action_432",
@@ -751,8 +753,8 @@ CONTRACTS = {
         ("F0", "A4"),
         STATUS_DERIVED_BRIDGE,
         VERDICT_OPEN,
-        "Claim the free-action/topological-term structure with the measure residual visible.",
-        open_bridges=("Turn the action into the normalized transition trace without choosing the trace space.",),
+        "Claim only the conditional SO(3)-invariant metric and scalar-potential facts; do not claim the full action is forced.",
+        open_bridges=("Derive the physical dynamics, its Berry coupling, and the normalized transition trace.",),
     ),
     "epsilon_channel_coefficients": contract(
         "epsilon_channel_coefficients",
@@ -847,14 +849,12 @@ CONTRACTS = {
         ("M11", "M3"),
         STATUS_OPEN_BRIDGE,
         VERDICT_OPEN,
-        "Claim only that the charged-lepton Yukawa is assembled as ONE Hermitian operator "
-        "from ONE action's two-level Bloch sphere: the SAME S^2 whose hemisphere solid angle "
-        "(2*pi) gives the Berry theta=pi supplies the first-generation shape factor "
-        "k_l=1/(4*pi) as its total-solid-angle (Schur invariant-average) normalization. The "
-        "second-generation 8 is the REUSED Fock trace (M3) and the cascade square is the "
-        "rank-one bottleneck. The genuine increment is that 1/(4*pi) is FORCED (an invariant "
-        "average), not chosen. Do NOT claim the trilinear is derived from CHO equations of "
-        "motion, that the sector resolution is explained, or that the m_e residual is resolved.",
+        "Claim only that the charged-lepton Yukawa is assembled as a conditional candidate "
+        "using the chosen transition sphere. Its slice Berry phase pi and invariant-average "
+        "normalization 1/(4*pi) are geometric identities, not selected by the full candidate "
+        "action or derived as the physical measure. The second-generation 8 is the reused "
+        "Fock trace (M3), and the cascade square is the rank-one bottleneck. Do NOT claim "
+        "the physical action, trilinear, sector resolution, or m_e residual is derived.",
         open_bridges=(
             "Derive WHY the lepton first-generation channel uses the continuous-sphere "
             "(uniform SU(2)) average while the quark sectors use discrete weak-isospin "
@@ -913,8 +913,9 @@ CONTRACTS = {
         ("F0", "A3"),
         STATUS_DERIVED_BRIDGE,
         VERDICT_OPEN,
-        "Claim the two-level/A4 structural origin with the measure and frame caveat.",
-        open_bridges=("Connect the two-level symmetry to the unique normalized transition trace.",),
+        "Claim the finite A4/Q8 group structure, its two-dimensional irreducible representation, "
+        "and the Burnside linear-span result; do not infer continuous symmetry or a forced action.",
+        open_bridges=("Derive the physical transition carrier and its continuous symmetry from CHO dynamics.",),
     ),
     "epsilon_measure_audit": contract(
         "epsilon_measure_audit",
@@ -939,14 +940,15 @@ CONTRACTS = {
         ("F0",),
         STATUS_OPEN_BRIDGE,
         VERDICT_OPEN,
-        "Claim only that the 1/16 and 1/27 measure weights are FORCED by irreducibility "
-        "(Schur): Spin(9) acts irreducibly on Delta_9 and the full cubic-norm group E6 "
-        "(not F4 alone, which leaves 27 = 1+26) acts irreducibly on J3(O). Do NOT promote "
-        "F0 to derived: the product phase space Delta_9 (x) J3(O) is still identified by hand.",
-        open_bridges=("Derive why the transition phase space is the PRODUCT Delta_9 (x) J3(O) "
-                      "(the representation identification), not merely its flat normalization.",),
-        kill_conditions=("The flat 1/16 or 1/27 average is presented as a chosen normalization "
-                         "rather than the Schur consequence of Spin(9)- / E6-irreducibility.",
+        "Claim the compact Spin(9) mean I/16 and the algebraic E6 scalar commutant "
+        "projection I/27. The real cubic-norm group contains nonorthogonal dilations, "
+        "so this computation is not a normalized Haar/probability average for that factor. "
+        "H4 normalization remains open; do not promote F0.",
+        open_bridges=("Justify an invariant probability/transition measure for the real E6 "
+                      "carrier; scalar commutant projection alone does not construct one.",
+                      "Derive why the transition phase space is the PRODUCT Delta_9 (x) J3(O)."),
+        kill_conditions=("Presenting the real E6 projection I/27 as a compact orthogonal "
+                         "Haar average or claiming H4 normalization is closed.",
                          "F4-on-27 reducibility (27 = 1 + 26) is glossed so that the full E6 "
                          "looks optional for the clean 1/27."),
     ),
@@ -957,10 +959,11 @@ CONTRACTS = {
         VERDICT_OPEN,
         "Claim only that, under independent commuting sector actions (Spin(9) on Delta_9 and "
         "E6 on J3(O)), the canonical carrier is the tensor product Delta_9 (x) J3(O), and the "
-        "factorized invariant average gives 1/432 exactly. Do NOT promote F0: deriving this "
-        "sector-independence from the CHO action remains open.",
+        "factorized algebraic scalar projection gives 1/432 exactly. This is not a constructed "
+        "probability average for real E6. Do NOT promote F0.",
         open_bridges=("Derive Assumption P (independent commuting gauge/flavour sectors with "
-                      "minimal multiplicity) from the CHO action / one-operator dynamics.",),
+                      "minimal multiplicity) from the CHO action / one-operator dynamics.",
+                      "Supply the missing invariant probability measure for the real E6 factor."),
         kill_conditions=("The product carrier Delta_9 (x) J3(O) is presented as theorem-level "
                          "without stating the sector-independence assumption.",
                          "Direct-sum or single-sector alternatives are treated as equivalent to "
@@ -972,13 +975,14 @@ CONTRACTS = {
         STATUS_OPEN_BRIDGE,
         VERDICT_OPEN,
         "Claim only that Delta_9 (x) J3(O) is irreducible under the factor-wise product group "
-        "Spin(9) x E6, so by Schur ANY rank-one spurion (separable OR entangled) averages to "
-        "I_432/432. This removes the separable-projector and minimal-multiplicity clauses of "
-        "Assumption P, leaving the single clause 'factor-wise product invariance'. Do NOT promote "
-        "F0: deriving that product arena / factor-wise symmetry from the CHO action remains open.",
+        "Spin(9) x E6 and the algebraic scalar projection sends separable and entangled "
+        "rank-one inputs to I_432/432. This is an algebraic independence-of-separability "
+        "result, not a probability average: the real E6 action is noncompact and nonorthogonal. "
+        "Do NOT promote F0 or claim H4 is closed.",
         open_bridges=("Derive the factor-wise Spin(9) x E6 product symmetry (equivalently the "
                       "432-dim product arena) from the CHO action; foundations/02_action.md selects "
-                      "theta=pi on the two-level sphere but does not supply the product arena.",),
+                      "theta=pi on the two-level sphere but does not supply the product arena.",
+                      "Justify a transition probability measure for the real E6 factor."),
         kill_conditions=("Product irreducibility is presented as a full action-level derivation of "
                          "Assumption P rather than a reduction of its clauses.",
                          "The surviving factor-wise-invariance clause is glossed as already derived, "
@@ -989,48 +993,53 @@ CONTRACTS = {
         ("F0",),
         STATUS_OPEN_BRIDGE,
         VERDICT_OPEN,
-        "Claim only that 16 and 27 are the Bohr-Sommerfeld / Borel-Weil dimensions of single "
-        "coadjoint orbits (Spin(9) spinor, E6 minimal), so the product orbit's Liouville volume "
-        "is 16x27=432 by multiplicativity, and pi is the half-flux of the minimal transition orbit "
-        "CP^1 -- giving pi/432 as one geometric-quantization object. Do NOT promote F0: deriving "
-        "which two orbits the CHO action quantizes remains open, and OP^2=F4/Spin(9) is itself "
-        "non-symplectic (the carriers are orbits in so(9)^*, e6^*, not OP^2).",
-        open_bridges=("Derive from the CHO action that the triality-breaking transition quantizes "
-                      "exactly the Spin(9)-spinor and E6-minimal coadjoint orbits (which two orbits), "
-                      "rather than assuming them; the product-of-volumes factorization then follows.",),
-        kill_conditions=("The orbit-method factorization is presented as deriving the product arena "
-                         "from the action, rather than recasting the assumed product as one product "
-                         "orbit.",
-                         "OP^2 is treated as a symplectic carrier, or the bare pi half-flux is "
-                         "conflated with the full 2pi flux quantum."),
+        "Claim only that Weyl's formula gives dimensions 16 and 27 for the chosen Spin(9) "
+        "spinor and E6 minuscule representations, and that dimensions of product "
+        "representations multiply to 432. The candidate pi/432 arithmetic also uses a CP^1 "
+        "Berry half-flux. This module does NOT compute Liouville volume or derive a physical "
+        "measure. Do NOT promote F0: the product symmetry and highest weights remain chosen, "
+        "and the real CHO carriers are not identified with the compact quantization spaces.",
+        open_bridges=("Derive from CHO dynamics the product symmetry and highest weights, "
+                      "and identify the real transition carrier with the compact "
+                      "coadjoint-orbit quantization spaces.",
+                      "If Liouville volume is intended as the denominator, specify its "
+                      "symplectic normalization and compute it rather than substituting "
+                      "representation dimension."),
+        kill_conditions=("Equating Borel-Weil representation dimension with Liouville volume "
+                         "without a separately justified normalization and volume computation.",
+                         "Presenting product-representation dimension 432 as a derived physical "
+                         "measure or as selection of the product symmetry by CHO dynamics.",
+                         "Conflating the CP^1 Berry half-flux pi with the full 2pi flux quantum."),
     ),
     "epsilon_orbit_selection": contract(
         "epsilon_orbit_selection",
         ("F0",),
         STATUS_OPEN_BRIDGE,
         VERDICT_OPEN,
-        "Claim only that the two coadjoint orbits behind 16 and 27 are the MINIMAL "
-        "(coherent-state) orbits, and that 'minimal' is FORCED for both factors: (16) "
-        "Spin(9) acts TRANSITIVELY on the spinor sphere S^15 (orbit-tangent dim 15 "
-        "everywhere, stabiliser 21 = dim Spin(7)) so the spinor orbit is unique; (27) the "
-        "E6 minimal orbit is the rank-one variety (Freudenthal X#=0), which is EXACTLY the "
-        "action's own rank-one selection (epsilon_rank_one_kernel, epsilon_action_stationary). "
-        "Do NOT promote F0: this GRANTS coherent-state (minimal-orbit) quantization and the "
-        "external Delta_9 identification; it reduces 'which two orbits (assumed)' to 'the two "
-        "minimal orbits (forced)', it does not derive coherent-state localization from CHO dynamics.",
+        "Claim only that sampled real Spin(9) spinor-sphere orbit tangents have dimension 15, "
+        "while the spinor-highest-weight coadjoint orbit has dimension 20 and Borel-Weil "
+        "representation dimension 16; these are distinct spaces. The real E6(-26) rank-one "
+        "cone orbit has odd tangent dimension 17 and is not identified with the compact E6 "
+        "coadjoint orbit quantized to 27. The F4 orbit OP^2 has tangent dimension 16 = dim Delta_9, "
+        "but this match does not select compact coadjoint carriers. Do NOT promote F0: the full "
+        "CHO action has not derived the carrier identification, coherent-state localization, "
+        "or pi/432.",
         open_bridges=(
-            "Derive from the FULL CHO dynamics that the triality-breaking transition LOCALIZES "
-            "to a coherent (minimal-orbit) state -- the coherent-state hypothesis itself -- "
-            "rather than assuming minimal-orbit quantization.",
-            "Promote the Spin(9)-module isomorphism Delta_9 ~= T_E(OP^2) (route 4c) to a "
-            "dynamical identity of the external gauge spinor with the internal minimal-orbit tangent.",
+            "Construct a moment-map or symplectic reduction that identifies the real CHO "
+            "transition with the compact Spin(9) and E6 coadjoint carriers, rather than "
+            "matching dimensions or selecting highest weights by assumption.",
+            "Derive coherent-state localization and the carrier product from the full CHO "
+            "dynamics, including the identification of the external Delta_9 with the internal "
+            "geometric carrier.",
         ),
         kill_conditions=(
-            "The coherent-state / minimal-orbit selection is presented as a full action-level "
-            "derivation of WHICH two orbits the CHO action quantizes, rather than a forcedness "
-            "result GIVEN coherent-state quantization.",
-            "Spin(9)-transitivity on S^15 or the rank-one = E6-minimal identification is glossed "
-            "as deriving the product arena, or F0 is promoted from this module.",
+            "Identifying the 15-dimensional Spin(9) sphere orbit with the 20-dimensional "
+            "spinor-weight coadjoint orbit.",
+            "Identifying the odd-dimensional real E6(-26) rank-one cone orbit with the compact "
+            "E6 coadjoint orbit used for Borel-Weil quantization.",
+            "Treating sampled tangent ranks, rank-one equations, or the 16-dimensional OP^2 "
+            "tangent match as a derivation of the compact carrier, coherent-state localization, "
+            "or F0.",
         ),
     ),
     "epsilon_factor_forcedness": contract(
@@ -1038,19 +1047,22 @@ CONTRACTS = {
         ("F0",),
         STATUS_OPEN_BRIDGE,
         VERDICT_OPEN,
-        "Claim only that 16x27 is the unique factorization of 432 whose BOTH factors are "
-        "independently-derived transition carriers (16=Delta_9=dim OP^2, 27=dim J3(O)), and that "
-        "432 is a fundamental/minimal irrep of no single simple group (G2..E8 scan) while being the "
-        "Spin(9)xE6 bifundamental -- so a product realization is the economical one. This removes "
-        "the factorization freedom; it does NOT by itself derive the two carrier dimensions, and "
-        "does NOT promote F0.",
-        open_bridges=("Derive (via the symplectic/Schur work) that the two carriers are 16- and "
-                      "27-dimensional; this audit only shows no other split competes and that a "
-                      "single simple group cannot host 432 as a minimal rep.",),
-        kill_conditions=("The minimal/fundamental-rep scan is presented as an absolute no-go "
-                         "(large non-fundamental irreps of dimension 432 do exist).",
-                         "The derived-carrier ranking is presented as deriving 16 and 27 rather than "
-                         "ranking pre-derived structure, or the forcedness registry is silently "
+        "Claim only that, in the declared carrier registry, 16x27 is the unique split of 432 "
+        "whose BOTH factors are marked as independently-derived transition carriers "
+        "(16=Delta_9=dim OP^2, 27=dim J3(O)); also report that 432 is absent from the selected "
+        "fundamental-representation scan and that Spin(9)xE6 supplies a 16x27 product "
+        "representation. This is a conditional ranking and a limited catalog comparison: it "
+        "does NOT derive the physical product symmetry, carrier selection, or either dimension, "
+        "and does NOT promote F0.",
+        open_bridges=("Derive from CHO dynamics why the physical carrier has factor-wise "
+                      "Spin(9)xE6 symmetry and is the 16x27 representation, rather than "
+                      "assuming that product-group realization.",),
+        kill_conditions=("The selected fundamental-representation scan is presented as a general "
+                         "single-simple-group no-go (large non-fundamental irreps of dimension "
+                         "432 do exist).",
+                         "The derived-carrier ranking is presented as deriving the dimensions or "
+                         "physical product symmetry rather than conditionally ranking pre-derived "
+                         "structure, or the registry is silently "
                          "tuned to make 16x27 win."),
     ),
     "epsilon_assumption_p_gate": contract(
@@ -1539,11 +1551,13 @@ CONTRACTS = {
         STATUS_DIAGNOSTIC,
         VERDICT_DIAGNOSTIC,
         "Publish the four results as decoupled mathematics about J3(O); do not "
-        "attach the physical (generation/measure/mass) interpretation, which is "
+        "attach the physical (generation/measure/mass) interpretation. The E6 scalar "
+        "projection is not a compact Haar/probability average; that interpretation is "
         "developed and gated separately and is not established by these theorems.",
         open_bridges=(
             "The physical generation map (G1), the pi/432 measure (F0), and the "
             "Yukawa spectrum (A3) stay open bridges; the decoupled math does not close them.",
+            "Theorem B's real E6 probability-averaging claim needs a separate measure construction.",
         ),
         kill_conditions=(
             "Presenting the decoupled theorems as evidence that the physical interpretation is derived.",
@@ -2061,20 +2075,21 @@ CONTRACTS = {
         VERDICT_OPEN,
         "DECISIVE topological-route test for pi/432, run as a Berry/Wess-Zumino sigma-model on "
         "the triality-vacuum manifold OP^2 (the rank-one idempotent variety of J3(O), dim 16 = "
-        "the E6 minimal orbit) with the E6-invariant cubic norm N3 as potential, S = (Berry/WZ "
-        "kinetic) - (N3 potential). Claim ONLY what the computation shows. [FORM] the Berry/WZ "
-        "kinetic term's holonomy on the minimal great-circle (geodesic) loop of genuine rank-one "
+        "the rank-one idempotent orbit) with the E6-invariant cubic norm N3 as potential. "
+        "Claim ONLY what the computation shows. [FORM] the complex slice's Berry "
+        "holonomy on a great-circle (geodesic) loop of genuine rank-one "
         "J3(O) idempotents is pi (= 1/2 * 2pi solid angle, cross-checked against the "
         "source-of-truth great-circle phase; a non-geodesic loop gives pi/2, so pi is "
-        "geodesic-selected), so the topological kinetic term DOES emit pi where the analytic "
+        "geodesic-selected on that slice), so the chosen slice emits pi where the finite "
         "spectral action provably cannot (Phase 1.3: a4/a2 = 0.00582895 is a pi-free rational). "
         "[CONTENT] the N3 potential — and EVERY F4-invariant, since F4 preserves the J3(O) "
         "spectrum — is CONSTANT on OP^2 (N3 = X# = 0, spectrum (1,0,0) there), so it cannot lift "
         "the vacuum degeneracy to select three distinct eigenvalue-seeds; the measured "
         "charged-lepton hierarchy is a non-symmetric triple that is NOT an N3 critical point (the "
         "global maximum 1/27 is the all-EQUAL anti-hierarchy), and the single-knob eps0 ladder "
-        "misses by ~1.40 decades. NET: the sigma-model SEPARATES pi/432 — FORM (pi) is reachable "
-        "by the topological route (kinetic term settled), CONTENT (the seeds) is NOT reachable "
+        "misses by ~1.40 decades. NET: the slice supplies pi, but its c1=1 Berry line bundle "
+        "cannot extend over OP^2: the slice contracts through primitive idempotents. A global "
+        "OP^2 kinetic term is not settled. CONTENT (the seeds) is NOT reachable "
         "from any invariant potential and REQUIRES an F4-BREAKING term (a NEW symmetry no-go). "
         "The scoreboard sign does NOT flip (CONTENT failed): pi/432 is NOT promoted, no Bayes "
         "credit moves, F0 stays GEOMETRIC/open. This CONFIRMS Phase 1.4 (structure forced, seed "
@@ -2096,16 +2111,15 @@ CONTRACTS = {
             "different value, shown explicitly).",
         ),
         open_bridges=(
-            "The FORM result settles only the KINETIC term: the Berry/WZ holonomy emits pi, but "
-            "deriving that the FULL CHO dynamics realises THIS sigma-model (this target, this "
-            "kinetic normalisation) rather than positing it remains open — the same architecture "
-            "seam epsilon_action_selection / epsilon_orbit_selection carry.",
+            "The chosen complex slice has Berry holonomy pi, but its c1=1 line bundle cannot "
+            "extend to a line bundle over OP^2: formal/CHO/BerrySlice.lean checks an explicit "
+            "contraction, and homotopy invariance of Chern classes gives the obstruction. The "
+            "Chern-class argument is not Lean-formalized. A physical global kinetic term remains open.",
             "The CONTENT no-go (no F4-invariant potential selects the seeds) LOCALISES the missing "
             "object to a single F4-breaking seed-selection term on OP^2; it does not SUPPLY that "
             "term — F0 and S1 stay charged.",
-            "Even granting the kinetic pi, pi/432 is not promoted: the 432 = 16*27 measure "
-            "normalisation is Schur-forced elsewhere (epsilon_measure_schur) but the seed half — "
-            "the absolute hierarchy — has no derived selector here.",
+            "Even granting the slice pi, pi/432 is not promoted: the physical 16*27 carrier and "
+            "measure normalization are not derived, and the seed/absolute hierarchy has no selector.",
         ),
         kill_conditions=(
             "Presenting the FORM pass (pi emerges) as deriving pi/432, promoting F0, or moving any "
@@ -2123,29 +2137,28 @@ CONTRACTS = {
         ("F0", "G1"),
         STATUS_EXPLORATORY,
         VERDICT_OPEN,
-        "HARDENS the FORM (the pi) of pi/432 — the pi that berry_sigma_model_op2 emitted was the "
-        "Berry holonomy of ONE associative CP^1 slice of OP^2; this module proves the pi is "
-        "INTRINSIC to OP^2 and explains WHY it is a half-turn, claiming ONLY what the computation "
+        "Tests the FORM (the pi) of pi/432 on ONE associative CP^1 slice of OP^2 and transports "
+        "metric data under F4; it does not construct an intrinsic Berry connection. Claim only "
+        "what the computation "
         "shows. [A] ORIGIN: the transition CP^1's two antipodal poles are ORTHOGONAL primitive "
         "idempotents E1, E2 of J3(O) (Tr(E1 o E2) = 0 — two of the three generations); the Berry "
         "phase obeys gamma(theta) = pi(1 - cos theta) exactly, rising monotonically to the great "
         "circle — the unique closed geodesic, the locus EQUIDISTANT from the two orthogonal "
         "generations — which encloses the hemisphere (Omega = 2pi) and gives pi (a non-geodesic "
         "latitude gives < pi). So pi is the holonomy that SEPARATES two orthogonal generations, "
-        "not an input. [B] INTRINSIC: F4 = Aut(J3(O)) preserves the Jordan product and trace, "
+        "not an input. [B] F4 = Aut(J3(O)) preserves the Jordan product and trace, "
         "hence is an ISOMETRY of the trace metric (verified ~1e-13); transporting the great-circle "
         "loop by a random F4 automorphism keeps it a loop of genuine rank-one idempotents "
         "(P o P = P, N3 = 0), preserves EVERY consecutive overlap Tr(P_i o P_{i+1}) — the full "
-        "metric data the Berry phase = 1/2 * (round area) depends on — yet moves it into GENUINELY "
+        "metric data — yet moves it into GENUINELY "
         "OCTONIONIC directions (the e2..e7 components, zero on the associative slice, become ~0.2). "
-        "Since OP^2 = F4/Spin(9) is two-point-homogeneous, every geodesic 2-sphere is an F4-image "
-        "of the base CP^1 and the isometry-invariant Berry phase is the SAME pi: the pi belongs to "
-        "OP^2, not to the complex slice. [C] SIGN: the great-circle Bargmann product is a NEGATIVE "
+        "Metric invariance alone does not establish a Berry connection or phase on OP^2. The slice "
+        "contracts through primitive idempotents, so its c1=1 line bundle cannot extend over OP^2. "
+        "[C] SIGN: the slice great-circle Bargmann product is a NEGATIVE "
         "real number (e^{i pi} = -1, the vacuum ray returns to MINUS itself) — the SU(2) "
         "double-cover half-turn, the same sqrt/half-angle epsilon_vcb_halfangle reads as "
-        "tan(pi/8). NET: the kinetic pi of pi/432 is hardened against the octonionic directions "
-        "and tied to generation-orthogonality, WITHOUT evaluating an (ill-defined, non-associative) "
-        "octonionic Bargmann product — it proves the phase-determining trace data is F4-invariant. "
+        "tan(pi/8). NET: the numerical slice phase and F4 metric transport do not derive a "
+        "global OP^2 Berry term; no octonionic Bargmann product is evaluated. "
         "This does NOT touch the CONTENT half (the three seeds): berry_sigma_model_op2 showed every "
         "F4-invariant is flat on OP^2, so seed-selection still needs an F4-BREAKING term. No Bayes "
         "credit moves, pi/432 is NOT promoted, F0 stays GEOMETRIC/open. Do NOT present hardening "
@@ -2155,40 +2168,33 @@ CONTRACTS = {
             "N3, the F4 automorphism action, and the great-circle Berry phase are taken as "
             "source-of-truth from epsilon_orbit_selection / epsilon_action_selection; this module "
             "embeds complex coherent states as rank-one J3(O) projectors (verified: embed(e_i)=E_i, "
-            "P o P = P, N3 = 0, Tr(P o Q) = |<psi|phi>|^2) and measures the holonomy and its "
-            "F4-invariance, re-deriving none of them.",
+            "P o P = P, N3 = 0, Tr(P o Q) = |<psi|phi>|^2), measures the slice holonomy, "
+            "and tests F4-invariance of overlap data.",
             "The transition sphere is the CP^1 in a complex (associative) 2-plane of O^3; its two "
             "poles are the orthogonal idempotents E1, E2 and the great circle is the "
             "minimal/geodesic loop. The phase is computed by the well-defined COMPLEX Bargmann "
             "product on this slice; the F4-transport argument proves INVARIANCE of the "
             "phase-determining trace data, NOT a re-evaluation of an octonionic Bargmann product "
             "(which is non-associative and ill-defined).",
-            "Intrinsicness rests on F4 being an isometry (verified here to ~1e-13) PLUS the "
-            "standard fact that the Berry phase = 1/2 * (round area) is isometry-invariant on a "
-            "two-point-homogeneous (rank-one symmetric) space; that differential-geometric fact is "
-            "CITED, not re-derived. The claim is that the phase-determining data is F4-invariant "
-            "and the loop genuinely octonionic, hence the phase is the same pi.",
+            "The tested F4 isometry preserves real overlap data; a Berry connection is not "
+            "constructed on the transported loops and its phase is not established by this check.",
         ),
         open_bridges=(
-            "This hardens only the FORM (the pi): it shows the kinetic holonomy is intrinsic and a "
-            "half-turn, but deriving that the FULL CHO dynamics realises THIS Berry/WZ kinetic term "
-            "(this target, this normalisation) rather than positing it stays open — the same "
-            "architecture seam berry_sigma_model_op2 / epsilon_action_selection carry.",
+            "The slice is contractible inside OP^2, so the slice c1=1 Berry bundle cannot extend "
+            "to a global line bundle there. The contraction is Lean-checked; the Chern-class "
+            "implication is standard topology, not Lean-formalized. An enlarged target remains open.",
             "The CONTENT half is untouched: every F4-invariant is flat on OP^2 "
             "(berry_sigma_model_op2), so the three eigenvalue-seeds still require an F4-BREAKING "
             "seed-selection term that this module does NOT supply — F0 and G1 stay charged.",
-            "Even with the pi shown intrinsic and orthogonality-forced, pi/432 is NOT promoted: the "
-            "432 = 16*27 measure is Schur-forced elsewhere (epsilon_measure_schur) and the "
-            "seed/absolute-hierarchy half has no derived selector; the half-turn ties pi to N_gen=3 "
-            "geometrically but does not by itself DERIVE the constant.",
+            "The slice phase does not derive pi/432: the physical 16*27 carrier, its measure, "
+            "and the seed/absolute hierarchy remain unselected.",
         ),
         kill_conditions=(
-            "Presenting the FORM hardening (pi intrinsic, half-turn from orthogonality) as DERIVING "
+            "Presenting the slice half-turn or F4 metric transport as DERIVING "
             "pi/432, promoting F0, or moving any Bayes credit — this module moves none; only the "
             "CONTENT half (the seeds), still open, could flip the sign.",
-            "Letting the F4-invariance be read as a re-evaluated octonionic Bargmann phase (it is "
-            "NOT — octonionic Tr(P1 P2 P3) is associator-ambiguous); the honest claim is INVARIANCE "
-            "of the real trace data plus the cited isometry-invariance of the half-area phase.",
+            "Treating F4 metric invariance as a global Berry connection or as a re-evaluated "
+            "octonionic Bargmann phase, despite the line-bundle obstruction.",
             "Claiming the CONTENT/seed half is closed or 'nearly closed' by this FORM result, or "
             "letting the orthogonal-poles / gamma=pi(1-cos theta) / F4-isometry / octonionic-support "
             "/ -1-sign facts drift silently.",
@@ -2199,36 +2205,13 @@ CONTRACTS = {
         ("F0", "S1"),
         STATUS_EXPLORATORY,
         VERDICT_OPEN,
-        "LOCALIZES the CONTENT (the three seeds) of pi/432 — berry_sigma_model_op2 proved a no-go "
-        "(N3 and every F4-invariant is flat on OP^2, so seed-selection requires an F4-BREAKING "
-        "term); this module tests whether the framework's OWN canonical F4-breaking object — the "
-        "rank-one triality-breaking vacuum spurion |tau><tau| (epsilon_rank_one_kernel, "
-        "spurion_bridge) — supplies it, and reports a TWO-SIDED result claiming ONLY what the "
-        "computation shows. [POSITIVE — the no-go is EVADED] the linear frame-breaking height "
-        "V_A(P) = Tr(P o A) has, on OP^2, critical points EXACTLY at the three primitive "
-        "idempotents E1,E2,E3 of A's eigenframe (the standard Morse theory of a height function on "
-        "the flag manifold F4/Spin(9)): the F4-gradient g_D = Tr((D.P) o A) vanishes (~1e-16) at "
-        "all three generations for a frame-diagonal A, gradient ASCENT from random OP^2 points "
-        "flows to the top generation (overlap 1.0000), and the F4-INVARIANT control A = I is flat "
-        "(V = Tr P = 1, gradient ~1e-15 — reproduces the no-go). So the three generations ARE the "
-        "critical set of the canonical frame-breaking potential, and the DIRECTION is "
-        "frame-canonical, NOT circular: any distinct-spectrum A in the generation frame gives the "
-        "SAME three critical points (only the values change). [HONEST OPEN — the magnitudes are "
-        "INPUT] the critical VALUES are V_A(E_i) = spec(A), so the seed MAGNITUDES are the spurion "
-        "spectrum (a tautology: seed in, seed out); and the canonical vacuum spurion is RANK-ONE, "
-        "lifting EXACTLY ONE level (V(E_tau) = 1, the whole OP^1 of idempotents orthogonal to "
-        "E_tau degenerate at value 0 — the geometric form of spurion_perturbation FACT 1), so "
-        "three ISOLATED tiers require CUMULATIVE orders A = E1 + eps0 E2 + eps0^2 E3 whose spectrum "
-        "(1, eps0, eps0^2) reproduces the generation cascade ladder, leaving the absolute scale "
-        "eps0^2 = pi/432 (the geometric measure) as the lone surviving input. NET: tightens "
-        "berry_sigma_model_op2's open clause 'seed-selection requires an F4-BREAKING term' into "
-        "'the F4-breaking term IS the rank-one vacuum spurion; it makes the three generations the "
-        "critical points (real, frame-canonical/non-circular DIRECTION), rank-one-ness forces the "
-        "cumulative-order cascade, and the lone open scalar is the absolute scale eps0^2 = pi/432'. "
-        "The CONTENT half is LOCALIZED to one scalar (the measure) but NOT closed: the seed "
-        "magnitudes are still input. No Bayes credit moves, pi/432 is NOT promoted, F0 stays "
-        "GEOMETRIC/open. Do NOT present evading the no-go (the FORM of selection) as deriving the "
-        "seeds.",
+        "Tests frame-breaking heights V_A(P)=Tr(P o A) on OP^2. The sampled distinct-spectrum "
+        "A has vanishing gradient at the three supplied frame idempotents, and ascent selects its "
+        "highest one. The values there are the input spectrum. A rank-one A lifts one level "
+        "and leaves an orthogonal degenerate critical manifold. A proposed cumulative-order "
+        "cascade reproduces its own input spectrum; neither the cascade nor pi/432 is derived. "
+        "F4-invariant potentials are constant on OP^2, but spontaneous symmetry breaking by an "
+        "invariant action on a larger configuration space is not excluded. No Bayes credit moves.",
         assumptions=(
             "The J3(O) trace metric Tr(P o Q), the three primitive idempotents E1,E2,E3 (the "
             "generation frame), the cubic norm N3, and the F4 = Aut(J3(O)) derivation/automorphism "
@@ -2236,34 +2219,25 @@ CONTRACTS = {
             "epsilon_action_selection; this module forms the linear height V_A(P) = Tr(P o A) and "
             "its F4-orbit gradient g_D = Tr((D.P) o A) and measures the critical set, re-deriving "
             "none of the underlying algebra.",
-            "That the three primitive idempotents are the critical points of a frame-diagonal "
-            "height function is the STANDARD Morse theory of a height function on the flag manifold "
-            "OP^2 = F4/Spin(9) (critical points = torus-fixed points = the eigenframe idempotents); "
-            "it is CITED, not re-derived. The NEW content is the identification of the height "
-            "function's linear term A with the framework's canonical rank-one vacuum spurion, and "
-            "the rank-one => one-level => cascade chain.",
+            "The tested height A is supplied in the generation frame; numerical samples alone "
+            "do not establish an exhaustive critical-set theorem.",
             "The canonical F4-breaking object is taken to be the rank-one triality-breaking vacuum "
             "spurion |tau><tau| = a primitive idempotent (epsilon_rank_one_kernel, spurion_bridge), "
             "and eps0^2 = pi/432 is taken from the measure (spurion_bridge); this module does NOT "
             "re-derive either — it tests what spectrum that spurion's height function selects.",
         ),
         open_bridges=(
-            "The seed MAGNITUDES are not derived: V_A(E_i) = spec(A) is a tautology (the seed is "
-            "put in as A's spectrum and read back as the critical values). The module localizes "
-            "WHERE the input sits (the spurion spectrum) and WHY it is forced into cascade form "
-            "(rank-one-ness), but does NOT remove it — F0 and S1 stay charged.",
+            "The seed magnitudes and cascade are not derived: V_A(E_i) reads back the supplied "
+            "spurion spectrum. Rank-one data alone leave a degenerate critical set.",
             "The generation ASSIGNMENT (which idempotent is the heaviest) is the residual S3/Weyl "
             "freedom — the 'which channel' input — untouched here; the height function fixes the "
             "critical SET (the three generations) but not the ordering.",
-            "Even with the three generations shown to be the critical points of the canonical "
-            "spurion's height function, pi/432 is NOT promoted: the absolute scale eps0^2 = pi/432 "
-            "is the lone surviving input and is fixed by the measure (epsilon_measure_schur, "
-            "spurion_bridge) elsewhere, not derived here; localizing the seam is not closing it.",
+            "The physical action, carrier, normalization and pi/432 remain open; the proposed "
+            "measure and the cascade cannot be inferred from this diagnostic.",
         ),
         kill_conditions=(
-            "Presenting the no-go EVASION (the three generations = critical points of the canonical "
-            "frame-breaking height) as DERIVING the seed magnitudes, promoting F0/S1, or moving any "
-            "Bayes credit — this module moves none; the magnitudes remain spec(A) input.",
+            "Presenting a rank-one spurion as selecting exactly three isolated critical points, "
+            "or the proposed cascade and seed magnitudes as derived and moving Bayes credit.",
             "Letting the frame-canonical (non-circular) DIRECTION be read as implying the "
             "MAGNITUDES are non-circular — they are not: spec(A) is the input. The honest claim is "
             "that the critical-point SET (the generations) is magnitude-free, NOT the values.",
@@ -2277,69 +2251,34 @@ CONTRACTS = {
         ("F0", "S1", "G1"),
         STATUS_EXPLORATORY,
         VERDICT_OPEN,
-        "CLOSEOUT of the OP^2 Berry/Wess-Zumino sigma-model route to pi/432 — a REPORTER (it "
-        "re-derives nothing and grants NO Bayes credit) that consolidates the three sigma-model "
-        "EXPLORATORY modules (berry_sigma_model_op2 #86, berry_pi_intrinsic_op2 #87, "
-        "f4_breaking_seed_op2 #88) and records the route as the FOURTH independent "
-        "converging-negative on the one missing dynamical action. Claim ONLY what the consolidation "
-        "shows. [CONVERGENCE] the sigma-model route reaches the SAME wall as the spectral-triple "
-        "route (f0_phase1_closeout: prefactor a4/a2 REFUTED, L_X-spectrum ratios PARTIAL) and the "
-        "topological-theta route (f0_theta_reality_gate: theta = 0): the entire remaining F0 gap is "
-        "ONE derived dynamical action that must both PRODUCE pi/432 and SELECT the three seeds — "
-        "now confirmed from the dynamical/topological side (asserted: all four routes name real "
-        "audited contracts). [SHARPENING — the one genuinely-new thing] the route says what KIND of "
-        "action is missing: #86's no-go proves any F4-INVARIANT action is flat on the vacuum "
-        "manifold OP^2, so the missing action must BREAK F4; #88 then shows the canonical "
-        "F4-breaking rank-one vacuum spurion supplies the DIRECTION (the three generations are "
-        "EXACTLY the Morse critical points of the frame-breaking height V_A(P)=Tr(P o A)) but NOT "
-        "the MAGNITUDE (the critical values are spec(A); the absolute scale is pi/432, the lone "
-        "surviving input). So 'need a derived action' sharpens to 'need a derived F4-BREAKING action "
-        "whose flux is pi/432 and whose spectrum is the seed' — DIRECTION solved, MAGNITUDE open. "
-        "[STANDING] the scoreboard sign does NOT flip (CONTENT/magnitude stays open): pi/432 stays "
-        "Berry/Schur GEOMETRIC, F0 stays GEOMETRIC/open, no Bayes credit moves, the earned floor "
-        "stays ln B = -3.2 < 0 (asserted). Source-of-truth tripwires (asserted): the three "
-        "sigma-model probes are still STATUS_EXPLORATORY/VERDICT_OPEN and still humble (>=1 open "
-        "bridge AND >=1 kill condition). Do NOT present the convergence or the F4-breaking "
-        "sharpening as deriving pi/432 or the seeds; recorded STATUS_EXPLORATORY / VERDICT_OPEN, "
-        "forbids only SILENT drift.",
+        "Reporter consolidating three exploratory sigma-model probes and four referenced "
+        "negative routes; it re-derives nothing and grants no Bayes credit. The chosen complex "
+        "slice has Berry holonomy pi, but its nontrivial line bundle cannot extend over OP^2 "
+        "because the slice contracts; F4 preservation of real overlaps does not establish a "
+        "global Berry connection. Every F4-invariant potential is constant on OP^2. A "
+        "distinct-spectrum frame spurion gives three critical points of V_A(P)=Tr(P o A), "
+        "but their values are the input spectrum; a rank-one spurion alone leaves degeneracy. "
+        "A physical action, carrier, normalization and seed magnitudes remain open. "
+        "The reporter checks that the probes remain exploratory/open and the scoreboard "
+        "floor remains ln B = -3.2; it does not prove uniqueness of the missing action.",
         assumptions=(
-            "The three sigma-model module results (#86 FORM-passes/CONTENT-no-go, #87 pi "
-            "F4-intrinsic, #88 generations = Morse critical points / values = spec(A)) and the four "
-            "converging-negative contracts (f0_spectral_action_heatkernel, spectral_action_432, "
-            "f0_theta_reality_gate, f4_breaking_seed_op2) are taken source-of-truth from their own "
-            "modules; this reporter re-derives NONE of them — it asserts their status/verdict and "
-            "consolidates the convergence and the sharpening.",
-            "The 'fourth converging-negative' framing rests on f0_phase1_closeout (the prefactor "
-            "and ratio routes) and f0_theta_reality_gate (the topological-theta route) being the "
-            "prior three independent routes to the same missing object; this module CITES that "
-            "established convergence, it does not re-run those routes.",
-            "The honest fork (the sign does not flip; the FORM/pi is settled, the MAGNITUDE/seed "
-            "stays open) and the lone input eps0^2 = pi/432 are taken from f4_breaking_seed_op2 / "
-            "spurion_bridge / epsilon_measure_schur; this module records them, it does not "
-            "re-derive the constant.",
+            "The reporter cites its source modules and tests their contract status, but does not "
+            "re-run their calculations or establish independence or uniqueness of the routes.",
+            "The slice contraction is Lean-checked; its Chern-class consequence and the "
+            "identification of the Berry bundle are standard arguments outside the Lean proof.",
         ),
         open_bridges=(
-            "The CONTENT/magnitude half stays open: the missing F4-BREAKING action that would "
-            "supply the absolute scale (= pi/432) and the seed magnitudes is LOCALISED by this "
-            "consolidation, not SUPPLIED — F0 and S1 stay charged.",
-            "This is a REPORTER over an EXPLORATORY arc: it adds no new derivation, and the "
-            "architecture seam the three sigma-model modules carry (deriving that the FULL CHO "
-            "dynamics realises THIS Berry/WZ sigma-model — this target, this normalisation, this "
-            "F4-breaking term — rather than positing it) is untouched here.",
-            "The four-route convergence is strong (negative) evidence that the missing object is "
-            "SINGULAR, but it does not PROVE uniqueness or exhaust all routes; the genuinely new "
-            "lever that could move the bottom line is the EXTERNAL datum sin^2 theta23 = 4/7 "
-            "(theta23_octant_prediction; DUNE / Hyper-K), not another internal derivation.",
+            "The slice Berry bundle cannot extend over OP^2; another construction or enlarged "
+            "carrier must be supplied before identifying a physical global kinetic term.",
+            "A derived action, carrier, normalization and seed magnitudes remain open. "
+            "F4-BREAKING data could arise spontaneously from an invariant action on a larger "
+            "configuration space.",
         ),
         kill_conditions=(
-            "Presenting the convergence or the F4-breaking sharpening as DERIVING pi/432 or the "
-            "seed magnitudes, promoting F0/S1/G1, or moving any Bayes credit — only BOTH halves "
-            "(FORM and CONTENT) passing would flip the sign, and the CONTENT/magnitude half stays "
-            "open.",
-            "Spinning the route as a positive result: reporting that the sigma-model 'works' or "
-            "that the FORM (pi) being settled and F4-intrinsic CLOSES the lever, without the "
-            "CONTENT/magnitude failure (the seeds are spec(A) input, the absolute scale is the lone "
-            "open pi/432) stated equally loudly.",
+            "Presenting the slice phase or metric transport as a global OP^2 Berry connection, "
+            "or as deriving pi/432 or the seed magnitudes and moving Bayes credit.",
+            "Treating flatness of invariant potentials on OP^2 as excluding spontaneous "
+            "symmetry breaking, or treating a rank-one spurion as a distinct-spectrum one.",
             "Letting the reporter drift: a sigma-model probe silently promoted out of "
             "EXPLORATORY/OPEN, the earned scoreboard floor silently moved off ln B = -3.2, or the "
             "four-route convergence silently reduced — the tripwire assertions must stay live.",
@@ -3128,7 +3067,7 @@ CONTRACTS = {
         ("F0", "Q1", "K1", "STAT1"),
         STATUS_DERIVED_BRIDGE,
         VERDICT_OPEN,
-        "Use as a consistency gate only: vacuum orbit, action-selected holonomy, "
+        "Use as a consistency gate only: vacuum orbit, chosen-slice holonomy, "
         "and unique trace space all agree on one ray representative, but the CHO "
         "action still has not derived that representative from first principles.",
         open_bridges=("Physical transition ray representative from CHO action dynamics.",),

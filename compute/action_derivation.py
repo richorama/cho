@@ -1,12 +1,12 @@
 """
-Action-level derivation of the triality-breaking holonomy theta = pi.
+Variation audit for the triality-breaking Berry-plus-kinetic action.
 =====================================================================
 
-This module supports `foundations/02_action.md` (legacy repair-pass item T1.0-T1.2). It
-turns the weakest step of `spurion_bridge.py` -- "the great circle is the
-minimal GEOMETRIC loop, so theta = pi" -- into a stronger statement: the great
-circle is the loop selected by a written-down free-particle (geodesic) action on
-the transition two-level sphere, and that selection is what fixes theta = pi.
+This module supports `foundations/02_action.md`. It separates two claims that
+were previously conflated: the equator is a closed geodesic of the kinetic
+term, and the equator is stationary for the full action including Berry area.
+The first is true; the second is false for the proposed nonzero Berry
+coefficient.
 
 Why this matters
 ----------------
@@ -21,11 +21,11 @@ on the unit transition sphere with the round (Fubini-Study) metric g, and shows
 the CLOSED extremals of S_free are exactly the great circles, because a curve is
 an extremal of S_free iff it is a geodesic iff its geodesic curvature vanishes.
 
-The honest residual: this replaces "minimal geometric loop" with "closed
-geodesic of the natural free action on the transition sphere." It does NOT yet
-derive, from a spacetime/lattice CHO action, that (a) the relevant configuration
-space is this rank-one two-level sphere and (b) the free action is the correct
-weight. Those remain inputs, tracked in OPERATOR_GAP_AUDIT.md and 02_action.md.
+The test uses a smooth closed-loop deformation that keeps the equator's start,
+end, and antipodal midpoint fixed. Its first variation of the full action is
+`-pi/2`, so the Berry term changes the equations of motion. The phase `pi`
+remains a valid geometric holonomy of the chosen equator, but this action does
+not select it as a stationary path.
 
 Run:
     PYTHONDONTWRITEBYTECODE=1 python3 compute/action_derivation.py
@@ -126,7 +126,7 @@ def scan_closed_geodesics(samples: int = 25) -> GeodesicScan:
 
 
 # --------------------------------------------------------------------------
-# Berry phase of the action-selected loop
+# Berry phase of a chosen slice loop
 # --------------------------------------------------------------------------
 
 
@@ -155,34 +155,75 @@ class ActionResult:
     selected_solid_angle: float
     theta: float
     eps0_sq: float
-    geodesic_selected: bool
-    theta_is_pi: bool
+    kinetic_term_selects_geodesic: bool
+    slice_phase_is_pi: bool
+    full_action_variation: float
+    full_action_stationary: bool
 
 
-def derive_theta_from_action() -> ActionResult:
-    scan = scan_closed_geodesics()
+def deformed_equator_action(
+    amplitude: float,
+    theta_coefficient: float = np.pi,
+    samples: int = 20000,
+) -> float:
+    """Evaluate the proposed full action on a smooth equator deformation.
 
-    # The free action's closed extremal is the curve with vanishing geodesic
-    # curvature: the great circle (equator). Confirm it is the unique zero.
+    In spherical coordinates, alpha(t)=pi/2+amplitude*sin(2*pi*t)^2 and
+    phi(t)=2*pi*t. The deformation fixes the loop endpoints and its
+    antipodal midpoint. The area is evaluated in the north-pole gauge.
+    """
+    t = (np.arange(samples, dtype=float) + 0.5) / samples
+    profile = np.sin(2.0 * np.pi * t) ** 2
+    profile_dot = 2.0 * np.pi * np.sin(4.0 * np.pi * t)
+    alpha = np.pi / 2.0 + amplitude * profile
+    alpha_dot = amplitude * profile_dot
+    phi_dot = 2.0 * np.pi
+    kinetic_density = 0.5 * (
+        alpha_dot**2 + np.sin(alpha) ** 2 * phi_dot**2
+    )
+    solid_angle_density = (1.0 - np.cos(alpha)) * phi_dot
+    dt = 1.0 / samples
+    return float(
+        np.sum(kinetic_density - theta_coefficient * solid_angle_density / (2.0 * np.pi))
+        * dt
+    )
+
+
+def full_action_equator_variation(
+    theta_coefficient: float = np.pi,
+    step: float = 1e-4,
+) -> float:
+    """Centered finite-difference variation; the analytic value is -theta/2."""
+    return (
+        deformed_equator_action(step, theta_coefficient)
+        - deformed_equator_action(-step, theta_coefficient)
+    ) / (2.0 * step)
+
+
+def audit_berry_action_candidate() -> ActionResult:
+    # The kinetic term alone has the equator as a closed geodesic.
     great_kappa = numerical_geodesic_curvature(latitude_loop(np.pi / 2.0))
     off_kappa = numerical_geodesic_curvature(latitude_loop(np.pi / 3.0))
-    geodesic_selected = bool(great_kappa < 1e-2 and off_kappa > 1e-1)
+    kinetic_term_selects_geodesic = bool(great_kappa < 1e-2 and off_kappa > 1e-1)
 
     # The selected closed geodesic encloses a hemisphere: Omega = 2 pi.
     selected_omega = solid_angle_of_latitude(np.pi / 2.0)
-    # Berry phase of the action-selected loop fixes theta.
+    # The equator's geometric Berry phase is pi; this does not imply stationarity.
     theta = abs(berry_phase_of_latitude(np.pi / 2.0))
-    theta_is_pi = bool(abs(theta - np.pi) < 1e-3)
+    slice_phase_is_pi = bool(abs(theta - np.pi) < 1e-3)
 
-    eps0_sq = theta / BRIDGE_DIM
+    conditional_eps0_sq = theta / BRIDGE_DIM
+    full_action_variation = full_action_equator_variation()
     return ActionResult(
         great_circle_curvature=great_kappa,
         nongeodesic_curvature=off_kappa,
         selected_solid_angle=selected_omega,
         theta=theta,
-        eps0_sq=eps0_sq,
-        geodesic_selected=geodesic_selected,
-        theta_is_pi=theta_is_pi,
+        eps0_sq=conditional_eps0_sq,
+        kinetic_term_selects_geodesic=kinetic_term_selects_geodesic,
+        slice_phase_is_pi=slice_phase_is_pi,
+        full_action_variation=full_action_variation,
+        full_action_stationary=abs(full_action_variation) < 1e-6,
     )
 
 
@@ -193,14 +234,13 @@ def derive_theta_from_action() -> ActionResult:
 
 def main() -> None:
     print("=" * 78)
-    print("  ACTION-LEVEL DERIVATION OF theta = pi  (legacy T1.0-T1.2)")
+    print("  BERRY + KINETIC ACTION VARIATION AUDIT")
     print("=" * 78)
     print()
     print("Candidate free-particle action on the transition sphere S^2:")
     print("    S_free[gamma] = (1/2) * integral |gamma'(t)|^2 dt")
-    print("Its closed extremals are the closed geodesics = great circles.")
-    print("The triality-breaking loop is therefore NOT chosen as 'shortest loop';")
-    print("it is the stationary configuration of a written-down action.")
+    print("The equator is a closed geodesic of the kinetic term alone.")
+    print("The Berry area term contributes to the full Euler-Lagrange variation.")
     print()
 
     scan = scan_closed_geodesics()
@@ -216,25 +256,32 @@ def main() -> None:
         )
     print()
 
-    result = derive_theta_from_action()
-    print("Action-selected loop (the closed geodesic, equator):")
+    result = audit_berry_action_candidate()
+    print("Chosen equator (a kinetic geodesic, not a full-action extremal):")
     print(f"  geodesic curvature (great circle) = {result.great_circle_curvature:.4e}  (target 0)")
     print(f"  geodesic curvature (60 deg loop)  = {result.nongeodesic_curvature:.4e}  (nonzero)")
     print(f"  enclosed solid angle Omega        = {result.selected_solid_angle:.6f}  (= 2 pi)")
     print(f"  Berry phase |gamma| = Omega/2     = {result.theta:.6f}  (pi = {np.pi:.6f})")
+    print(f"  full-action variation along fixed-endpoint deformation = "
+          f"{result.full_action_variation:.8f} (analytic: {-np.pi/2:.8f})")
     print()
-    print("Consequence for the single knob:")
+    print("Conditional arithmetic only (the action does not select this path):")
     print(f"  epsilon0^2 = theta / dim(A_Weyl x J3(O)) = {result.theta:.6f} / {BRIDGE_DIM}")
     print(f"             = {result.eps0_sq:.8f}")
     print(f"  pi / 432   = {np.pi / 432.0:.8f}")
     print()
 
     checks = [
-        ("free action selects the closed geodesic (great circle)", result.geodesic_selected),
+        ("kinetic term has the equator as a closed geodesic",
+         result.kinetic_term_selects_geodesic),
         ("selected loop encloses Omega = 2 pi (hemisphere)",
          abs(result.selected_solid_angle - 2.0 * np.pi) < 1e-9),
-        ("action-selected Berry phase gives theta = pi", result.theta_is_pi),
-        ("epsilon0^2 = pi/432 follows from theta and the 432 trace space",
+        ("chosen equator has geometric Berry phase pi", result.slice_phase_is_pi),
+        ("Berry term gives the predicted nonzero variation -pi/2",
+         abs(result.full_action_variation + np.pi / 2.0) < 1e-6),
+        ("the equator is not stationary for the full candidate action",
+         not result.full_action_stationary),
+        ("if theta=pi and dim=432 are supplied, theta/dim=pi/432",
          abs(result.eps0_sq - np.pi / 432.0) < 1e-9),
     ]
     print("FAILURE-CLOSED CHECKS")
@@ -245,22 +292,17 @@ def main() -> None:
 
     all_pass = all(ok for _, ok in checks)
     if all_pass:
-        print("VERDICT: the pi factor is now selected by a written-down free action on")
-        print("the transition sphere, upgrading 'minimal geometric loop' (spurion_bridge")
-        print("Block 4) to 'closed geodesic of S_free'. This is a genuine, if partial,")
-        print("action-level derivation.")
+        print("VERDICT: the variation check confirms the candidate full action")
+        print("does not make the equator stationary. The phase pi is geometric,")
+        print("not selected by this action.")
     else:
-        print("VERDICT: at least one check failed; theta = pi is NOT action-selected here.")
+        print("VERDICT: the variation audit failed; inspect the checks above.")
     print()
-    print("HONEST RESIDUAL (still open, tracked in 02_action.md / OPERATOR_GAP_AUDIT.md):")
-    print("  * that the configuration space IS the rank-one two-level transition sphere")
-    print("    must come from the CHO Yukawa map, not be assumed;")
-    print("  * that S_free (free particle) is the correct weight must follow from the")
-    print("    CHO lattice/information action, not be posited;")
-    print("  * the 432 = 16*27 trace space is justified in spurion_bridge.py Block 2 by")
-    print("    equivariance + Jordan closure, which is itself not yet an action theorem.")
-    print("  Until those close, F0 status is 'action-derived pi factor, full theorem")
-    print("  pending' -- an upgrade over 'open bridge', not a completed proof.")
+    print("HONEST RESIDUAL:")
+    print("  * derive a physical action and its configuration space from CHO dynamics;")
+    print("  * derive a global/appropriate Berry or WZ structure (the slice bundle")
+    print("    does not extend over OP^2);")
+    print("  * derive the carrier and normalized measure, not just 16*27 arithmetic.")
 
 
 if __name__ == "__main__":

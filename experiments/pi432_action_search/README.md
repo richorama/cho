@@ -12,9 +12,10 @@ derive an F4-breaking dynamical action whose flux gives pi/432
 and whose spectrum gives the seed
 ```
 
-That is stricter than recognizing the number. The durable pieces already point to
-`pi/432 = (Berry/WZ pi) * 1/(16*27)`. The missing object is the action principle
-that chooses the flux, carrier, and seed spectrum.
+That is stricter than recognizing the number. A slice Berry phase `pi` and the
+dimension product `16*27` give candidate arithmetic, not a derived physical
+coefficient. The slice Berry line bundle cannot extend over `OP2`, and an
+action, carrier, normalization, level and seed spectrum remain open.
 
 ## Quarantine Rules
 
@@ -38,12 +39,28 @@ direct derivations.
      minimal Berry/WZ flux via moment-map or symplectic-reduction logic.
    - Acceptance target: an action/reduction that selects the `Delta_9 x J3(O)`
      carrier and level-one flux without inserting them.
+   - Boundary result: `moment_map_op2_obstruction.py` exactly rules out a
+     Hamiltonian `F4` moment map on `OP^2` itself; the remaining route must use
+     a larger symplectic carrier or a reduction with additional structure.
 
 2. `anomaly_wz_inflow.py`
    - Attack: treat `pi/432` as a Wess-Zumino/anomaly/inflow coefficient, not as a
      heat-kernel coefficient.
    - Acceptance target: an anomaly polynomial or descent construction whose
      normalized boundary term forces denominator `432` and level `1`.
+   - Bounded result: an exact Weyl-reflection calculation finds no cubic
+     invariant for `Spin(9)`, `F4`, or `E6`; conventional local 4D
+     perturbative gauge-anomaly descent in these groups therefore cannot select
+     `1/432`. This does not exclude global anomalies or an intrinsic sigma-model
+     WZ term; the factor-product scan remains arithmetic only.
+   - Globalization obstruction: the complex transition `CP1` contracts in `OP2`
+     through primitive idempotents, as checked in
+     [`formal/CHO/BerrySlice.lean`](../../formal/CHO/BerrySlice.lean). By
+     homotopy invariance of `c1`, its Berry line bundle with `c1 = ±1` cannot be
+     the restriction of a line bundle on `OP2`. The contraction is Lean-checked;
+     the Chern-class implication is standard topology, not yet formalized.
+     Slice phases remain valid; enlarged targets or additional structure remain
+     possible.
 
 3. `jordan_nonassoc_spectral_action.py`
    - Attack: replace the killed finite associative spectral-action route with a
@@ -108,6 +125,50 @@ spectrum.
 
 ## First Concrete Candidate
 
+`action_go_no_go.py` is the bounded graduation gate for the current candidate.
+It distinguishes the filling-independent bare integer-level phase from the
+candidate's carrier-divided half-turn lift: at level one the latter changes by
+`2*pi/432` under a change of filling, and exponentiating the WZ action after
+dividing by 432 also fails the filling-independence test. Verdict: **no-go for
+this observable definition**, not a no-go for a separately derived invariant
+observable. Carrier/democracy, nonzero primitive level, and frame ordering
+remain unselected; the seed calculation is conditional on its supplied flux and
+entropy functional. The gate is included in `run_everything.py`.
+
+`holonomy_distance_observable.py` tests a possible escape: evaluate the
+unitary holonomy directly and use its normalized mean absolute eigenphase.
+For an assumed rank-432 holonomy with one eigenphase `pi` and the others zero,
+this is filling-independent and equals `pi/432`. But the same data give
+`pi/sqrt(432)` using the normalized Hilbert--Schmidt phase and `pi` using the
+operator norm. The rank, holonomy representation, and choice of observable
+therefore remain inputs; this is a candidate, not a derivation. It is also
+included in `run_everything.py`.
+
+`holonomy_geodesic_action.py` improves that attempt: instead of fixing a
+spectrum, minimize the normalized Hilbert--Schmidt phase length over carrier
+holonomies with determinant `-1`. The exact Lean theorem
+`wzCarrierMeanSquare_phase_lower_bound` proves the lower bound
+`(pi/432)^2`, and `wzCarrierMeanSquare_phase_minimum` proves it is attained by
+uniform phases. Taking the square root gives `pi/432` without dividing a WZ
+lift. The normalized L1 and operator-norm phase costs have the same minimum
+value in this determinant sector, though their minimizers differ. This is a
+substantive conditional bridge, not yet a CHO derivation: the rank-432 carrier,
+its determinant half-turn sector, and the dynamical choice of a shortest
+holonomy action still need independent justification. The carrier bundle
+realizing the determinant sector also needs construction; if its determinant
+line is the nontrivial Berry line, it inherits the known obstruction to
+extension over `OP^2`. For factorized `16 x 27` holonomy, Lean checks that a
+determinant sign on the 27-factor cancels and that determinant-one factors
+cannot yield the required sector. Connected real-orthogonal representations
+containing the identity are determinant one, even after complexification.
+For a half-turn on the 16-factor repeated across the 27-factor, Lean proves a
+phase-list RMS minimum of `pi/16`, not `pi/432`; the matrix-spectral
+interpretation is not formalized. More general complex or non-factorized
+connections remain possible. Separately, Lean rules out continuous closed
+27th and 432nd roots of the unit-winding Berry transition, with any initial
+phase; local roots and other Berry data or carrier constructions are not
+excluded. The probe is included in `run_everything.py`.
+
 `candidate_wz_jordan_entropy_action.py` is the first actual action-functional
 attempt. It tests
 
@@ -123,27 +184,31 @@ The Euler-Lagrange equations output the seed ratios
 derivation. Supporting gates now reduce the assumptions:
 
 - `wz_flux_normalization_gate.py`: `Phi = pi/432` follows conditionally from WZ
-  half-flux normalized over the Schur carrier `16*27`.
+  half-flux normalized over the Schur carrier `16*27`. The half-flux is a
+  filling-dependent real lift, so defining this as an invariant observable
+  requires an additional prescription. Dividing the WZ action itself by 432
+  before exponentiation instead requires its integer level to be divisible by
+  432 for filling independence; Lean checks this conditional obstruction.
 - `wz_level_integrality_gate.py`: filling-independence quantizes the WZ
   coefficient to an integer level; the primitive nonzero level gives half-flux
   `pi`, so the continuous coefficient is killed, while level-one primitiveness
   and the carrier still need the full CHO action.
-- `uniqueness_gate.py`: reframes the carrier `16*27` from existence to
-  uniqueness. Naive integer numerology is non-unique (432 has nine factor pairs,
-  several CHO-meaningful), but among the divisors of 432 only `16` and `27` are
-  irreducible-module dimensions of the CHO structure-group chain, so the
-  Schur-flat carrier `(16,27)` is unique -- conditional on the two-factor ansatz,
-  E6-over-F4 normalization of the `27`, and primitive WZ level.
-- `multi_factor_carrier_gate.py`: attacks the *two-factor ansatz* the uniqueness
-  gate left open. Enumerating every irreducible-dimension decomposition of 432
-  shows two factors are NOT forced by irreducibility alone (five carriers exist:
-  one `k=2`, two `k=3`, two `k=4`), so knob (1) is real. But the exceptional
-  Jordan factor `27=J3(O)` appears in exactly ONE of the five (the carrier
-  `16*27`); the dim-27 look-alike `3*3*3` is SU(3)-reducible (`10+8+8+1`) and so
-  cannot carry the flat `1/27` Schur weight. Hence requiring the `27` to enter as
-  the E6-irreducible `J3(O)` already forces the two-factor shape: knob (1)
-  collapses into knob (2), and the F4 alternative `26` cannot even divide 432.
-  The three named residual knobs reduce to two. Diagnostic; moves no credit.
+- `uniqueness_gate.py`: finds a unique **dimension split** `(16,27)` within its
+  declared module-dimension catalog, not a unique pair of groups or carrier
+  geometries. In particular, `Spin(9) × G2` gives a competing 16×27 product:
+  the real irreducible G2 module `Sym^2_0(R^7)` has dimension 27 but is not the
+  Albert Jordan module. Even the 16-dimensional factor is not unique by
+  dimension (`SO(16)` has its real vector representation). WZ integrality
+  allows every integer level, including zero; it does not select the primitive
+  nonzero `|k|=1`.
+- `multi_factor_carrier_gate.py`: enumerates every irreducible-dimension
+  decomposition of 432 and finds five, so two factors are not forced by
+  irreducibility alone. If `J3(O)` is already specified as an irreducible
+  27-dimensional factor, `(16,27)` is the only matching decomposition. The
+  reducible `3*3*3` alternative is excluded by Schur flatness, but a distinct
+  irreducible `G2` 27 remains dimensionally viable and is not the Albert module.
+  The E6/J3(O) carrier identity and WZ level therefore remain open inputs.
+  Diagnostic; moves no credit.
 - `f4_invariant_action_census.py`: attacks the DYNAMIC side. Builds `Spin(9)`
   explicitly from octonion left-multiplications (Clifford `Cl(9,0)` on `R^16`)
   and counts the free continuous parameters of the most general F4-invariant
@@ -198,12 +263,13 @@ derivation. Supporting gates now reduce the assumptions:
   (`= dim F4/Spin(9) = OP^2`), with `52 = 36 + 16`. A concrete invariant
   potential `V(X)=Tr((XoX-X)^2)` vanishes precisely on the rank-one idempotents
   (`OP^2`) and is positive off them, so the vacuum is dynamically selected and is
-  flat along exactly those 16 Goldstone directions. The breaking data give
-  `432 = 16 x 27` intrinsically. So criterion (2)'s spontaneous F4 -> Spin(9) is
-  exhibited on the real f4, not just the S3 shadow; only the `pi` numerator and
-  the WZ level remain open.
-- `berry_halfturn_pi_gate.py`: derives that `pi` numerator, exactly. It is the
-  partner of the breaking gate (which fixed the denominator `432 = 16 x 27`). On
+  flat along exactly those 16 Goldstone directions. This computes 16 Goldstone
+  directions and the 27-dimensional ambient Albert algebra; their dimensions
+  multiply to 432, but the gate does not derive an external tensor product or a
+  physical `1/432` measure. So criterion (2)'s spontaneous F4 -> Spin(9) is
+  exhibited on the real f4, not just the S3 shadow; the physical carrier and
+  normalization remain open.
+- `berry_halfturn_pi_gate.py`: derives the geometric half-turn `pi`, exactly. On
   the `OP^2` vacuum manifold the minimal transition two-sphere is the `CP^1` of
   rank-one idempotents; five of its points (`|0>,|+>,|+i>,|->,|-i>`) have
   Gaussian-rational projectors, verified here to be genuine primitive idempotents
@@ -213,12 +279,12 @@ derivation. Supporting gates now reduce the assumptions:
   octant triangle gives `<0|+><+|+i><+i|0> = 1+i` (argument exactly `pi/4`, half
   the `pi/2` octant solid angle), and the equatorial great circle gives
   `(1+i)^4 = -4` (argument exactly `pi`, holonomy `exp(i pi) = -1`, the SU(2)
-  sign flip), so the minimal half-turn flux is exactly `pi` and the Berry bundle
+  sign flip), so the minimal half-turn flux is exactly `pi` and this Berry bundle
   has first Chern number `c1 = 1`. This hardens the prior float computations
   (`berry_pi_intrinsic_op2.py`, `wz_chain_origin_gate.py`) to exactness on the
-  carrier itself. With the breaking gate, `pi/432 = (half-turn pi)/(16 x 27)`
-  has both factors derived from geometry; what stays open is the
-  flux-over-carrier normalisation and the CHO action that contains the term.
+  chosen slice. Together with `16 x 27 = 432` this gives candidate arithmetic
+  `pi/432`, but not the physical product carrier, measure normalization, or
+  action-level WZ integer level.
 - `flux_normalization_uniqueness_gate.py`: sharpens exactly that open
   normalisation -- the *division* itself. The earlier
   `wz_flux_normalization_gate.py` declared a single "Schur weight 1/432" for
@@ -233,9 +299,10 @@ derivation. Supporting gates now reduce the assumptions:
   with exactly two invariant vectors (`E11` and `E22+E33`), i.e.
   `27 = 1 + 1 + 9 + 16`, so the `1/27` is NOT forced by invariance -- the
   Spin(9)-invariant normalisations form a 5-parameter family and the democratic
-  `Tr/27` is singled out only as the unique tracial one. So `pi/432` has no free
-  continuous parameter once the democracy (traciality / maximal-entropy) principle
-  is adopted; what stays open is that CHO dynamics must SELECT that one principle.
+  `Tr/27` is singled out only as the unique tracial one. Thus the trace
+  normalization has no free continuous parameter once democracy is adopted for
+  this selected carrier; CHO selection of the carrier and that principle remain
+  open.
 - `free_energy_unification_gate.py`: shows the residual that the previous two
   gates left -- the flux gate's *democracy* and the seed gate's *Gibbs cascade* --
   is a SINGLE principle. Both are members of one free-energy functional
@@ -344,27 +411,32 @@ machinery. This is the best sandbox answer so far, but it still has to be
 derived from full CHO dynamics before touching core claims.
 
 `boundary_variation_gate.py` is the next hinge. It varies the boundary endpoints
-on `OP2 x OP2` with the overlap functional `B(P,Q)=Tr(P o Q)`. Gradient descent
-forces `B -> 0`, so the endpoints become an orthogonal primitive pair and
-complete to a Jordan frame. The result is real progress, but the overlap term is
-symmetric: it gives an unordered pair. The WZ orientation/order remains open.
+on `OP2 x OP2` with the overlap functional `B(P,Q)=Tr(P o Q)`. Sampled gradient
+descents approach `B=0`; they do not prove global convergence. Lean now proves
+that zero is a global minimum, that it implies Jordan orthogonality, and that
+trace-one idempotents at zero overlap complete to a primitive Jordan frame.
+It also proves that the global maximum is one and occurs exactly for equal
+idempotents.
+The overlap term is symmetric, so the WZ orientation/order remains open.
 
 `boundary_metric_origin_gate.py` narrows why the overlap term is the natural
 boundary cost. For primitive idempotents, `Tr(P o Q)` is the rank-one transition
 probability; on the boundary `CP1` it is `cos^2(theta/2)`, so minimizing it
 maximizes Fubini-Study endpoint distance. It is preserved by `F4`, so it is the
-canonical two-point contrast. What remains open is the dynamical choice of the
-linear monotone/coefficient and its coupling to the WZ term.
+canonical two-point contrast. Lean proves its full `[0,1]` range for trace-one
+idempotents, with zero exactly at orthogonal pairs and one exactly at equal
+idempotents; it also proves the exact `cos²(theta/2)` formula on the transition
+CP1. What remains open is the dynamical choice of the linear monotone/coefficient
+and its coupling to the WZ term.
 
-`oriented_wz_boundary_gate.py` attacks that orientation gap. It tracks the
-oriented WZ action rather than only the unit holonomy: at the geodesic half-turn
-`exp(i*pi)=exp(-i*pi)=-1`, so the U(1) phase alone cannot orient the pair, but
-the oriented action distinguishes `+pi` from `-pi`. Conditional on the oriented
-WZ boundary, the completed frame carries grades `(0,1,2)` and the reversed
-boundary carries `(2,1,0)`. What remains is deriving this oriented boundary term
-from full CHO dynamics.
+`oriented_wz_boundary_gate.py` addresses that orientation gap. At the geodesic
+half-turn `exp(i*pi)=exp(-i*pi)=-1`. The signs of the real action lifts differ,
+but so do two fillings of the same loop by `2*pi`; the sign alone is not a
+filling-independent orientation. The code assigns grades `(0,1,2)` and
+`(2,1,0)` to opposite orderings rather than deriving them. The ordering mechanism
+and the boundary term's origin in CHO dynamics remain open.
 
-`wz_chain_origin_gate.py` connects orientation and integrality. On the transition
+`wz_chain_origin_gate.py` connects curvature and integrality. On the transition
 `CP1`, the primitive Berry/WZ curvature is half the solid-angle form, so its
 full-sphere action is `2*pi` and its first Chern number is `1`. Thus level one is
 the primitive nontrivial integral WZ chain rather than a continuous coefficient;

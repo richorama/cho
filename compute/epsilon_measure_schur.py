@@ -1,6 +1,10 @@
 """
-F0 Schur witness: the 1/16 and 1/27 in epsilon0^2 = pi/432 are forced by
-IRREDUCIBILITY, not chosen.
+F0 Schur witness: compact averages versus algebraic commutant projections.
+
+CORRECTION: the real cubic-norm group on J3(O) contains nonorthogonal
+dilations. Its scalar commutant gives the algebraic projection I/27, but the
+Frobenius calculation below does not establish a normalized Haar/probability
+average on orthogonal rank-one projectors. H4 normalization is NOT closed.
 
 `epsilon_measure_audit.py` checks the *value* pi/432 and excludes nearby
 alternatives. `epsilon_measure_witness.py` isolates the seam (H4) and keeps it
@@ -15,8 +19,9 @@ The angular pi is the Berry half-turn (epsilon_free_action). The open question
 was the "1/dim" normalization: WHY is the invariant transition measure flat,
 weight 1/dim per state, rather than some other invariant weighting?
 
-Schur's lemma answers it. For a compact group G acting on a real module V of
-dimension d, the unique G-invariant average of ANY rank-one projector P is
+Schur's lemma answers the compact case. For a compact group G acting
+orthogonally on a real module V of dimension d, the normalized Haar average
+of ANY rank-one orthogonal projector P is
 
     <P>_G  =  (Reynolds projection of P onto the commutant of G).
 
@@ -24,26 +29,28 @@ If V is IRREDUCIBLE the commutant of symmetric operators is just {c*I}, so
 
     <P>_G  =  (tr P / d) * I  =  (1/d) * I        (flat, weight 1/d per state).
 
-So "flat 1/dim" is a THEOREM whenever the module is irreducible -- nothing is
-chosen. This module witnesses, with the project's own group-theory machinery:
+So "flat 1/dim" is a THEOREM in this compact orthogonal irreducible setting.
+This module witnesses, with the project's own group-theory machinery:
 
   * SANITY  SO(5) on R^5 irreducible  -> average rank-1 projector = I/5.
   * 16 = Delta_9 under Spin(9) irreducible (commutant 1) -> weight 1/16.
   * 27 = J3(O) under F4 = Der(J3O) is REDUCIBLE (commutant 2, 27 = 1 + 26):
     F4 alone does NOT give a flat 1/27 -- the identity/trace direction keeps
     its own weight 1/3. F4 is insufficient.
-  * 27 = J3(O) under the full E6 = f4 (+) traceless-L_X (dim 78, closes under
-    bracket) is IRREDUCIBLE (commutant 1) -> flat weight 1/27. E6 is the
+  * 27 = J3(O) under the real E6 = f4 (+) traceless-L_X (dim 78, closes under
+    bracket) has scalar commutant -> algebraic projection I/27. E6 is the
     reduced structure group preserving the cubic norm N3 (the Freudenthal
     determinant) -- the SAME invariant as the generation-cascade seesaw.
 
-WHAT THIS CLOSES: the 1/16 and 1/27 normalizations are promoted from an
-assumption (H4) to a Schur/irreducibility theorem. The flat measure is forced.
+WHAT THIS CLOSES: the compact Spin(9) average gives 1/16. The scalar
+commutant calculation gives I/27 only as an algebraic projection, not a
+derived invariant probability measure for the real E6 action.
 
 WHAT REMAINS OPEN (do not overclaim): why the transition phase space is the
 PRODUCT Delta_9 (x) J3(O) with the two factors averaged independently. That is
 a representation-identification, much sharper than "derive a measure", but it is
-still the live F0 seam. F0 is NOT promoted to DERIVED by this module alone.
+still a live F0 seam, alongside the E6 averaging interpretation. F0 is NOT
+promoted to DERIVED by this module.
 
 Run:
     PYTHONDONTWRITEBYTECODE=1 python3 compute/epsilon_measure_schur.py
@@ -62,7 +69,7 @@ from epsilon_weyl_isomorphism import (
     so9_from_clifford,
     _vec,
 )
-from epsilon_state_count import jordan_to_vec
+from epsilon_state_count import jordan_to_vec, vec_to_jordan
 from jordan_eigenvalue_generations import JordanElement
 
 PI = math.pi
@@ -106,9 +113,12 @@ def commutant_basis(gens, d, tol=TOL):
 
 
 def reynolds_average(proj, onb):
-    """Exact G-invariant average of `proj` = Frobenius projection onto the
-    commutant span (Schur).  For an irreducible module this collapses to
-    (tr proj / d) * I."""
+    """Frobenius projection onto the commutant.
+
+    This equals a normalized Haar average for a compact orthogonal action.
+    A scalar commutant gives (tr proj / d) * I algebraically even for the
+    noncompact real E6 action; it does not construct a probability average.
+    """
     out = np.zeros_like(proj, dtype=float)
     for q in onb:
         out += np.sum(q * proj) * q
@@ -131,6 +141,36 @@ def _rank_one(d, idx=0):
     e = np.zeros(d)
     e[idx] = 1.0
     return np.outer(e, e)
+
+
+def cubic_norm_dilation(scale):
+    """Real cubic-norm symmetry induced by diag(s, 1/s, 1), with s > 0."""
+    if not math.isfinite(scale) or scale <= 0:
+        raise ValueError("scale must be finite and positive")
+    return np.diag([scale ** 2, scale ** -2, 1.0]
+                   + [scale ** -1] * 8 + [scale] * 8 + [1.0] * 8)
+
+
+def e6_averaging_obstruction():
+    """Witness why the real cubic-norm action is not a compact orthogonal one."""
+    dilation = cubic_norm_dilation(2.0)
+    sample = np.arange(1.0, DIM_J3O + 1.0)
+    before = vec_to_jordan(sample).determinant()
+    after = vec_to_jordan(dilation @ sample).determinant()
+    v = np.zeros(DIM_J3O)
+    v[:2] = 1.0 / math.sqrt(2.0)
+    projector = np.outer(v, v)
+    conjugated = dilation @ projector @ np.linalg.inv(dilation)
+    density = np.eye(DIM_J3O) / DIM_J3O
+    moved_density = dilation @ density @ dilation.T
+    moved_density /= np.trace(moved_density)
+    return {
+        "cubic_relative_drift": abs(after - before) / max(1.0, abs(before)),
+        "trace_norm_ratio_on_e1": dilation[0, 0] ** 2,
+        "conjugated_projector_asymmetry": float(np.max(np.abs(conjugated - conjugated.T))),
+        "conjugated_projector_idempotency": float(np.max(np.abs(conjugated @ conjugated - conjugated))),
+        "normalized_congruence_flat_drift": float(np.max(np.abs(moved_density - density))),
+    }
 
 
 # --------------------------------------------------------------------------- #
@@ -179,7 +219,8 @@ def _jordan_traceless_multiplications(tensor):
 def weight_j3o():
     """27 = J3(O): F4 alone is reducible (1 + 26); the full E6 is irreducible.
 
-    Returns a dict with the F4 and E6 results plus the E6 closure checks.
+    Returns the compact F4 average and the algebraic E6 commutant projection.
+    The historical e6_mean_diag/e6_max_off keys do not certify a Haar average.
     """
     tensor = jordan_product_tensor()
     f4, _ = derivation_algebra(tensor)
@@ -220,6 +261,7 @@ def main():
     so5_comm, so5_off = sanity_so5()
     d9_comm, d9_mean, d9_off = weight_delta9()
     j = weight_j3o()
+    gap = e6_averaging_obstruction()
 
     rows = [
         WeightRow("R^5  (sanity)", "SO(5)", so5_comm, so5_comm == 1,
@@ -231,16 +273,16 @@ def main():
                   f"reducible 1+26: identity keeps weight {j['f4_top_weight']:.3f}=1/3"),
         WeightRow("J3(O) = 27", "E6 (cubic)", j["e6_commutant"],
                   j["e6_commutant"] == 1, "1/27",
-                  "irreducible -> flat 1/27 (full cubic-norm group)"),
+                  "scalar projection only; real action is noncompact"),
     ]
 
     print("=" * 78)
     print("  F0 SCHUR WITNESS")
-    print("  Are the 1/16 and 1/27 in epsilon0^2 = pi/432 FORCED by irreducibility?")
+    print("  Compact Spin(9) mean versus real E6 algebraic projection")
     print("=" * 78)
     print()
-    print(f"  Schur: G-invariant average of a rank-one projector on an")
-    print(f"         IRREDUCIBLE d-dim module = (tr/ d) * I = (1/d) * I  (flat).")
+    print("  Compact orthogonal Schur average: irreducible -> I/d.")
+    print("  Real E6: scalar commutant projection is NOT a derived probability average.")
     print()
     print(f"  {'module':<14} {'group':<11} {'commutant':>9} {'irred':>6} "
           f"{'weight':>9}  note")
@@ -253,10 +295,14 @@ def main():
     # E6 is genuinely the 78-dim Lie algebra
     print(f"  E6 closure:  dim span(f4 + traceless L_X) = {j['e6_dim']} "
           f"(= {DIM_E6}); bracket residual = {j['e6_bracket']:.1e}")
-    print(f"  E6 average:  mean diag = {j['e6_mean_diag']:.6f}  "
+    print(f"  E6 projection: mean diag = {j['e6_mean_diag']:.6f}  "
           f"(1/27 = {1.0 / DIM_J3O:.6f}); max|<P> - I/27| = {j['e6_max_off']:.1e}")
     print(f"  Delta_9 avg: mean diag = {d9_mean:.6f}  "
           f"(1/16 = {1.0 / DIM_DELTA9:.6f}); max|<P> - I/16| = {d9_off:.1e}")
+    print()
+    print(f"  Cubic-preserving dilation: relative cubic drift = {gap['cubic_relative_drift']:.1e}")
+    print(f"  Trace-norm squared ratio on e1 = {gap['trace_norm_ratio_on_e1']:.1f} (not 1).")
+    print("  Conjugation loses projector symmetry; normalized congruence moves I/27.")
     print()
 
     product = (1.0 / DIM_DELTA9) * (1.0 / DIM_J3O)
@@ -277,9 +323,15 @@ def main():
         "E6 = 78-dim Lie algebra (span + bracket)": j["e6_dim"] == DIM_E6
         and j["e6_bracket"] < 1e-7,
         "E6 irreducible on 27 (commutant 1)": j["e6_commutant"] == 1,
-        "E6 forces flat 1/27": abs(j["e6_mean_diag"] - 1.0 / DIM_J3O) < 1e-9
+        "E6 scalar commutant projection = I/27": abs(j["e6_mean_diag"] - 1.0 / DIM_J3O) < 1e-9
         and j["e6_max_off"] < 1e-9,
-        "product equals pi/432 = epsilon0^2": abs(PI * product - TARGET) < 1e-12,
+        "cubic dilation preserves determinant (numerical witness)": gap["cubic_relative_drift"] < 1e-12,
+        "real norm group is not trace-orthogonal": gap["trace_norm_ratio_on_e1"] > 1.0,
+        "conjugation does not preserve orthogonal projectors":
+            gap["conjugated_projector_asymmetry"] > 1.0
+            and gap["conjugated_projector_idempotency"] < 1e-12,
+        "normalized congruence does not fix I/27": gap["normalized_congruence_flat_drift"] > 1e-3,
+        "conditional product arithmetic equals pi/432": abs(PI * product - TARGET) < 1e-12,
     }
     width = max(len(k) for k in checks)
     for name, ok_ in checks.items():
@@ -287,10 +339,10 @@ def main():
     ok = all(checks.values())
     print()
     print("  AUDIT STATUS:", "PASS" if ok else "FAIL",
-          "- the 1/16 and 1/27 are Schur theorems, not choices.")
-    print("  THEOREM STATUS: H4 normalization CLOSED (irreducibility); the")
-    print("                  product-phase-space identification Delta_9 (x) J3(O)")
-    print("                  remains the live F0 seam. F0 not promoted here.")
+          "- compact averages and algebraic projections distinguished.")
+    print("  THEOREM STATUS: H4 normalization OPEN for the real E6 factor.")
+    print("                  I/27 is an algebraic projection, not a constructed")
+    print("                  invariant probability average. F0 not promoted here.")
     print()
     return ok
 

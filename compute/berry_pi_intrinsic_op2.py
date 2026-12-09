@@ -1,24 +1,16 @@
 """
-THE pi, HARDENED -- is the Berry holonomy INTRINSIC to OP^2, and WHY is it a
-half-turn?  (the FORM half of pi/432, pushed past the slice it was measured on)
+COMPLEX-SLICE BERRY PHASE AND F4 METRIC TRANSPORT
 ==============================================================================
 
 Why this module exists
 ----------------------
-`berry_sigma_model_op2.py` settled the FORM half of pi/432: the Berry/WZ
-holonomy of the minimal great-circle loop on the triality-vacuum manifold OP^2
-is pi, where the analytic spectral action provably cannot emit it (Phase 1.3).
-But that holonomy was computed on ONE associative slice -- a CP^1 built from a
-COMPLEX 2-plane of O^3 -- and its own contract flagged the open seam:
+`berry_sigma_model_op2.py` computes a pi Berry phase on a chosen complex
+two-level slice; this does not establish a global OP^2 Berry connection.
+That holonomy was computed on ONE associative slice -- a CP^1 built from a
+COMPLEX 2-plane of O^3.
 
-    "settles only the kinetic term ... a CP^1 ⊂ OP^2 built from a complex
-     (associative) 2-plane ... pi read as its geodesic-selected Berry phase."
-
-So the honest next question -- "carry on cracking the pi" -- is whether that pi
-is a feature of the chosen associative slice or a property of the WHOLE
-octonionic OP^2, and WHY it is a half-turn (pi) rather than some other angle.
-This module answers both, rigorously and without ever evaluating an
-ill-defined octonionic Bargmann product.
+This module checks the slice phase and transports the loop's real metric data
+under F4 without evaluating an octonionic Bargmann product.
 
 The three things proved here (all NEW relative to the existing pi modules)
 --------------------------------------------------------------------------
@@ -35,7 +27,7 @@ The three things proved here (all NEW relative to the existing pi modules)
       generations.  (Three mutually orthogonal idempotents E1,E2,E3 give three
       such antipodal transition spheres, one per generation pair.)
 
-  [B] THE pi IS INTRINSIC TO OP^2 (F4-invariant), not a slice artifact.  F4 =
+  [B] F4 =
       Aut(J3(O)) preserves the Jordan product and trace, hence the trace metric
       Tr(P o Q) -- it is an ISOMETRY of OP^2 (verified to ~1e-13).  Transporting
       the entire great-circle loop by a random automorphism A in F4 (i) keeps it
@@ -43,10 +35,8 @@ The three things proved here (all NEW relative to the existing pi modules)
       EVERY consecutive overlap Tr(P_i o P_{i+1}) -- the full metric data the
       Berry phase = (1/2) x (round area) depends on -- yet (iii) moves the loop
       into GENUINELY OCTONIONIC directions (the e2..e7 components, zero on the
-      associative slice, become O(1)).  OP^2 = F4/Spin(9) is a rank-one
-      (two-point-homogeneous) symmetric space, so every geodesic 2-sphere is an
-      F4-image of the base CP^1 and the isometry-invariant Berry phase is the
-      SAME pi on all of them.  The pi belongs to OP^2, not to the complex slice.
+      associative slice, become O(1)). Metric transport does not construct
+      a Berry connection or determine a phase on the transported loop.
 
   [C] THE HALF-TURN IS THE SU(2) SIGN FLIP.  Around the great circle the
       Bargmann product of the transition states is a NEGATIVE real number:
@@ -56,19 +46,22 @@ The three things proved here (all NEW relative to the existing pi modules)
 
 What this does NOT do (the honest scope -- no Bayes credit moves)
 ----------------------------------------------------------------
-This hardens only the FORM (the pi).  It does NOT touch the CONTENT half: the
+This tests only the slice phase and metric data. It does NOT touch the CONTENT half: the
 three seed eigenvalues remain unselected (berry_sigma_model_op2: N3 and every
 F4-invariant is flat on OP^2, so seed-selection needs an F4-BREAKING term).  It
 moves NO scoreboard credit: the geometric pi/432 reading is the SAME conditional
-hypothesis as before, now shown robust to the octonionic directions; pi/432 is
-not promoted, F0 stays GEOMETRIC/open.  The intrinsicness of the pi rests on F4
-being an isometry (verified here) plus the standard fact that the Berry phase
-= (1/2) x area is isometry-invariant on a two-point-homogeneous space (cited,
-not re-derived); this module does NOT evaluate an octonionic Bargmann product
-(which is non-associative and ill-defined) -- it proves the phase-determining
-trace data is F4-invariant.
+hypothesis as before; pi/432 is not promoted, F0 stays GEOMETRIC/open.
+This module does NOT evaluate an octonionic Bargmann product: it verifies only
+that the real trace data is F4-invariant.
 
 numpy only.  No scipy.
+
+The calculation transports metric overlaps, not a Berry connection.
+The complex transition sphere contracts inside OP^2 (see
+formal/CHO/BerrySlice.lean); its c1=1 Berry line bundle cannot extend to a line
+bundle over all of OP^2. This does not establish such a connection, an
+invariant phase, or an action.
+The slice phase and the transported metric calculations remain valid.
 
 Run:
     PYTHONDONTWRITEBYTECODE=1 python3 compute/berry_pi_intrinsic_op2.py
@@ -248,8 +241,7 @@ def _fmt(x: float, p: int = 6) -> str:
 
 def main() -> bool:
     print("=" * 78)
-    print("THE pi, HARDENED -- intrinsic to OP^2, and a half-turn from")
-    print("generation-orthogonality (the FORM half of pi/432, pushed off-slice)")
+    print("BERRY PHASE ON A COMPLEX SLICE AND F4 METRIC TRANSPORT")
     print("=" * 78)
 
     # ---- [A] orthogonality origin -----------------------------------------
@@ -278,7 +270,7 @@ def main() -> bool:
     still_op2 = worst_idem < TOL_IDEM and worst_rank < TOL_RANK
     octonionised = min_oct > MIN_OCTONIONIC
     intrinsic = isometry_ok and still_op2 and octonionised
-    print("\n[B] THE pi IS INTRINSIC TO OP^2 (F4-invariant, not a slice artifact)")
+    print("\n[B] F4 TRANSPORT OF METRIC DATA")
     print("    F4 preserves every loop overlap   : worst dev = "
           + _fmt(worst_dev, 2) + "   (isometry: " + str(isometry_ok) + ")")
     print("    transported loop stays rank-one    : |PoP-P| = "
@@ -286,9 +278,9 @@ def main() -> bool:
     print("    loop leaves the associative slice  : min octonionic support = "
           + _fmt(min_oct, 4) + "   (> " + str(MIN_OCTONIONIC) + ": "
           + str(octonionised) + ")")
-    print("    => same metric data on a genuinely octonionic 2-sphere, so the")
-    print("       isometry-invariant Berry phase = (1/2)x area is the SAME pi:")
-    print("       pi is intrinsic to OP^2: " + str(intrinsic))
+    print("    => metric data is transported: " + str(intrinsic))
+    print("       This does not transport a global Berry connection or prove its phase.")
+    print("       The slice c1=1 line bundle cannot extend to all of OP^2.")
 
     # ---- [C] the SU(2) sign flip ------------------------------------------
     re, im = half_turn_sign()
@@ -300,12 +292,9 @@ def main() -> bool:
           + "  (spin-1/2 double cover; cf. epsilon_vcb_halfangle tan(pi/8))")
 
     # ---- [D] verdict -------------------------------------------------------
-    print("\n[D] VERDICT (EXPLORATORY -- FORM hardened, CONTENT still open)")
-    print("    The pi is no longer tied to the associative slice it was measured")
-    print("    on: it is the F4-INTRINSIC holonomy of OP^2, equal to pi because")
-    print("    the great circle is the geodesic separating two ORTHOGONAL")
-    print("    generations, and it is the SU(2) half-turn (-1). The kinetic term")
-    print("    of pi/432 is now hardened against the octonionic directions.")
+    print("\n[D] VERDICT (EXPLORATORY)")
+    print("    The complex-slice Berry phase is pi; F4 transports metric data.")
+    print("    A global OP^2 Berry connection with this slice c1 is obstructed.")
     print("    UNCHANGED: the CONTENT half (the three seeds) stays open -- N3 and")
     print("    every F4-invariant is flat on OP^2 (berry_sigma_model_op2), so")
     print("    seed-selection still needs an F4-BREAKING term. No Bayes credit")
@@ -320,7 +309,7 @@ def main() -> bool:
     assert isometry_ok, "F4 must preserve the loop overlaps (isometry of OP^2)"
     assert still_op2, "the F4-transported loop must stay rank-one idempotents"
     assert octonionised, "the transported loop must leave the associative slice"
-    assert intrinsic, "the pi must be intrinsic to OP^2, not a slice artifact"
+    assert intrinsic, "F4 must preserve the tested metric data off the slice"
     assert sign_flip, "the great-circle holonomy must be the -1 SU(2) sign flip"
     return True
 

@@ -1,5 +1,5 @@
 """
-F0 symplectic-volume route: pi/432 as ONE geometric-quantization object.
+F0 geometric-quantization dimension route for the 16 x 27 carrier.
 
 Motivation
 ----------
@@ -15,22 +15,19 @@ separable-projector and minimal-multiplicity clauses. What stayed open was the
 PRODUCT itself: those modules ASSUME the two commuting sector groups and read
 off 16 x 27.
 
-This module attacks that seam with a different lens -- the orbit method /
-geometric quantization -- on the thesis (the project's own) that pi/432 should
-be ONE geometric object, not an assembly of three chosen pieces. The new content:
+This module checks representation-dimension arithmetic using the Weyl dimension
+formula. It does not compute Liouville volumes or derive pi/432.
 
-  * 16 and 27 are not "chosen dimensions"; each is the Bohr-Sommerfeld /
-    Kirillov state count (= the dimension, by Borel-Weil) of a single coadjoint
-    orbit -- the Spin(9) spinor orbit and the E6 minimal orbit. We recompute
-    both from scratch with the Weyl dimension formula (no representation library).
+  * The Spin(9) spinor representation has dimension 16 and the E6 minuscule
+    representation has dimension 27. We recompute both with the Weyl dimension
+    formula (no representation library).
 
-  * The PRODUCT 432 is then a THEOREM, not an assumption: a coadjoint orbit of a
-    direct-product group G1 x G2 is the product orbit O1 x O2, its Liouville
-    (symplectic) volume is the PRODUCT of the two volumes, and its quantization
-    is the tensor product, dim = dim1 x dim2. We verify this multiplicativity of
-    the quantization directly on small product root systems. So "the arena is a
-    product" follows from "the symmetry is a product group" GEOMETRICALLY -- the
-    factorization 432 = 16 x 27 is the volume of one product orbit.
+  * If the group is already chosen to be Spin(9) x E6 and the two highest
+    weights are chosen, quantization of the product orbit is a tensor product;
+    its Hilbert-space dimension is 16 x 27 = 432. We check dimension
+    multiplicativity on small product root systems. This is a representation
+    dimension result, not a Liouville-volume computation or a derivation of the
+    product symmetry from CHO dynamics.
 
   * The bare pi (not 2 pi) is the symplectic half-flux of the minimal transition
     orbit CP^1 = S^2 (the two-level Bloch sphere): one flux quantum gives area
@@ -38,23 +35,22 @@ be ONE geometric object, not an assembly of three chosen pieces. The new content
     (1/2)(2 pi) = pi. This is the SAME pi that `action_derivation.py` selects as
     the great-circle Berry phase; we reuse that result and recast it as a flux.
 
-So the synthesis is one geometric-quantization statement:
+The arithmetic synthesis, conditional on those representation choices, is:
 
-    epsilon0^2 = (half-flux of the minimal transition orbit)
-                 x (1 / Liouville volume of the product coadjoint orbit)
+    candidate epsilon0^2 = (half-flux of the minimal transition orbit)
+                 x (1 / dimension of the product representation)
                = pi x (1 / (16 x 27))
                = pi / 432.
 
+The script does not establish that this candidate is a physical measure.
+
 Honest scope (what this does NOT close)
 ---------------------------------------
-* OP^2 = F4/Spin(9) is NOT itself a symplectic homogeneous space (Spin(9) has no
-  U(1) centre, OP^2 carries no invariant symplectic form). The symplectic
-  carriers are the coadjoint ORBITS in so(9)^* and e6^* whose quantizations are
-  the 16 and the 27, not OP^2 as a manifold. This module is explicit about that.
-* It does NOT derive, from the CHO action, that the triality-breaking transition
-  quantizes exactly these two orbits. That is the same live F0 bridge -- but it
-  is now "which two coadjoint orbits does the action pick", with a positive
-  geometric mechanism for the product, rather than an assumed commuting product.
+* It does NOT compute the Liouville volumes of these orbits, or show that those
+  volumes equal the representation dimensions at the stated weights.
+* It does NOT derive the product symmetry, highest weights, or a transition
+  measure from the CHO action. Quantization is multiplicative once these
+  structures are supplied; it does not select them.
 
 F0 is NOT promoted to DERIVED by this module.
 
@@ -69,24 +65,23 @@ import math
 
 import numpy as np
 
-from action_derivation import derive_theta_from_action, solid_angle_of_latitude
+from action_derivation import audit_berry_action_candidate, solid_angle_of_latitude
 
 PI = math.pi
 DIM_DELTA9 = 16
 DIM_J3O = 27
 DIM_ARENA = DIM_DELTA9 * DIM_J3O          # 432
-TARGET = PI / DIM_ARENA                    # = epsilon0^2 = pi/432
+TARGET = PI / DIM_ARENA                    # candidate pi/432 coefficient
 TOL = 1e-9
 
 
 # --------------------------------------------------------------------------- #
-#  Root systems and the Weyl dimension formula (= Bohr-Sommerfeld count)       #
+#  Root systems and the Weyl dimension formula                                  #
 # --------------------------------------------------------------------------- #
 #
-# By Borel-Weil, the dimension of the irrep with highest weight lambda equals
-# the number of Bohr-Sommerfeld leaves of the coadjoint orbit O_{lambda+rho},
-# i.e. the geometric-quantization "volume" of that orbit in units where each
-# quantum state occupies one cell.  The Weyl dimension formula
+# The Weyl dimension formula computes the dimension of the irreducible
+# representation of highest weight lambda. This is the dimension of its
+# Borel-Weil quantization space; it is not the orbit's Liouville volume.
 #
 #       dim V_lambda = prod_{alpha > 0}  <lambda + rho, alpha> / <rho, alpha>
 #
@@ -197,11 +192,10 @@ def _onehot(n, k):
 
 
 # --------------------------------------------------------------------------- #
-#  The two orbit quantizations: 16 and 27                                      #
+#  The two representation dimensions: 16 and 27                               #
 # --------------------------------------------------------------------------- #
 def spin9_spinor_count():
-    """16 = Bohr-Sommerfeld count of the Spin(9) spinor coadjoint orbit, with
-    the vector (9) and adjoint (36) as method checks."""
+    """Dimension 16 of the Spin(9) spinor representation via Weyl's formula."""
     roots = so9_positive_roots()
     spinor = euclidean_dim(roots, [0.5, 0.5, 0.5, 0.5])
     vector = euclidean_dim(roots, [1.0, 0.0, 0.0, 0.0])
@@ -215,9 +209,11 @@ def spin9_spinor_count():
 
 
 def e6_minimal_count():
-    """27 = Bohr-Sommerfeld count of the E6 minimal coadjoint orbit, with the
-    adjoint (78) as a method check.  Node 0 (an end of a length-4 arm) carries
-    the 27; node 1 (off the trivalent node) carries the adjoint 78."""
+    """Dimension 27 of an E6 minuscule representation; node 1 gives adjoint 78.
+
+    Node 0 (an end of a length-4 arm) carries the 27; node 1 (off the trivalent
+    node) carries the adjoint representation.
+    """
     cartan = e6_cartan()
     roots = positive_roots_from_cartan(cartan)
     dims = [round(simply_laced_dim(roots, _onehot(6, m))) for m in range(6)]
@@ -253,11 +249,10 @@ def _direct_sum_cartan(c1, c2):
 
 
 def product_quantization_factorizes():
-    """A coadjoint orbit of G1 x G2 is the product orbit; its quantization is the
-    tensor product, dim = dim1 x dim2.  Verify on small simply-laced products
-    that the Weyl dimension over the direct-sum root system is exactly the product
-    of the per-factor dimensions (the Liouville volume of a product is the product
-    of volumes)."""
+    """Verify representation dimensions multiply for direct-product groups.
+
+    This tests Hilbert-space dimension multiplicativity, not symplectic volume.
+    """
     a1 = [[2]]
     a2 = [[2, -1], [-1, 2]]
 
@@ -290,15 +285,17 @@ def minimal_orbit_half_flux():
     """The minimal transition orbit is CP^1 = S^2 (the two-level Bloch sphere).
     One flux quantum gives total symplectic area 2 pi; the great-circle Berry
     holonomy encloses half of it -> pi.  We read the great-circle solid angle
-    from `action_derivation` and cross-check theta = pi from the free action."""
+    from `action_derivation`; also report that the proposed full action does
+    not make this loop stationary."""
     great_circle_solid_angle = solid_angle_of_latitude(PI / 2.0)   # = 2 pi
     half_flux = 0.5 * great_circle_solid_angle                      # = pi
-    action = derive_theta_from_action()
+    action = audit_berry_action_candidate()
     return {
         "great_circle_solid_angle": great_circle_solid_angle,
         "half_flux": half_flux,
-        "action_theta_is_pi": bool(action.theta_is_pi),
-        "action_geodesic_selected": bool(action.geodesic_selected),
+        "slice_phase_is_pi": bool(action.slice_phase_is_pi),
+        "kinetic_term_has_geodesic": bool(action.kinetic_term_selects_geodesic),
+        "full_action_stationary": bool(action.full_action_stationary),
     }
 
 
@@ -316,62 +313,64 @@ def main():
     eps0_sq = flux["half_flux"] / bs_product
 
     print("=" * 78)
-    print("  F0 SYMPLECTIC-VOLUME ROUTE")
-    print("  Is pi/432 ONE geometric-quantization object (orbit method)?")
+    print("  F0 GEOMETRIC-QUANTIZATION DIMENSION ROUTE")
+    print("  Does the chosen product representation have dimension 432?")
     print("=" * 78)
     print()
-    print("  16 and 27 as Bohr-Sommerfeld counts of single coadjoint orbits")
+    print("  16 and 27 as Weyl dimensions of the chosen representations")
     print("  " + "-" * 74)
-    print(f"  Spin(9) spinor orbit : dim = {spin9['spinor']:>3}   "
+    print(f"  Spin(9) spinor representation : dim = {spin9['spinor']:>3}   "
           f"(method checks: vector {spin9['vector']}, adjoint {spin9['adjoint']}; "
           f"{spin9['n_pos_roots']} pos roots)")
-    print(f"  E6 minimal orbit     : dim = {e6['fundamental_27']:>3}   "
+    print(f"  E6 minuscule representation : dim = {e6['fundamental_27']:>3}   "
           f"(method check: adjoint {e6['adjoint_78']}; "
           f"{e6['n_pos_roots']} pos roots)")
     print(f"  E6 fundamental dims  : {e6['all_fundamental_dims']}")
     print(f"  cross-check 27 = dim J3(O) = 3 + 3x8 = {j3o_struct}")
     print()
-    print("  Product orbit: quantization is multiplicative (Liouville volume of")
-    print("  a product orbit = product of volumes)")
+    print("  Product representation: quantization is multiplicative")
     print("  " + "-" * 74)
     for name, (got, want) in prod.items():
         print(f"  dim({name:<6}) = {got:>2}   (= product {want})  "
               f"{'OK' if got == want else 'MISMATCH'}")
-    print(f"  => Spin(9)xE6 product orbit count = 16 x 27 = {bs_product}")
+    print(f"  => Spin(9)xE6 product representation dimension = 16 x 27 = {bs_product}")
     print()
     print("  Bare pi: half-flux of the minimal transition orbit CP^1 = S^2")
     print("  " + "-" * 74)
     print(f"  great-circle solid angle  = {flux['great_circle_solid_angle']:.6f} "
           f"(= 2 pi = one flux quantum's area)")
     print(f"  Berry half-flux           = {flux['half_flux']:.6f} (= pi)")
-    print(f"  free action selects theta = pi : {flux['action_theta_is_pi']} "
-          f"(great circle: {flux['action_geodesic_selected']})")
+    print(f"  chosen slice phase is pi       : {flux['slice_phase_is_pi']} "
+          f"(kinetic geodesic: {flux['kinetic_term_has_geodesic']})")
+    print(f"  full action stationary         : {flux['full_action_stationary']}")
     print()
     print("  Synthesis")
     print("  " + "-" * 74)
-    print(f"  epsilon0^2 = (half-flux pi) x (1 / product-orbit volume {bs_product})")
+    print(f"  candidate epsilon0^2 = (half-flux pi) x (1 / representation dimension {bs_product})")
     print(f"             = {flux['half_flux']:.6f} / {bs_product}")
     print(f"             = {eps0_sq:.10f}")
-    print(f"  pi/432     = {TARGET:.10f}   (= epsilon0^2)")
+    print(f"  candidate pi/432         = {TARGET:.10f}")
     print()
 
     checks = {
-        "Spin(9) spinor BS count = 16": spin9["spinor"] == DIM_DELTA9,
+        "Spin(9) spinor representation dimension = 16": spin9["spinor"] == DIM_DELTA9,
         "Spin(9) method checks (vector 9, adjoint 36)":
             spin9["vector"] == 9 and spin9["adjoint"] == 36,
-        "E6 minimal coadjoint count = 27": e6["fundamental_27"] == DIM_J3O,
+        "E6 minuscule representation dimension = 27": e6["fundamental_27"] == DIM_J3O,
         "E6 method check (adjoint 78)": e6["adjoint_78"] == 78,
         "E6 carries two 27s (27 and 27-bar)":
             e6["all_fundamental_dims"].count(27) == 2,
         "structural 27 = dim J3(O) = 3 + 3x8": j3o_struct == DIM_J3O,
         "quantization multiplicative over direct product":
             all(got == want for got, want in prod.values()),
-        "product-orbit count = 16 x 27 = 432": bs_product == DIM_ARENA,
+        "product representation dimension = 16 x 27 = 432": bs_product == DIM_ARENA,
         "minimal-orbit great circle solid angle = 2 pi":
             abs(flux["great_circle_solid_angle"] - 2.0 * PI) < TOL,
         "Berry half-flux = pi": abs(flux["half_flux"] - PI) < TOL,
-        "action selects theta = pi (Berry)": flux["action_theta_is_pi"],
-        "synthesis pi x (1/432) = pi/432 = epsilon0^2":
+        "chosen slice Berry phase = pi": flux["slice_phase_is_pi"],
+        "candidate full action has nonzero first variation":
+            not flux["full_action_stationary"],
+        "candidate arithmetic pi x (1/432) = pi/432":
             abs(eps0_sq - TARGET) < 1e-12,
     }
     width = max(len(k) for k in checks)
@@ -380,11 +379,10 @@ def main():
     ok = all(checks.values())
     print()
     print("  AUDIT STATUS:", "PASS" if ok else "FAIL",
-          "- 16, 27 are single-orbit quantizations; 432 is one product orbit.")
-    print("  THEOREM STATUS: the PRODUCT 432 = 16 x 27 is geometric (Liouville")
-    print("                  volume of a product coadjoint orbit), not an assumed")
-    print("                  commuting split; the live F0 seam becomes 'which two")
-    print("                  orbits does the CHO action quantize'. F0 not promoted.")
+          "- representation dimensions multiply to 432.")
+    print("  LIMITATION: this is not a Liouville-volume calculation. It assumes")
+    print("              Spin(9) x E6 and the two highest weights; CHO dynamics")
+    print("              has not selected those structures or derived pi/432.")
     print()
     return ok
 

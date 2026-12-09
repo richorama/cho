@@ -48,9 +48,9 @@ We answer this by direct construction on the one-generation module C (x) O = C^8
 
 The expected honest outcome is a NEGATIVE that is itself informative: one
 generation of algebra-internal D is too rigid (octonion left-multiplications are
-isospectral, eigenvalues +-i) to carry a hierarchy, which is precisely why the
-framework needs the 432 = 16 x 27 = A_Weyl x J3(O) space across generations. A
-clean negative here MOTIVATES the larger space rather than fitting it.
+isospectral, eigenvalues +-i) to carry a hierarchy. This motivates testing
+cross-generation structure, but it does not select the 432 = 16 x 27 space or
+its factorization; those remain inputs requiring a separate derivation.
 
 No scipy. Uses octonion_toolkit.OCT_MULT and numpy.
 
@@ -330,9 +330,10 @@ def main():
                    "space. This MOTIVATES 432 = A_Weyl x J3(O).")
     elif constants_out == 0:
         verdict = ("NEGATIVE (rigid-but-empty / free): internal D's spectrum "
-                   "carries no forced non-trivial ratio -> one generation cannot "
-                   "produce a mass hierarchy. Re-parametrisation, not derivation. "
-                   "MOTIVATES the cross-generation 432 space.")
+                   "carries no forced non-trivial ratio -> this one-generation "
+                   "operator class cannot produce a mass hierarchy. "
+                   "Re-parametrisation, not derivation. MOTIVATES testing "
+                   "cross-generation dynamics, but does not select a 432 space.")
     else:
         verdict = ("PARTIAL: some forced ratios, but knobs_in >= constants_out "
                    "-> not yet a net derivation; report as residual inputs.")
@@ -342,14 +343,13 @@ def main():
     print("=" * 74)
     print("HONEST READING")
     print("-" * 74)
-    print("This is the smallest go/no-go for the inverse-spectral pivot. A clean")
-    print("negative at one generation is the EXPECTED and USEFUL result: it shows")
-    print("the mass hierarchy cannot be an artefact of a single-generation D and")
-    print("must come from the cross-generation 16x27 = A_Weyl x J3(O) structure,")
-    print("turning the 432-space from a fitted choice into a forced requirement.")
-    print("Next step (separate module): repeat the count on the full 432 space")
-    print("with J3(O) triality acting across the three idempotents and ask the")
-    print("same knobs_in vs constants_out question there.")
+    print("This is the smallest go/no-go for the inverse-spectral pivot. It shows")
+    print("only that this one-generation operator class cannot produce a hierarchy.")
+    print("Cross-generation dynamics or additional inputs are therefore needed,")
+    print("but this negative test does not select the 432-space or its 16x27 split.")
+    print("Next step (separate module): test the candidate 432 space with J3(O)")
+    print("triality acting across the three idempotents and ask the same")
+    print("knobs_in vs constants_out question without treating the carrier as derived.")
     print("=" * 74)
 
     return {

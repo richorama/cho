@@ -175,6 +175,18 @@ class AuditCliTests(AuditAssertions):
 
 
 class AuditContractTests(unittest.TestCase):
+    def test_berry_closeout_keeps_slice_and_global_claims_distinct(self):
+        contract = AUDIT_CONTRACT.CONTRACTS["f0_sigma_model_closeout"]
+        self.assertIn("cannot extend over OP^2", contract.public_claim_policy)
+        self.assertIn("does not establish a global Berry connection", contract.public_claim_policy)
+        self.assertIn("rank-one spurion alone leaves degeneracy", contract.public_claim_policy)
+
+        result = run_python_script("compute/f0_sigma_model_closeout.py", timeout=30)
+        self.assertEqual(result.returncode, 0, msg=result.stdout[-3000:])
+        self.assertIn("slice phase is pi", result.stdout)
+        self.assertIn("line bundle cannot extend over OP^2", result.stdout)
+        self.assertIn("rank-one A alone leaves a degenerate critical set", " ".join(result.stdout.split()))
+
     def test_contract_covers_registered_artifacts(self):
         artifact_names = [name for name, _, _ in AUDIT.ARTIFACTS]
 

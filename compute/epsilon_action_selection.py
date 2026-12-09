@@ -49,11 +49,10 @@ What this module proves
       One algebraic object: its zero-locus selects the ray, its symmetry group
       fixes the measure.  (The numerical coincidence max N3 = 1/27 = 1/dim holds
       because dim J3(O) = 27 = 3^3 = rank^3; we quote it but do not lean on it.)
-  [F] candidate action S = (Berry kinetic) - (N3 potential): the great-circle
-      Berry phase pi from `action_derivation.berry_phase_of_latitude` supplies
-      the kinetic angle theta = pi, while the cubic potential's minimal locus
-      supplies the rank-one ray.  Stationarity of S in the transition direction
-      then reproduces the `epsilon_action_stationary` kernel O = pi |tau><tau|.
+  [F] candidate ingredients: the chosen great-circle slice has Berry phase pi
+      and the cubic potential has a rank-one minimum. Their juxtaposition does
+      not establish a stationary point of the full action; the Berry term has
+      nonzero variation at the equator (see `action_derivation`).
 
 Honest scope (F0 stays GEOMETRIC -- NOT promoted, no Bayes credit moves)
 ------------------------------------------------------------------------
@@ -327,9 +326,10 @@ def main() -> bool:
 
     # [F] candidate action angle ---------------------------------------------
     theta = candidate_action_angle()
-    print("\n[F] candidate action S = (Berry kinetic) - (N3 potential)")
-    print(f"    great-circle Berry angle      = {theta:.6f}  (= pi = {math.pi:.6f})")
-    print(f"    -> kinetic theta = pi ; potential minimum = rank-one ray |tau><tau|")
+    print("\n[F] candidate ingredients (not a derived full action)")
+    print(f"    chosen-slice Berry phase      = {theta:.6f}  (= pi = {math.pi:.6f})")
+    print("    cubic potential minimum       = rank-one ray |tau><tau|")
+    print("    full-action stationarity      = not established")
     assert abs(theta - math.pi) < 1e-3, "kinetic angle must be the Berry pi"
 
     print("\n" + "-" * 72)

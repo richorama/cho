@@ -10,7 +10,11 @@ import sys
 
 ROOT = Path(__file__).resolve().parent
 PROBES = (
+    "action_go_no_go.py",
+    "holonomy_distance_observable.py",
+    "holonomy_geodesic_action.py",
     "moment_map_orbit_quantization.py",
+    "moment_map_op2_obstruction.py",
     "anomaly_wz_inflow.py",
     "jordan_nonassoc_spectral_action.py",
     "wz_flux_normalization_gate.py",
@@ -82,7 +86,7 @@ def main() -> int:
     print("Peirce grading, Gibbs entropy, and seed ratios. The boundary variation")
     print("gate forces an unordered orthogonal endpoint pair, and the metric-origin")
     print("gate identifies the overlap as the canonical F4 two-point contrast. The")
-    print("oriented WZ gate supplies the sign that orders the grades, while the WZ-chain")
+    print("oriented WZ gate leaves grade ordering open, while the WZ-chain")
     print("origin gate identifies level one as the primitive integral CP1 class. WZ")
     print("integrality kills the continuous coefficient. The action-origin gate confirms the pieces")
     print("assemble as one effective boundary action, but the remaining theorem is")

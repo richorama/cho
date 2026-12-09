@@ -41,6 +41,9 @@ This still does not prove the full theory. It supplies one coherent action
 candidate whose pieces mutually fit. The remaining theorem is to derive this
 boundary free-energy action itself from the full CHO dynamics, rather than taking
 the ordered WZ boundary pair and entropy principle as the effective action.
+The half-flux in Phi is a chosen real action lift: changing the filling changes
+that lift by 2*pi. A filling-independent definition of Phi is not supplied here.
+This script does not exponentiate the normalized WZ action.
 
 No scipy. Uses existing compute/ F4/J3(O) machinery for the covariance check.
 Run:

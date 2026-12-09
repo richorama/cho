@@ -4,7 +4,7 @@ Epsilon route (2) — the 27 in pi/432 as the Freudenthal-cubic discriminant.
 
 The target eps0^2 = pi/432 = pi/(16*27) is currently an ASSEMBLY of three
 independently-chosen pieces (EPSILON_BRIDGE.md / foundations/02_action.md):
-  * pi      from a Berry holonomy (action-selected, residual R1/R2),
+  * pi      from a Berry holonomy on the chosen slice (its action selection is open),
   * 16       = dim_C(A_Weyl),
   * 27       = dim J3(O),
 multiplied together. bayesian_evidence.py charges a bit for each chosen piece.

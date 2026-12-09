@@ -1,20 +1,23 @@
 """
-F0 factorization-forcedness audit: is 16 x 27 the FORCED split of 432?
+F0 conditional factorization ranking: how does 16 x 27 rank among splits of 432?
 
 Motivation
 ----------
-`epsilon_symplectic_volume.py` shows that IF the transition arena is the product
-coadjoint orbit of Spin(9) x E6, then 432 = 16 x 27 is one geometric volume.
-That leaves the honest question this module answers head-on:
+`epsilon_symplectic_volume.py` shows that IF the group is Spin(9) x E6 and the
+chosen irreducibles have dimensions 16 and 27, their product representation has
+dimension 432. No symplectic volume is computed there.
+That leaves two narrower questions this module addresses:
 
-    of the ten ways to write 432 as a x b, why 16 x 27?
-    and why a PRODUCT of two groups at all, rather than one simple group?
+    of the ten ways to write 432 as a x b, which split best matches
+    independently-derived carriers?
+    and how does the product representation compare with selected
+    simple-group fundamental representations?
 
 This is the same "hardness to vary" discipline as `look_elsewhere.py`: a number
-that factors many ways is weak evidence unless the chosen factorization is forced
-by independently-derived structure.  Two complementary gates:
+that factors many ways is weak evidence unless a factorization matches
+independently-derived structure. Two complementary checks:
 
-  R3  FORCEDNESS AUDIT.  Enumerate every factor pair of 432.  Score each factor
+  R3  CARRIER-RANKING AUDIT. Enumerate every factor pair of 432. Score each factor
       by whether the framework already DERIVES a transition carrier of that
       dimension (16 = Delta_9 = dim OP^2 = Spin(9) spinor; 27 = dim J3(O) = E6
       minimal -- both derived elsewhere in the project).  Result: 16 x 27 is the
@@ -22,28 +25,26 @@ by independently-derived structure.  Two complementary gates:
       Every other split has at most one meaningful factor (8 = dim O, 4 = dim H,
       36 = dim so(9), ...) and a structureless partner.
 
-  R4  SINGLE-GROUP NO-GO (sharpening).  Scan the fundamental/minimal irreducible
-      representations of the candidate simple Lie groups (su(n), so(n), and the
+  R4  CATALOG SCAN. Scan the fundamental/minimal irreducible representations of
+      selected simple Lie groups (su(n), so(n), and the
       exceptionals G2, F4, E6, E7, E8), recomputing each dimension from its root
-      system with the Weyl formula.  432 appears among NONE of them, whereas it
-      is exactly the (spinor) x (minimal) bifundamental of Spin(9) x E6.  So the
-      economical symmetry hosting a 432 arena is a PRODUCT group, not a simple
-      one -- which is why the arena factorizes in the first place.
+      system with the Weyl formula. 432 is absent from the scanned lists, whereas
+      it is exactly the (spinor) x (minimal) representation of Spin(9) x E6.
+      This gives a product-group realization, but does not establish that the
+      physical arena has product symmetry or exclude other simple-group reps.
 
-Together these convert "16 x 27 looks chosen" into "16 x 27 is the only split
-both of whose factors are derived, and 432 is not a single-group minimal rep, so
-a product is forced." That sharpens the live F0 seam to its real content -- which
-two orbits the CHO action selects -- and removes the factorization freedom.
+The result is conditional: 16 x 27 is the unique split whose two factors are
+marked as independently-derived carriers in this registry, and 432 is absent
+from the scanned fundamental-representation lists. Neither result derives the
+physical product symmetry or selects the carrier from CHO dynamics.
 
 Honest scope (what this does NOT close)
 ---------------------------------------
-* R3 ranks by ALREADY-DERIVED structure; it does not by itself derive that the
-  carriers are 16- and 27-dimensional (that is the symplectic/Schur work). It
-  shows no OTHER split competes.
-* R4 is a MINIMAL/fundamental-rep statement. Large non-fundamental irreps of big
-  groups can have dimension 432; the claim is that no single simple group hosts
-  432 as a fundamental/minimal representation, so the product realization is the
-  economical one -- not an absolute group-theoretic impossibility.
+* R3 ranks factor pairs against this module's carrier registry; the result
+  depends on those prior classifications and does not derive either dimension.
+* R4 is limited to the listed families and scan ranges. Large non-fundamental
+  irreps can have dimension 432, and this scan does not establish a general
+  single-simple-group no-go or favor product symmetry physically.
 
 F0 is NOT promoted to DERIVED by this module.
 
@@ -69,7 +70,7 @@ DIM_J3O = 27
 
 
 # --------------------------------------------------------------------------- #
-#  R3 -- forcedness registry                                                   #
+#  R3 -- carrier-ranking registry                                              #
 # --------------------------------------------------------------------------- #
 #
 # status meaning:
@@ -124,7 +125,7 @@ def status_of(d):
     return REGISTRY.get(d, ("-", NONE))
 
 
-def forcedness_table(n=DIM_ARENA):
+def carrier_ranking_table(n=DIM_ARENA):
     rows = []
     for a, b in divisor_pairs(n):
         la, sa = status_of(a)
@@ -141,7 +142,7 @@ def forcedness_table(n=DIM_ARENA):
 
 
 # --------------------------------------------------------------------------- #
-#  R4 -- single-group no-go scan                                               #
+#  R4 -- selected fundamental-representation catalog scan                     #
 # --------------------------------------------------------------------------- #
 def _cartan(n, edges):
     c = [[2 if i == j else 0 for j in range(n)] for i in range(n)]
@@ -220,15 +221,15 @@ def candidate_minimal_irreps(bound=2000):
 #  Driver                                                                      #
 # --------------------------------------------------------------------------- #
 def main():
-    rows = forcedness_table()
+    rows = carrier_ranking_table()
     groups = candidate_minimal_irreps()
 
     print("=" * 78)
-    print("  F0 FACTORIZATION-FORCEDNESS AUDIT")
-    print("  Why 16 x 27, and why a product of two groups?")
+    print("  F0 CONDITIONAL FACTORIZATION-RANKING AUDIT")
+    print("  How 16 x 27 ranks in the carrier registry and selected rep scan")
     print("=" * 78)
     print()
-    print("  R3  Every factorization 432 = a x b, ranked by derived-carrier score")
+    print("  R3  Every factorization 432 = a x b, ranked by registry carrier score")
     print("  " + "-" * 74)
     print(f"  {'pair':>9}  {'score':>5}  {'both carriers':>13}   factors")
     for r in rows:
@@ -248,7 +249,7 @@ def main():
     print(f"  27 = {REGISTRY[27][0]}")
     print()
 
-    print("  R4  Is 432 a fundamental/minimal irrep of any single simple group?")
+    print("  R4  Is 432 in the scanned fundamental-representation lists?")
     print("  " + "-" * 74)
     all_fund = set()
     for label, dims in groups.items():
@@ -258,11 +259,11 @@ def main():
     has_16 = 16 in all_fund
     has_27 = 27 in all_fund
     print()
-    print(f"  432 in any candidate fundamental rep : {DIM_ARENA in all_fund}")
+    print(f"  432 in scanned fundamental reps       : {DIM_ARENA in all_fund}")
     print(f"  16 present (Spin(9) spinor)          : {has_16}")
     print(f"  27 present (E6 minimal)              : {has_27}")
-    print(f"  => 432 = 16 x 27 is the (spinor)x(minimal) rep of the PRODUCT")
-    print(f"     group Spin(9) x E6, not a single-group fundamental.")
+    print(f"  => 16 x 27 is a (spinor)x(minimal) representation of Spin(9) x E6.")
+    print("     This is a product-group realization, not a derived physical symmetry.")
     print()
 
     checks = {
@@ -277,7 +278,7 @@ def main():
             status_of(16)[1] == DERIVED_CARRIER,
         "27 is a derived carrier (dim J3(O))":
             status_of(27)[1] == DERIVED_CARRIER,
-        "432 is NOT a fundamental rep of any single candidate group":
+        "432 is absent from the scanned fundamental-representation lists":
             DIM_ARENA not in all_fund,
         "16 appears as a single-group fundamental (Spin(9) spinor)": has_16,
         "27 appears as a single-group fundamental (E6 minimal)": has_27,
@@ -294,10 +295,10 @@ def main():
     ok = all(checks.values())
     print()
     print("  AUDIT STATUS:", "PASS" if ok else "FAIL",
-          "- 16 x 27 is the unique derived-carrier split and 432 is")
-    print("                  not a single-group minimal rep, so a product is forced.")
-    print("  F0 not promoted: this removes the factorization freedom and sharpens")
-    print("                   the seam to 'which two orbits the CHO action selects'.")
+          "- unique both-carrier split in the declared registry;")
+    print("                  432 absent from the scanned fundamental-rep lists.")
+    print("  F0 not promoted: physical product symmetry and carrier selection")
+    print("                   remain to be derived from CHO dynamics.")
     print()
     return ok
 

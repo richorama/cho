@@ -1,0 +1,36 @@
+name: Lean proofs
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: formal
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install pinned Lean toolchain
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://elan.lean-lang.org/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+          sh "$RUNNER_TEMP/elan-init.sh" -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Reject proof placeholders and unsafe declarations
+        run: |
+          if grep -Enw 'sorry|admit|axiom|unsafe' CHO.lean CHO/*.lean; then
+            echo "Proof placeholders and unsafe declarations are not allowed."
+            exit 1
+          fi
+
+      - name: Fetch mathlib cache
+        run: lake exe cache get
+
+      - name: Check proofs
+        run: lake build

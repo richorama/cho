@@ -4,8 +4,8 @@ The previous gates established, conditionally:
 
 * `boundary_variation_gate.py`: the boundary variation forces an unordered
   orthogonal endpoint pair.
-* `oriented_wz_boundary_gate.py`: an oriented WZ boundary action distinguishes
-  `+pi` from `-pi` and orders the Peirce grades.
+* `oriented_wz_boundary_gate.py`: opposite action lifts are `+pi` and `-pi`,
+  but their phases coincide and the code does not derive Peirce ordering.
 * `wz_flux_normalization_gate.py`: once the WZ half-flux is `pi` and the carrier
   is `Delta_9 x J3(O)`, the flux density is `pi/432`.
 

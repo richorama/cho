@@ -1,11 +1,16 @@
 """
-F0 product-irreducibility witness: the flat 1/432 does NOT need a separable
-spurion. It removes the circular clauses of Assumption P.
+F0 product-irreducibility witness: the algebraic scalar projection 1/432
+does NOT need a separable spurion.
+
+CORRECTION: the computations below establish scalar commutant projections,
+not normalized probability averages for the noncompact real E6 action.
+H4 normalization remains open; algebraic
+independence from separability does not close it.
 
 Background
 ----------
-`epsilon_measure_schur.py` proved the per-sector weights 1/16 (Spin(9) on
-Delta_9) and 1/27 (E6 on J3(O)) are Schur-forced by irreducibility.
+`epsilon_measure_schur.py` gives the compact mean 1/16 (Spin(9) on Delta_9)
+and the algebraic scalar projection 1/27 (real E6 on J3(O)).
 `epsilon_phase_space_product.py` then assembled pi/432 under
 
     Assumption P (original):
@@ -19,14 +24,14 @@ is partly circular: it confirms an input rather than deriving it.
 
 What this module adds
 ---------------------
-The "product projector" and "minimal multiplicity" clauses are REMOVABLE. For a
-direct-product group G1 x G2 acting on irreducible modules V1, V2, the tensor
-product V1 (x) V2 is itself IRREDUCIBLE, so by Schur the invariant average of
-*any* operator -- separable OR maximally entangled -- is (tr / dim) * I:
+For these real sector modules with scalar commutants, the tensor product has
+scalar commutant and is irreducible. Its algebraic scalar projection sends
+*any* operator -- separable OR maximally entangled -- to (tr / dim) * I:
 
     <P>_{Spin(9) x E6}  =  (tr P / 432) * I_432   for ANY rank-one P.
 
-The product-group average factorizes through partial traces (no 432x432 group
+Here angle brackets denote scalar projection, not a probability average.
+This projection factorizes through partial traces (no 432x432 group
 element is ever built):
 
     <P>_{G1 x G2}  =  (1/16) I_16  (x)  < Tr_1 P >_{E6}
@@ -37,7 +42,7 @@ Tests (all PASS)
 [A] Sector irreducibility: commutant(so9,16)=1, commutant(e6,27)=1, and the
     F4 control commutant(f4,27)=2 (reducible 27 = 1 + 26).
 [B] Entanglement-independence: a GENERIC ENTANGLED spurion (Schmidt rank 16)
-    averages to I_432/432 to machine precision -- identical to a separable one.
+    projects to I_432/432 to machine precision -- identical to a separable one.
 [C] Separability is irrelevant: separable and entangled spurions give the SAME
     I_432/432, so the flat weight does NOT rest on the scaffold's separability
     (this is what breaks the circularity of `epsilon_assumption_p_gate.py`).
@@ -48,18 +53,13 @@ Tests (all PASS)
 
 Net effect on the F0 ledger
 ---------------------------
-Assumption P is REDUCED from three clauses to ONE:
-
-    Assumption P (reduced):
-        the transition measure is invariant under the factor-wise product group
-        Spin(9) x E6 acting on Delta_9 (x) J3(O).
-
-The separable-projector and minimal-multiplicity clauses are discharged; the
-live seam is now exactly: derive that factor-wise product symmetry (equivalently
-the 432-dimensional product arena) from the CHO action. The action S written in
-foundations/02_action.md selects theta = pi on the two-level transition sphere
-but does NOT supply the product arena, so this module does NOT promote F0 from
-GEOMETRIC to DERIVED, and does NOT touch the scoreboard / model_complexity.
+The scalar-projection calculation does not depend on separability, but this
+does not discharge the probability-measure assumptions. Both a suitable
+transition measure and the factor-wise product symmetry (equivalently the
+432-dimensional product arena) still require justification from the CHO action.
+The chosen equator in foundations/02_action.md has slice phase theta = pi, but
+the proposed full action does not make it stationary and does NOT supply the
+product arena, so this module does NOT promote F0 from GEOMETRIC to DERIVED.
 
 Run:
     PYTHONDONTWRITEBYTECODE=1 python3 compute/epsilon_product_irreducible.py
@@ -219,13 +219,13 @@ def main():
 
     print("=" * 78)
     print("  F0 PRODUCT-IRREDUCIBILITY WITNESS")
-    print("  Removing the circular clauses of Assumption P")
+    print("  Algebraic independence from separability; measure interpretation OPEN")
     print("=" * 78)
     print()
     print("  Claim: Delta_9 (x) J3(O) is irreducible under the factor-wise product")
-    print("  group Spin(9) x E6, so by Schur ANY rank-one spurion (separable or")
-    print("  entangled) averages to I_432/432. The 'product projector' and 'minimal")
-    print("  multiplicity' clauses of Assumption P are therefore removable.")
+    print("  group Spin(9) x E6. Its scalar commutant projection sends rank-one")
+    print("  inputs to I_432/432 independently of separability. This is NOT a")
+    print("  constructed probability average for the real E6 action.")
     print()
     print(f"  {'check':<48} {'status':<6} metric")
     print("  " + "-" * 74)
@@ -236,11 +236,10 @@ def main():
 
     ok = all(row.passed for row in rows)
     print("  AUDIT STATUS:", "PASS" if ok else "FAIL",
-          "- flat 1/432 holds for any spurion under factor-wise Spin(9) x E6.")
-    print("  THEOREM STATUS: Assumption P REDUCED to one clause (factor-wise product")
-    print("                  invariance). F0 NOT promoted: deriving that product arena")
-    print("                  from the CHO action remains the live seam (foundations/02_action.md")
-    print("                  selects theta=pi on the two-level sphere, not the 432 arena).")
+          "- algebraic scalar projection I_432/432 is separability-independent.")
+    print("  THEOREM STATUS: H4 normalization OPEN; real E6 probability averaging")
+    print("                  is not established by the scalar commutant calculation.")
+    print("                  The product arena still needs an action-level derivation.")
     print()
 
     return ok

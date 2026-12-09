@@ -1,25 +1,20 @@
-# The Generation–Symmetry Theorem: A₄, its SU(2) Closure, and the Z₃ Grading
+# A₄ Finite Symmetry: Q₈, the Two-Dimensional Representation, and Z₃
 
 Created: 2026-06-06
 
-Status: **closed theorem (finite group theory), modulo one explicitly stated
-hypothesis.** Unlike the bridge notes in this repository, every step below is a
-*proof*, not a numerical check. Each lemma is nonetheless accompanied by the exact
-machine-verifiable witness computed in
+Status: **finite group facts established, conditional on one explicitly stated
+hypothesis.** The Burnside result concerns the linear span of a representation;
+it does not make the finite group dense in a continuous unitary group or force
+continuous symmetry of dynamics. Each lemma is accompanied by a machine witness in
 [`compute/epsilon_a4_two_level.py`](../compute/epsilon_a4_two_level.py), so the
 argument is simultaneously hand-proved and machine-checked.
 
-The theorem discharges, as a single mathematical fact, two claims the framework had
-previously *assumed* separately:
+The finite group calculation establishes:
 
-1. the **two-level (qubit) SU(2) symmetry** that
-   [`compute/epsilon_free_action.py`](../compute/epsilon_free_action.py) used to
-   force the free spurion action (residual **R2**); and
-2. the **three-fold generation grading** Z₃ underlying N_gen = 3 (residual **R1**).
+1. the tetrahedral embedding of A₄ and its double-cover groups Q₈ and 2T; and
+2. the quotient A₄/V₄ ≅ Z₃.
 
-Both are shown to be consequences of one finite group, A₄, together with the
-double cover SU(2) → SO(3). The single remaining hypothesis — that A₄ acts on the
-spurion sector at all — is isolated in §6 and **not** claimed to be proved here.
+It does not derive continuous two-level symmetry or a free spurion action.
 
 ---
 
@@ -31,10 +26,9 @@ spurion sector at all — is isolated in §6 and **not** claimed to be proved he
 > $V \cong \mathbb{R}^3$ (equivalently, $A_4 \hookrightarrow SO(3)$ as the
 > rotational symmetry group of a regular tetrahedron).
 
-Everything in §§2–5 is a theorem **given (H)**. The justification, limits, and
-falsifiers of (H) itself are discussed in §6. We make no other assumption; in
-particular we do *not* assume a continuous symmetry, a qubit, or any "two-level
-system" — those are *derived*.
+The finite group statements below are theorems **given (H)**. The justification
+and limits of (H) are discussed in §6. Their application to a physical spurion
+sector remains an input.
 
 Throughout, $\pi : SU(2) \to SO(3)$ denotes the standard two-to-one covering
 homomorphism with kernel $\{\pm I\}$, given on the Lie algebra by
@@ -132,10 +126,11 @@ $\pi^{-1}(A_4)$, i.e. $Q_8 \trianglelefteq 2T$. $\qquad\blacksquare$
 
 ---
 
-## 4. From discrete to continuous: Burnside forces $U(2)$
+## 4. The representation span: Burnside does not force $U(2)$ symmetry
 
-This is the crux — the step that turns a *finite* symmetry into the *continuous*
-two-level symmetry the action note assumed.
+Burnside's theorem determines the associative algebra spanned by an irreducible
+representation. It does not enlarge the finite symmetry group to its unitary
+group, nor imply that a physical action is invariant under that larger group.
 
 **Lemma 3 (irreducibility).**
 *The defining representation of $Q_8$ on $\mathbb{C}^2$ is irreducible.*
@@ -152,12 +147,10 @@ no invariant line exists and the representation is irreducible. $\qquad\blacksqu
 > the complex commutant of a representation has dimension $1$ **iff** the
 > representation is irreducible. `[PASS]`.
 
-**Lemma 4 (Burnside closure).**
+**Lemma 4 (Burnside span).**
 *The complex linear span of $Q_8 \subset M_2(\mathbb{C})$ is the full matrix
-algebra $M_2(\mathbb{C})$. Consequently the smallest associative $*$-subalgebra of
-$M_2(\mathbb{C})$ containing $\pi^{-1}(A_4)$ is $M_2(\mathbb{C})$ itself, its group
-of unitaries is $U(2)$, and its traceless anti-Hermitian part is the Lie algebra
-$\mathfrak{su}(2)$ ($\dim_{\mathbb R} = 3$).*
+algebra $M_2(\mathbb{C})$. This is an algebra-span statement, not a claim that
+$Q_8$ or $2T$ is dense in $U(2)$ or $SU(2)$.*
 
 *Proof.* **Burnside's theorem** states that if a set $S$ of operators on a
 finite-dimensional complex vector space $W$ acts irreducibly, then the associative
@@ -168,76 +161,57 @@ i\sigma_z\}\subset Q_8$ is already a $\mathbb{C}$-basis of $M_2(\mathbb{C})$ (th
 Pauli matrices together with $I$ span all $2\times2$ matrices). Since
 $Q_8\subset\pi^{-1}(A_4)$, the same conclusion holds a fortiori for $\pi^{-1}(A_4)$.
 
-The set of unitary elements of $M_2(\mathbb{C})$ is the Lie group $U(2)$; its Lie
-algebra $\mathfrak{u}(2)$ consists of the anti-Hermitian matrices, decomposing as
-$$
-\mathfrak{u}(2) = \mathfrak{u}(1) \oplus \mathfrak{su}(2),
-\qquad
-\mathfrak{su}(2) = \mathrm{span}_{\mathbb R}\{\, i\sigma_x,\ i\sigma_y,\ i\sigma_z \,\},
-$$
-the traceless anti-Hermitian part, of real dimension $3$. $\qquad\blacksquare$
+The algebra $M_2(\mathbb{C})$ has unitary group $U(2)$, but this does not imply
+that the finite subgroup has continuous closure or that its dynamics inherit
+$U(2)$ invariance. $\qquad\blacksquare$
 
 > **Machine witness (Lemma 4).** `burnside_span_dimension(q8) = 4` (full
-> $M_2(\mathbb{C})$); `su2_lie_algebra_dimension(q8) = 3`. All `[PASS]`.
+> $M_2(\mathbb{C})$). The real span of traceless anti-Hermitian group elements
+> also has dimension $3$, but this is not a generated Lie algebra or a continuous
+> group-closure result.
 
 ---
 
 ## 5. Main theorem
 
-**Theorem (Generation–Symmetry).**
-*Assume (H). Then the residual flavour symmetry $A_4$ determines, with no further
-input:*
+**Theorem (Finite A₄ structure).**
+*Assume (H). Then:*
 
-1. *(continuous closure)* *a distinguished two-level system $\mathbb{C}^2$ on which
-   the group generated by the double cover $\pi^{-1}(A_4)$, closed under the
-   associative algebra it spans, acts as the full unitary group $U(2)$ with Lie
-   algebra $\mathfrak{u}(1)\oplus\mathfrak{su}(2)$; the orbit space of the
-   normalised states is the Bloch sphere $S^2 = SU(2)/U(1)$, on which $A_4$ acts as
-   the tetrahedral rotation group;*
-2. *(generation grading)* *a canonical exact sequence*
-   $$
-   1 \longrightarrow Q_8 \longrightarrow 2T \xrightarrow{\;\pi\;} A_4
-   \longrightarrow A_4/V_4 \cong \mathbb{Z}_3 \longrightarrow 1,
-   $$
-   *whose terminal quotient $\mathbb{Z}_3$ is the three-fold generation grading.*
+1. *A₄ embeds as the tetrahedral rotation group in $SO(3)$, and its preimage
+   under $SU(2)\to SO(3)$ is the finite binary tetrahedral group $2T$ with
+   $\pi^{-1}(V_4)=Q_8$;*
+2. *(generation grading)* *$A_4/V_4 \cong \mathbb{Z}_3$.*
 
-*Proof.* Part (2) is Lemmas 1–2: $V_4\trianglelefteq A_4$ with $A_4/V_4\cong\mathbb Z_3$
-(Lemma 1), and $\pi^{-1}(V_4)=Q_8\trianglelefteq\pi^{-1}(A_4)=2T$ (Lemma 2); the
-displayed sequence is exact by construction. Part (1) is Lemmas 3–4: the unique
-(up to isomorphism) faithful irreducible module of $Q_8$ is $\mathbb{C}^2$ (Lemma 3),
-and Burnside's theorem promotes the finite set $\pi^{-1}(A_4)$ to the full algebra
-$M_2(\mathbb{C})$, whose unitaries are $U(2)$ and whose traceless anti-Hermitian
-generators are $\mathfrak{su}(2)$ (Lemma 4). The state space $\mathbb{CP}^1 = S^2$
-of this $\mathbb{C}^2$ is the Bloch sphere, and $A_4 = \pi(2T)/\{\pm I\}$ acts on it
-through $SO(3)$ as tetrahedral rotations. $\qquad\blacksquare$
+*For the defining two-dimensional representation of $Q_8$, its complex linear
+span is $M_2(\mathbb{C})$; this does not imply continuous symmetry of a physical
+system.*
+
+*Proof.* The group and quotient statements follow from Lemmas 1–2. The span
+statement follows from Lemmas 3–4. None of these facts implies that a physical
+spurion sector has a continuous $U(2)$ symmetry. $\qquad\blacksquare$
 
 > **Machine witness (Theorem).** Running
 > [`compute/epsilon_a4_two_level.py`](../compute/epsilon_a4_two_level.py) reports
-> `[A] PASS`, `[B] PASS`, `[C] PASS`, `A4/V4 = Z3 PASS`, and verdict
-> `R2 origin status: DERIVED`.
+> `[A] PASS`, `[B] PASS`, `[C] PASS`, `A4/V4 = Z3 PASS`; the verdict is limited
+> to finite-group kinematics and the Burnside linear-span result.
 
 ### What the theorem buys
 
-- **Closes R2's "why a two-level symmetry."** The free-action note
-  ([`02_action.md`](02_action.md) §6, residual R2) *assumed* a $U(2)\to SO(3)$
-  Bloch-sphere symmetry of the rank-one kernel ⊕ complement. The theorem **derives**
-  exactly that $SU(2)/U(2)$ from the discrete flavour group $A_4$: it is the Burnside
-  closure of $\pi^{-1}(A_4)$. R2's residual contracts from *"why is there a two-level
-  symmetry?"* to *"why $A_4$?"* (hypothesis (H)).
-- **Unifies R1 and R2 in one object.** The *same* $A_4$ yields both the qubit
-  (part 1) and the three generations $\mathbb{Z}_3 = A_4/V_4$ (part 2). The
-  framework's two independent assumptions become two faces of one finite group —
-  precisely the "one object, many consequences" economy that mathematical rigour
-  demands.
+- **Does not close R2.** A₄ is finite and permits nonconstant invariant
+  anisotropic potentials, such as $x^4+y^4+z^4$ on $S^2$. Continuous symmetry,
+  the physical two-level carrier, and the action remain open inputs.
+- **Establishes only finite structure.** The quotient $\mathbb{Z}_3=A_4/V_4$ is
+  a group-theoretic grading; its interpretation as physical generations remains
+  an additional model identification.
 
 ---
 
 ## 6. The single residual, stated honestly
 
-The theorem is **conditional on (H)**: that the triality-broken ℂ⊗ℍ⊗𝕆 vacuum
-carries a faithful $A_4$ action by isometries of a 3-plane. The theorem does **not**
-prove (H); it *reduces* the framework's two separate continuous/discrete assumptions
-to this one discrete-group assumption. The honest status of (H):
+The finite-group statements are **conditional on (H)**: that the triality-broken
+ℂ⊗ℍ⊗𝕆 vacuum carries a faithful $A_4$ action by isometries of a 3-plane. This
+note does **not** derive a continuous symmetry, the physical two-level carrier,
+or a free action. The honest status of (H):
 
 - **Supporting it.** $A_4 \cong PSL(2,3)$ is the standard, minimal discrete flavour
   group used to organise three generations in the model-building literature; and a

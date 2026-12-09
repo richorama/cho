@@ -8,6 +8,9 @@ htmlcov/
 .venv/
 venv/
 
+# Lean dependencies and build outputs; commit formal/lake-manifest.json.
+formal/.lake/
+
 # Paper LaTeX build outputs stay out of source control.
 papers/*.aux
 papers/*.log

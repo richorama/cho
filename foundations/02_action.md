@@ -86,72 +86,69 @@ simplest non-trivial action consistent with the rank-one transition structure.
 
 ---
 
-## 4. What the action forces: θ = π (item T1.2)
+## 4. The Berry term changes the variation
 
-**Claim.** The closed extremals of `S` are the closed geodesics of `g`, i.e. the great
-circles of `S²`, and a great circle encloses a hemisphere `Ω = 2π`, so
+The equator is a closed geodesic of the **kinetic term alone**, and its chosen
+orientation encloses a hemisphere with `Ω = 2π`. Its Berry holonomy is therefore
+`π` on this `CP¹` slice. But the full action above is not the free action:
+varying the enclosed area contributes to its equations of motion.
 
-$$
-\theta \;=\; \lvert\gamma_{\mathrm{Berry}}\rvert \;=\; \tfrac{1}{2}\,\Omega \;=\; \pi .
-$$
+For an explicit smooth variation, take
+`α(t) = π/2 + η sin²(2πt)` and `φ(t) = 2πt`. It preserves the closed-loop
+endpoints and the antipodal midpoint. The kinetic-action derivative vanishes at
+`η = 0`, but
 
-**Proof / check.** Varying `S_free` gives the geodesic equation; the WZ term is
-topological (depends only on the homotopy class of `γ`) and does not enter the local
-equation of motion. Hence stationary closed paths are **closed geodesics**. A curve on
-`S²` is a geodesic iff its geodesic curvature `κ_g` vanishes, and for a latitude circle
-at colatitude `ϑ` one has `κ_g = cot ϑ`, which vanishes **only** at the equator
-`ϑ = π/2` — the great circle.
+```text
+dΩ/dη |η=0 = 2π ∫₀¹ sin²(2πt) dt = π
+dS_WZ/dη |η=0 = -(θ/2π) dΩ/dη = -θ/2.
+```
 
-`compute/action_derivation.py` verifies this numerically: it reconstructs `κ_g` from
-the discretized curve (matching the analytic `cot ϑ` to ~3 decimals), confirms the
-zero crossing sits exactly on the equator, and computes the Berry phase of that
-action-selected loop as `|γ| = 3.141593 = π`. The off-equator latitude loops have
-`κ_g ≠ 0` and are therefore **not** action-stationary — closing the objection that the
-great circle was chosen merely because it is the shortest loop.
+Thus for the proposed coefficient `θ = π`, `dS/dη = -π/2 ≠ 0`: the equator is
+not a stationary path of the full candidate action. The Berry term acts as a
+curvature/force term; it cannot be discarded as locally irrelevant merely
+because it is called topological. This refutes the previous action-selection
+claim. It does **not** refute the geometric slice holonomy `π`.
 
-**This is the genuine upgrade.** "Shortest loop" was an assumption; "the unique closed
-geodesic of the free action `S_free`" is a variational consequence.
+`compute/action_derivation.py` checks this first variation by finite differences
+of the full kinetic-plus-area functional. The free-geodesic curvature check
+remains a check of the kinetic term only; it is not evidence that the full action
+selects that loop. A different, physically derived action might select a
+half-turn, but no such derivation is supplied here.
 
 ---
 
 ## 5. The result
 
-With `θ = π` selected by the action and `dim 𝓗 = 432` taken as the arena:
+If one separately assumes the slice half-turn `θ = π` and the `432`-dimensional
+trace space:
 
 $$
 \boxed{\;\varepsilon_0^2 \;=\; \frac{\theta}{432} \;=\; \frac{\pi}{432} \;=\; 0.00727221\;}
 $$
 
-This is the single knob that drives all seven flavour channels at ~1.5% RMS in
-`spurion_bridge.py` Block 5. The numerical identity `θ/432 = π/432` is confirmed in
-`action_derivation.py`.
+the arithmetic gives the candidate `ε₀² = π/432`. `action_derivation.py` no
+longer presents this as an output of the candidate action. The physical
+normalization and the CHO derivation of the carrier remain open.
 
 ---
 
 ## 6. Honest residuals (what is NOT yet derived)
 
-The action above forces `θ = π` but still **takes three things as inputs**. These are
+The model still **takes key ingredients as inputs**. These are
 the proof obligations that keep F0 short of theorem status, and they are tracked in
 [`OPERATOR_GAP_AUDIT.md`](../OPERATOR_GAP_AUDIT.md) and the ledger.
 
 | ID | Residual input | What would close it |
 |---|---|---|
 | R1 | The configuration space **is** the rank-one two-level transition sphere `ℂP¹`. | **Reframed (`compute/epsilon_rank_one_kernel.py`).** The rank-one kernel `|τ⟩⟨τ|` is a *primitive idempotent* of `J₃(𝕆)` (spectrum `(1,0,0)`, a zero-entropy pure vacuum) — the same rank-3 spectral fact that forces `N_gen=3`. Rank one = primitive = one generation = pure; a rank-`r` kernel is `r` generations at once (`ε₀²→r·π/432`, no hierarchy). Residual shrinks to vacuum **purity** (the breaking selects one ray). |
-| R2 | The weight is the **free** action `S_free` (round metric, no potential). | **Reframed (`compute/epsilon_free_action.py`) + origin supplied (`compute/epsilon_a4_two_level.py`).** The rank-one kernel plus its complement is a two-level system with `U(2)→SO(3)` Bloch-sphere symmetry. Assuming only that symmetry: invariant potentials are *constant* (transitivity, verified to quadratic order — invariant subspace dim 1), the invariant metric is *round, unique up to scale* (isotropy `SO(2)` irreducibility — invariant symmetric 2-tensors dim 1), and `θ=π` is *independent* of that scale (topological + geodesic). That two-level symmetry is itself the `SU(2)` closure of the `A4` flavour group: `A4`'s Klein subgroup `V4` lifts to the qubit Pauli group `Q₈` (irreducible by Burnside → closure `U(2)/su(2)`), and `A4/V4 = ℤ₃` is the generation grading. Residual shrinks to the origin of `A4` itself. |
+| R2 | The candidate dynamics are a free kinetic term plus Berry area. | Two-level symmetry can constrain an invariant metric and rule out nonconstant invariant scalar potentials, but it does not eliminate the invariant Berry-curvature term or other allowed dynamics. The full candidate action has nonzero first variation at the equator (`-π/2` for coefficient `π`); its stationary paths and microscopic CHO origin remain open. |
 | R3 | The trace space has `dim = 432 = 16 × 27`. | **Substantially closed (`epsilon_state_count`/`product_space`/`weyl_isomorphism`/`spin9_embedding`).** `16 = dim OP²` and `27 = dim J₃(𝕆)` are geometric; the gauge `A_Weyl` and flavour `T(OP²)` are the *same* octonionic Spin(9) spinor `Δ₉` (isomorphism discharged, embedding seam closed to one frame choice on the octonion pair). Residual shrinks to that single **frame choice**. |
 
-**Verdict (for the ledger).** F0 moves from *"open bridge / conditional projector
-derivation"* to *"action-selected `π` factor; `16`, `27` geometric; R1, R2, R3 all
-reframed."* All three of the original numerical inputs are now bounded: `θ=π` is
-variational (T1.2), R3 shrinks to one octonion-pair frame choice (routes 4–4c +
-seam), R1 is primitivity dual to `N_gen=3` (vacuum purity), and R2's free action is
-forced by the two-level symmetry up to a `θ`-irrelevant scale — itself the `SU(2)`
-closure of the `A4` flavour group (`Q₈` = double cover of `V4 < A4`, irreducible by
-Burnside; `A4/V4 = ℤ₃` the generation grading). The honest residuals
-that remain are *vacuum purity* (R1), *one frame choice* (R3), and the *origin of the
-`A4` flavour symmetry itself* (R2) — symmetry-level questions, not free
-integers. This is **not** yet a single closed theorem `ε₀²=π/432`, but every symbol
-is now either derived or reduced to a named symmetry residual.
+**Verdict.** The selected slice loop has Berry phase `π`, and the conditional
+trace arithmetic gives `π/432` if the `432`-dimensional carrier and normalized
+measure are supplied. The displayed kinetic-plus-Berry action does not select
+that loop: its Berry term contributes a nonzero first variation. Neither the
+physical action nor the coefficient `ε₀²` has been derived. F0 remains open.
 
 ---
 
@@ -161,6 +158,6 @@ is now either derived or reduced to a named symmetry residual.
 PYTHONDONTWRITEBYTECODE=1 python3 compute/action_derivation.py
 ```
 
-Expected: a geodesic-curvature scan whose only zero is the equator, an
-action-selected Berry phase `θ = π`, and `ε₀² = π/432`, with four `PASS` checks and
-the three residuals R1–R3 printed as the open work.
+Expected: a kinetic geodesic-curvature scan, the slice Berry phase `π`, a
+nonzero full-action variation `-π/2`, and conditional `π/432` arithmetic. The
+script must not claim that this action selects the half-turn.

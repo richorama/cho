@@ -159,7 +159,7 @@ def candidates():
             1.0,
             TARGET_DENOMINATOR,
             ("berry_pi",),
-            "removes the action-selected Berry holonomy",
+            "removes the chosen-slice Berry holonomy",
         ),
         Candidate(
             "full turn 2pi/(16*27)",

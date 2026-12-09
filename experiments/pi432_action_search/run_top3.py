@@ -1,4 +1,4 @@
-"""Run the quarantined top-three pi/432 action-search probes.
+"""Run the quarantined top-three pi/432 routes and the OP^2 boundary gate.
 
 This runner is intentionally outside the core audit harness. It is a convenience
 script for sandbox exploration only.
@@ -15,6 +15,7 @@ import sys
 ROOT = Path(__file__).resolve().parent
 PROBES = (
     "moment_map_orbit_quantization.py",
+    "moment_map_op2_obstruction.py",
     "anomaly_wz_inflow.py",
     "jordan_nonassoc_spectral_action.py",
 )

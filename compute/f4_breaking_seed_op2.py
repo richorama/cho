@@ -13,10 +13,12 @@ half, and proved a sharp NO-GO for the CONTENT:
     F4-invariant function is constant there.  So the three generations (the three
     primitive idempotents E1,E2,E3, all F4-equivalent points of OP^2) cannot be
     told apart, let alone given a hierarchy, by ANY F4-invariant potential.
-    Seed-selection REQUIRES an F4-BREAKING term.
+    Seed-selection on this target requires F4-breaking data. This does not
+    exclude spontaneous breaking by an invariant action on a larger space.
 
-`berry_pi_intrinsic_op2.py` then hardened the FORM (the pi is a half-turn forced
-by generation-orthogonality, intrinsic to OP^2, the SU(2) sign flip).  This
+`berry_pi_intrinsic_op2.py` computes the half-turn on a complex slice and tests
+F4 preservation of real overlaps; it does not construct a global Berry connection.
+The slice's Berry line bundle cannot extend to OP^2. This
 module attacks the CONTENT half the no-go left open: it asks whether the
 framework's OWN canonical F4-breaking object -- the triality-breaking vacuum
 spurion (rank-one, |tau><tau|, the e7/omega direction of `epsilon_rank_one_kernel`
@@ -27,60 +29,45 @@ The honest two-sided result
 ---------------------------
 The finding is genuinely two-sided, and both sides are real content.
 
-  POSITIVE (the FORM of seed-selection WORKS; the no-go is EVADED).  A linear
-  frame-breaking potential V_A(P) = Tr(P o A) -- the height function of a fixed
-  J3(O) element A -- has, on OP^2, critical points EXACTLY at the three primitive
-  idempotents E1,E2,E3 of A's eigenframe (the standard Morse theory of height
-  functions on a flag manifold: critical points = torus-fixed points).  We verify
+  FRAME EXAMPLE. A linear frame-breaking potential V_A(P) = Tr(P o A), with a
+  supplied distinct-spectrum A, has stationary points at its three frame
+  idempotents E1,E2,E3. We verify
   the F4-gradient g_D = Tr((D.P) o A) vanishes (~1e-16) at all three generations
   for a frame-diagonal A, that gradient ASCENT from random points on OP^2 flows
   to the top generation, and -- the control -- that the F4-INVARIANT choice A = I
-  is flat (V = Tr P = 1 everywhere, gradient 0), reproducing the no-go.  So the
-  three generations ARE the critical set of the canonical frame-breaking
-  potential; "which points get selected" is answered, and answered by the SAME
-  generation frame the project already owns (`three_generations_frame`), so the
-  DIRECTION is frame-canonical, NOT circular: any distinct-spectrum A in that
-  frame yields the SAME three critical points (only the values change).
+  is flat (V = Tr P = 1 everywhere, gradient 0), reproducing the no-go. Two
+  different spectra in the same supplied frame give the same displayed stationary
+  points but different values; these numerical checks do not prove exhaustivity.
 
-  HONEST OPEN (the seed MAGNITUDES are the spurion spectrum; rank-one forces the
-  cascade; the absolute scale stays input).  The critical VALUES are
+  HONEST OPEN (the seed MAGNITUDES are the spurion spectrum; the scale stays
+  input).  The critical VALUES are
   V_A(E_i) = a_i = spec(A) -- i.e. the seed magnitudes ARE A's spectrum, which is
   the input, not an output.  And the framework's canonical vacuum spurion is
   RANK-ONE (A = E_tau): its height function lifts EXACTLY ONE level (V(E_tau)=1,
   and the whole OP^1 of idempotents orthogonal to E_tau is a DEGENERATE critical
   manifold at value 0), the geometric form of `spurion_perturbation` FACT 1.  So
-  three ISOLATED tiers cannot come from a single rank-one spurion; they require
-  CUMULATIVE orders A_eff = E1 + eps0 E2 + eps0^2 E3, whose spectrum (1, eps0,
-  eps0^2) reproduces the generation cascade ladder -- and the absolute scale
-  eps0^2 = pi/432 (the geometric measure) remains the lone surviving input,
-  closing the loop back onto the measure rather than deriving it.
+  three ISOLATED tiers cannot come from a single rank-one spurion. A proposed
+  A_eff = E1 + eps0 E2 + eps0^2 E3 reproduces the cascade by inserting its
+  spectrum; neither this cascade nor eps0^2 = pi/432 is derived.
 
 Net effect on the seam (no Bayes credit moves)
 ----------------------------------------------
-This tightens `berry_sigma_model_op2`'s open clause "seed-selection requires an
-F4-BREAKING term" into: "the F4-breaking term IS the canonical rank-one vacuum
-spurion; it makes the three generations the critical points of its height
-function (real, frame-canonical, non-circular in direction); rank-one-ness forces
-the three-tier hierarchy to be the cumulative-order cascade; and the lone
-surviving input is the absolute spurion scale eps0^2 = pi/432."  The CONTENT half
-is therefore LOCALIZED -- to one scalar, the same pi/432 of the measure -- but
-NOT closed: the seed magnitudes are still input.  F0 stays GEOMETRIC/open, pi/432
-is not promoted, and the scoreboard sign does NOT flip.
+The distinct-spectrum height illustrates how frame-breaking data can select
+three critical points, but the rank-one spurion does not select them uniquely.
+The chosen cascade, physical action, carrier and normalization remain open.
+F0 stays GEOMETRIC/open, pi/432 is not promoted, and no Bayes credit moves.
 
 What this does NOT do (the honest scope)
 ----------------------------------------
 * It does NOT derive the seed magnitudes.  V_A(E_i) = spec(A) is a tautology: the
   seed is put in as A's spectrum and read back out as the critical values.  The
-  module's value is in showing WHERE the input sits (the spurion spectrum) and
-  WHY it is forced into cascade form (rank-one-ness), not in removing it.
+  module shows WHERE the input sits (the spurion spectrum), not why it has
+  the chosen cascade form.
 * It does NOT fix the generation ASSIGNMENT (which idempotent is the heaviest).
   That ordering is the residual S3/Weyl freedom -- the "which channel" input --
   untouched here.
-* The "three generations = critical points" fact is the standard Morse theory of
-  a height function on the flag manifold OP^2 = F4/Spin(9); it is CITED, not
-  re-derived.  The NEW content is the identification of that height function's
-  linear term A with the framework's canonical rank-one vacuum spurion, and the
-  resulting rank-one => one-level => cascade chain.
+* The distinct-spectrum critical-set claim is not established by the numerical
+  samples alone; a rank-one height instead has a degenerate critical manifold.
 
 numpy only.  No scipy.
 
@@ -218,7 +205,7 @@ def direction_is_frame_canonical(f4):
 
 
 # --------------------------------------------------------------------------- #
-#  [D] the magnitudes are the spurion spectrum; rank-one forces the cascade    #
+#  [D] the magnitudes are the spurion spectrum; rank-one leaves degeneracy     #
 # --------------------------------------------------------------------------- #
 def rank_one_lifts_one_level(f4, seed: int = 7):
     """The canonical vacuum spurion is RANK-ONE, A = E_tau.  Its height function
@@ -241,10 +228,7 @@ def rank_one_lifts_one_level(f4, seed: int = 7):
 
 
 def cascade_three_tiers(f4):
-    """A single rank-one spurion lifts one level; three ISOLATED tiers require
-    cumulative orders A = E1 + eps0 E2 + eps0^2 E3, whose three critical values
-    (1, eps0, eps0^2) reproduce the generation cascade ladder.  The absolute scale
-    eps0^2 = pi/432 (the measure) is the lone surviving input."""
+    """Test a supplied cumulative-order spectrum against its frame heights."""
     Es = primitive_idempotents()
     A = Es[0] + EPS0 * Es[1] + EPS0_SQ * Es[2]
     grads = [float(np.linalg.norm(f4_gradient(E, A, f4))) for E in Es]
@@ -282,7 +266,7 @@ def main() -> bool:
     print("  " + "-" * 74)
     for i, (g, v, s) in enumerate(zip(grads, values, spectrum), start=1):
         print(f"  generation E{i}: |grad V_A| = {g:.2e}   V_A(E{i}) = {v:.6f}  (= a_{i} = {s})")
-    print(f"  => the three generations ARE the critical points (gradient ~ 0)")
+    print("  => the three displayed generation points are stationary (gradient ~ 0)")
     print(f"  gradient ASCENT from {len(selected)} random OP^2 points -> generation "
           f"E{top+1} (top a_k); min overlap {min_overlap:.4f}")
     crit_ok = max(grads) < TOL_CRIT and max(abs(v - s) for v, s in zip(values, spectrum)) < TOL_EXACT
@@ -294,13 +278,13 @@ def main() -> bool:
     print("  " + "-" * 74)
     print(f"  A  = diag(1.0,0.6,0.3): max|grad at E_i| = {g1:.2e}   values {[round(x,3) for x in v1]}")
     print(f"  A' = diag(0.9,0.2,0.05): max|grad at E_i| = {g2:.2e}   values {[round(x,3) for x in v2]}")
-    print(f"  => SAME three critical points (the generation frame); only VALUES differ")
+    print("  => the same displayed frame points are stationary; values differ")
     canonical_ok = g1 < TOL_CRIT and g2 < TOL_CRIT and v1 != v2
 
-    # [D] magnitudes = spurion spectrum; rank-one forces the cascade --------- #
+    # [D] magnitudes = spurion spectrum; rank-one leaves degeneracy ----------- #
     diag_vals, n_lifted, orth_flat = rank_one_lifts_one_level(f4)
     cgrads, cvalues, ladder, distinct = cascade_three_tiers(f4)
-    print("\n  [D]  MAGNITUDES = SPURION SPECTRUM; RANK-ONE FORCES THE CASCADE")
+    print("\n  [D]  MAGNITUDES = INPUT SPECTRUM; RANK-ONE LEAVES DEGENERACY")
     print("  " + "-" * 74)
     print(f"  rank-one vacuum spurion A = E_tau: V(E_i) = {[round(v,4) for v in diag_vals]}")
     print(f"  levels lifted = {n_lifted}; OP^1 orthogonal to E_tau flat to {orth_flat:.2e}"
@@ -308,7 +292,7 @@ def main() -> bool:
     print(f"  cumulative-order A = E1 + eps0 E2 + eps0^2 E3:")
     print(f"     critical values {[round(v,6) for v in cvalues]}")
     print(f"     cascade ladder  {[round(v,6) for v in ladder]}  (1, eps0, eps0^2)")
-    print(f"     eps0^2 = pi/432 = {EPS0_SQ:.6f}  (the measure -- the lone surviving input)")
+    print(f"     eps0^2 = pi/432 = {EPS0_SQ:.6f}  (assumed, not derived)")
     rank_one_ok = n_lifted == 1 and orth_flat < TOL_FLAT
     cascade_ok = (max(cgrads) < TOL_CRIT and distinct
                   and max(abs(v - l) for v, l in zip(cvalues, ladder)) < TOL_EXACT)
@@ -320,14 +304,13 @@ def main() -> bool:
     sign_flips = False                                         # no Bayes credit
     print("\n  [E]  VERDICT")
     print("  " + "-" * 74)
-    print(f"  FORM of seed-selection works (3 gens = critical points)  : {form_works}")
+    print(f"  displayed frame points stationary; ascent selects top    : {form_works}")
     print(f"  direction frame-canonical (non-circular)                 : {direction_canonical}")
-    print(f"  CONTENT open (magnitudes = spurion spec; cascade forced) : {content_open}")
+    print(f"  CONTENT open (magnitudes and cascade are inputs)        : {content_open}")
     print(f"  scoreboard sign flips                                    : {sign_flips}")
-    print("  the F4-breaking term IS the canonical rank-one vacuum spurion; it makes")
-    print("  the three generations the critical points (real, non-circular DIRECTION),")
-    print("  rank-one-ness forces the cumulative-order cascade, and the lone surviving")
-    print("  input is the absolute scale eps0^2 = pi/432.  F0 stays GEOMETRIC/open.")
+    print("  A distinct-spectrum spurion has the displayed frame critical points;")
+    print("  rank-one alone leaves degeneracy. The chosen cascade and pi/432 are")
+    print("  inputs, not derived. F0 stays GEOMETRIC/open; no Bayes credit moves.")
     print("=" * 78)
 
     # self-forbidding tripwires (stable theorems only) ----------------------- #

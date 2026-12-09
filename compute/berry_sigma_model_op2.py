@@ -46,12 +46,12 @@ What this module reuses (source-of-truth -- it re-derives none of it)
 
 The honest outcome (decided by the computation below)
 -----------------------------------------------------
-[FORM] PASSES. The Berry holonomy of the minimal (great-circle / geodesic) loop
+[FORM] SLICE ONLY. The Berry holonomy of the great-circle loop
    of ACTUAL rank-one J3(O) idempotents is pi (= 1/2 * 2pi solid angle),
    cross-checked against the source-of-truth great-circle phase; a non-geodesic
    latitude loop gives a DIFFERENT value, so pi is the geodesic-selected
-   holonomy specifically. The topological kinetic term DOES emit pi -- the right
-   kind of object, succeeding exactly where the analytic spectral action cannot.
+   holonomy specifically on the chosen complex slice. This does not construct
+   a global Berry/WZ kinetic term on OP^2.
 
 [CONTENT] FAILS, and it fails for a STRUCTURAL reason that is itself the result.
    N3 = det = 0 on ALL of OP^2 (every point is rank-one), and the J3(O) spectrum
@@ -64,14 +64,21 @@ The honest outcome (decided by the computation below)
    N3. The single-knob eps0 ladder confirms the miss (~1.40 decades).
 
 NET (the new, sharp content): the sigma-model SEPARATES pi/432. The FORM (pi) is
-reachable by the topological route -- the kinetic term is settled. The CONTENT
+reachable on the chosen slice -- the global kinetic term is not settled. The CONTENT
 (the seeds) is NOT reachable from any F4-invariant potential; seed-selection
 REQUIRES an F4-BREAKING term. This is a NEW no-go that localises the ENTIRE
 remaining gap to a single object -- an F4-breaking seed-selection potential on
-OP^2 -- with the kinetic pi now topological and fixed. The scoreboard sign does
+OP^2. The scoreboard sign does
 NOT flip (CONTENT failed), no Bayes credit moves, F0 stays GEOMETRIC/open. This
 CONFIRMS the Phase 1.4 result (structure forced, absolute seed open) from an
 independent dynamical direction, and converts it into a symmetry no-go.
+
+Globalization obstruction: formal/CHO/BerrySlice.lean gives a continuous
+contraction of the complex transition sphere through primitive idempotents.
+By homotopy invariance of Chern classes, the c1=1 Berry bundle on the slice
+cannot be the restriction of a complex line bundle over all of OP^2.
+This topological consequence is not itself formalized in Lean. Slice holonomy
+is unaffected; larger targets and additional structures remain possible.
 
 EXPLORATORY. F0 is NOT promoted. No Bayes credit moves. numpy only; no scipy.
 
@@ -256,8 +263,8 @@ def main() -> bool:
           + "   (!= pi, so pi is geodesic-selected)")
     print("    loop is genuine rank-one P=P^2    : |P^2-P| = " + _fmt(idem_err, 2)
           + ", rank = " + str(rank))
-    print("    => topological kinetic term EMITS pi: " + str(form_pass)
-          + "  (the right kind of object; the spectral action cannot)")
+    print("    => chosen complex slice has Berry phase pi: " + str(form_pass))
+    print("       Its c1=1 line bundle cannot extend over OP^2: the slice contracts.")
 
     # ---- [CONTENT] potential / seeds --------------------------------------
     worst_n3, worst_sharp, worst_spec = op2_potential_flatness()
@@ -290,19 +297,16 @@ def main() -> bool:
     sign_flips = form_pass and content_pass
     print("\n[D] VERDICT (EXPLORATORY -- F0 not promoted, no Bayes credit moves)")
     print("    The sigma-model SEPARATES pi/432:")
-    print("      * FORM (the pi)   : REACHABLE by the topological route -- the")
-    print("        Berry/WZ kinetic term emits pi on OP^2, where the analytic")
-    print("        spectral action provably cannot. The kinetic term is SETTLED.")
+    print("      * FORM (the pi)   : present on the chosen complex slice.")
+    print("        Its c1=1 line bundle cannot extend over OP^2; a global")
+    print("        Berry/WZ kinetic term is not established.")
     print("      * CONTENT (seeds) : NOT reachable from any F4-invariant. N3 and")
     print("        every spectral invariant is FLAT on OP^2; seed-selection")
     print("        REQUIRES an F4-BREAKING term -- a NEW no-go.")
     print("    => scoreboard sign flips FOR REAL: " + str(sign_flips)
           + "  (CONTENT failed, so NO).")
-    print("    Net: the missing object is now localised to ONE F4-breaking")
-    print("    seed-selection potential on OP^2, with the kinetic pi topological")
-    print("    and fixed. Confirms Phase 1.4 (structure forced, seed open) from an")
-    print("    independent dynamical direction, and sharpens it into a symmetry")
-    print("    no-go. F0 stays GEOMETRIC/open; the honest null is unchanged.")
+    print("    A physical action, global Berry/WZ term, carrier normalization,")
+    print("    and seed selection remain open. No Bayes credit moves.")
     print("=" * 78)
 
     # ---- tripwires (assert KNOWN/derived facts; forbid SILENT drift) -------

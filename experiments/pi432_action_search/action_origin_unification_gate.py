@@ -3,7 +3,7 @@
 The previous sandbox gates closed separate rungs:
 
 * boundary variation forces an unordered orthogonal primitive pair;
-* oriented WZ action supplies the boundary sign/order;
+* oriented WZ action lifts have opposite signs, but grade ordering is supplied;
 * WZ filling independence quantizes the coefficient to integer level;
 * Schur carrier normalization gives `pi/432` once the carrier is fixed;
 * Peirce grading plus entropy variation gives `(1, sqrt(Phi), Phi)`.
@@ -112,7 +112,7 @@ def origin_rows() -> tuple[OriginRow, ...]:
             "oriented WZ boundary term",
             f"S_WZ(pi/2,+)={oriented_wz_action(PI / 2.0, +1):.12f}; grades={frame['forward_grades']}",
             abs(oriented_wz_action(PI / 2.0, +1) - PI),
-            "OPEN/NARROWED: primitive CP1 WZ chain supplies orientation; derive why CHO dynamics uses it",
+            "OPEN: derive a filling-independent grade ordering and why CHO uses this WZ term",
         ),
         OriginRow(
             "WZ level/integrality",
@@ -206,7 +206,7 @@ def main() -> bool:
     assert all(row.residual is not None and row.residual < TOL_FLOW for row in rows)
     assert len(obligations) == 5
     assert any("two-point contrast" in obligation for obligation in obligations)
-    assert any("primitive CP1 WZ" in obligation for obligation in obligations)
+    assert any("filling-independent grade ordering" in obligation for obligation in obligations)
     assert any("primitive c1=1" in obligation for obligation in obligations)
     assert any("carrier" in obligation for obligation in obligations)
     assert any("free-energy" in obligation for obligation in obligations)

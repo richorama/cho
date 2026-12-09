@@ -34,17 +34,18 @@ THEOREM A (inner frame symmetry).  The symmetric group S3 permuting the three
        vs spinor / opposite-chirality mirror" type, which relies on outer
        triality, cannot be posed for it.
 
-THEOREM B (Schur rigidity of the invariant mean).  For a compact group G acting
-    irreducibly on a real module V of dimension d, the unique G-invariant mean of
+THEOREM B (Schur rigidity of the invariant mean). For a compact group G acting
+    orthogonally and irreducibly on a real module V of dimension d, the G-invariant mean of
     any rank-one orthogonal projector is (1/d) I.  Applied to the two J3(O)-derived
     modules:
       * Delta_9 (dim 16) is irreducible under Spin(9)        -> mean = (1/16) I;
       * J3(O)   (dim 27) is REDUCIBLE under F4 (27 = 1 + 26) -> mean NOT flat
         (the trace direction keeps weight 1/3), but is irreducible under the full
-        cubic-norm group E6                                  -> mean = (1/27) I.
-    Hence the product module has invariant mean (1/432) I.  The flat weights 1/16
-    and 1/27 are forced theorems, not normalization choices, and the 1/27
-    specifically requires the cubic-norm group E6, not its derivation subgroup F4.
+        real cubic-norm group E6                            -> scalar projection I/27.
+    CORRECTION: real E6 contains nonorthogonal cubic-preserving dilations.
+    The scalar commutant projection is algebraic, not a normalized Haar average
+    on orthogonal projectors. The product 1/432 is conditional arithmetic;
+    the E6 probability-averaging interpretation and H4 normalization stay open.
 
 THEOREM C (a seesaw identity for the Freudenthal cubic).  For X in J3(O) with
     characteristic cubic p(t) = t^3 - T1 t^2 + T2 t - N3 (coefficients the three
@@ -79,7 +80,7 @@ the irreducible 27; Schur's lemma; Vieta's formulae; and the degree-3 minimal
 McCrimmon).  The contribution is the ASSEMBLY plus four observations: (A) that
 the frame-permuting S3 being inner is exactly what exempts the idempotent picture
 from an outer-triality obstruction; (B) the crisp F4-reducible / E6-irreducible
-dichotomy that pins the flat 1/27 to the cubic-norm group; (C) reading Vieta on
+dichotomy between the compact mean and the real E6 algebraic projection; (C) reading Vieta on
 the cubic norm as a seesaw; and (D) recording the spectral (C) and operator
 (Cayley-Hamilton) faces of the one characteristic cubic side by side.  None of
 these is claimed to be a deep new theorem; the value is in collecting elementary
@@ -87,7 +88,7 @@ facts into clean, checkable statements decoupled from any physics.
 
 Reuses the project's verified linear-algebra witnesses (it does not re-implement
 the hard constructions): F4 / Spin(9) / E6 from epsilon_weyl_isomorphism, the
-Reynolds/Schur averages from epsilon_measure_schur, the inner-frame mechanics
+compact averages and commutant projections from epsilon_measure_schur, the inner-frame mechanics
 from three_generations_frame, the cubic-root machinery from generation_cascade,
 and the dense octonionic Jordan product from jordan_eigenvalue_generations
 (Theorem D).  "Decoupled" refers to the THEOREMS and their proofs, not to the
@@ -179,9 +180,10 @@ def delta9_real_spinor():
 #  THEOREM B — Schur rigidity of the invariant mean                          #
 # --------------------------------------------------------------------------- #
 def schur_weights():
-    """Flat invariant means forced by irreducibility: 1/16 on Delta_9 under
-    Spin(9), 1/27 on J3(O) under E6 (F4 alone leaves it reducible 1 + 26), and
-    1/432 on the product."""
+    """Compact Spin(9) mean and algebraic E6 scalar commutant projection.
+
+    The 1/27 and product 1/432 do not establish an E6 probability average.
+    """
     d9_comm, d9_mean, d9_off = weight_delta9()
     j = weight_j3o()
     return {
@@ -331,13 +333,13 @@ def main():
 
     # ---- THEOREM B ------------------------------------------------------
     w = schur_weights()
-    print("\n  THEOREM B — Schur rigidity: flat invariant means 1/16, 1/27, 1/432")
+    print("\n  THEOREM B — Compact Schur mean and algebraic scalar projection")
     print("  " + "-" * 66)
     print(f"      Delta_9 / Spin(9): commutant {w['d9_commutant']}, mean diag "
           f"{w['d9_mean']:.6f} (1/16={1 / DIM_DELTA9:.6f}), off {w['d9_off']:.1e}")
     print(f"      J3(O)   / F4     : commutant {w['f4_commutant']} (REDUCIBLE 1+26), "
           f"trace-dir weight {w['f4_top_weight']:.3f} (=1/3) -> NOT flat")
-    print(f"      J3(O)   / E6     : commutant {w['e6_commutant']}, mean diag "
+    print(f"      J3(O)   / E6     : commutant {w['e6_commutant']}, projection diag "
           f"{w['e6_mean']:.6f} (1/27={1 / DIM_J3O:.6f}), off {w['e6_off']:.1e}")
     print(f"      E6 closure: dim {w['e6_dim']} (={DIM_E6}), bracket {w['e6_bracket']:.1e}")
     print(f"      product (1/16)(1/27) = {w['product']:.8f} = 1/432")
@@ -346,8 +348,8 @@ def main():
             and w["f4_top_weight"] > 0.3 and w["e6_commutant"] == 1
             and abs(w["e6_mean"] - 1 / DIM_J3O) < TOL and w["e6_off"] < TOL
             and w["e6_dim"] == DIM_E6 and abs(w["product"] - 1.0 / 432.0) < 1e-12)
-    print(f"      [{'PASS' if b_ok else 'FAIL'}] 1/16 and 1/27 are forced by irreducibility;")
-    print( "             the flat 1/27 needs the cubic-norm group E6, not subgroup F4.")
+    print(f"      [{'PASS' if b_ok else 'FAIL'}] compact mean I/16 and scalar projection I/27;")
+    print("             real E6 is noncompact: a probability average is NOT established.")
 
     # ---- THEOREM C ------------------------------------------------------
     vieta, heaviest = freudenthal_seesaw(rng)
@@ -379,8 +381,8 @@ def main():
     print("\n  " + "-" * 74)
     print("  DECOUPLING (the point of this module)")
     print("      No generation, mass, Yukawa, spurion, or pi/432 appears above.")
-    print("      The four results are theorems of J3(O), of F4/Spin(9)/E6")
-    print("      representation theory, of Vieta, and of Cayley-Hamilton -- true")
+    print("      Compact Schur averaging, the algebraic E6 projection, Vieta,")
+    print("      and Cayley-Hamilton are separate mathematical statements --")
     print("      regardless of any physical interpretation, which is developed")
     print("      and gated SEPARATELY, and is NOT established by these theorems.")
     print("      See PAPER_JORDAN_THEOREMS.md.")

@@ -47,16 +47,18 @@ PROVED (exact, asserted tripwires; EXIT 0 standalone and inside the sweep):
       locus is EXACTLY the primitive idempotents = OP^2. So the vacuum manifold
       OP^2 is selected by an invariant potential and is flat along precisely the
       16 Goldstone directions of [D] -- the breaking is dynamical, not postulated;
-  [F] CARRIER FROM THE BREAKING. The two intrinsic numbers of this vacuum are the
-      16 Goldstones (= dim F4/Spin(9) = dim of the Spin(9) real spinor Delta_9)
-      and the 27 = dim J3(O) the order parameter lives in. Their product is the
-      carrier dimension 16 * 27 = 432. So the denominator of pi/432 is the
-      breaking data itself, not an inserted integer.
+  [F] DIMENSION PRODUCT. The vacuum has 16 Goldstone directions
+      (= dim F4/Spin(9) = dim of the Spin(9) real spinor Delta_9) and the ambient
+      Albert algebra has dimension 27. Their product is 16 * 27 = 432. This is a
+      candidate dimension count, not a derivation that the physical carrier is
+      their tensor product or that its normalized measure is 1/432. In fact the
+      16-dimensional Peirce space sits inside J3(O); treating it as an external
+      factor requires a separate carrier/action argument.
 
 OPEN (unchanged; stated, not hidden):
-  * pi/432 itself is NOT derived. [F] explains the STRUCTURE of 432 from the
-    breaking; the numerator pi (Berry/WZ half-turn) and the WZ level one still
-    rest on the boundary/flux inputs of the wz_* and boundary_* gates;
+  * pi/432 itself is NOT derived. [F] gives a product of two dimensions, but
+    does not establish a physical 432-dimensional product carrier or its
+    normalized measure; the numerator pi and physical WZ level also remain open;
   * that the SPECIFIC potential V (rather than some other invariant) is the one
     selected by CHO dynamics is NOT shown -- any invariant with the same zero
     locus would do, and the census guarantees the vacuum manifold is OP^2 for all
@@ -364,22 +366,23 @@ def main() -> bool:
     print("       rank-one idempotents = OP^2; the vacuum manifold is flat along")
     print("       precisely the 16 Goldstone directions. The breaking is dynamical.")
 
-    # [F] the carrier from the breaking ------------------------------------
-    print("\n[F] Carrier from the breaking data")
+    # [F] dimension product from the breaking ------------------------------
+    print("\n[F] Dimension product from the breaking data")
     print(f"    Goldstones (= dim F4/Spin(9) = dim Delta_9) : {dim_broken}")
     print(f"    dim J3(O) (order-parameter space)           : {DIM}")
-    print(f"    product                                     : {dim_broken * DIM}")
+    print(f"    product of these dimensions                 : {dim_broken * DIM}")
     assert dim_broken * DIM == 432, "16 * 27 must be 432"
-    print("    => the denominator 432 of pi/432 is the breaking data 16 x 27,")
-    print("       not an inserted integer. (pi numerator + WZ level remain open.)")
+    print("    This arithmetic does not establish an external tensor-product carrier")
+    print("    or a physical 1/432 measure; those selections remain open.")
 
     # [V] verdict -----------------------------------------------------------
     print("\n[V] Sandbox verdict")
     print("    spontaneous F4 -> Spin(9) vacuum on the real f4 : EXHIBITED")
     print("    unbroken so(9) = 36, Goldstones = 16 spinor      : EXACT")
     print("    selecting invariant potential (vacuum = OP^2)    : EXHIBITED")
-    print("    carrier 432 = 16 x 27 from the breaking          : DERIVED")
-    print("    pi/432 value (numerator pi + WZ level one)        : OPEN")
+    print("    dimension product 16 x 27 = 432                : DERIVED")
+    print("    physical carrier / normalized 1/432 measure     : OPEN")
+    print("    pi/432 value (numerator pi + physical WZ level)  : OPEN")
     print("=" * 78)
     return True
 
