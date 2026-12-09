@@ -539,6 +539,24 @@ slice Berry line with `c₁=±1`, the existing `OP²` contraction obstructs
 extending that ordinary line bundle over the full target; the route would then
 be a boundary action or require an enlarged target/extra structure.
 
+The bounded comparison adds a concrete variational advantage: the uniform
+phase's squared RMS cost is strictly below the sparse one-mode half-turn
+(`(pi/432)^2` versus `pi^2/432`), a factor `432` in squared cost. Its RMS
+length is lower by `sqrt(432)`. This preference is metric-dependent: normalized
+L1 cost ties the sparse representative, while the operator norm also favors
+the uniform one. A sweep of normalized `Lp` phase costs finds that every
+tested norm with `p>1` favors equal distribution, `p=1` is indifferent, and
+the non-norm `p=1/2` favors concentration. Stronger still, Lean now proves
+the minimum for a quadratic phase cost with independent positive weights on
+the central (mean-phase) and traceless (phase-deviation) directions. These
+are the two independent scales in a bi-invariant Riemannian metric on `U(N)`;
+both weights still select equal phases in the determinant half-turn sector.
+The matrix-geodesic identification is standard but not formalized here. This
+removes the arbitrary choice of relative center/traceless weighting, but it
+does not derive why CHO should minimize a group metric at all. The route is a
+plausible replacement variational mechanism, not a derivation from CHO, and
+does not change the separate Yang--Mills energy theorem.
+
 For factorized `16 × 27` holonomy, Lean now verifies
 `det(A ⊗ B) = det(A)^27 det(B)^16`: a determinant `−1` on the 27-factor
 alone cancels, whereas one on the 16-factor survives. A global scalar `−1`

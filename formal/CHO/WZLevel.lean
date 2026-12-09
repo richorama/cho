@@ -176,6 +176,90 @@ theorem wzCarrierRms_phase_minimum :
   refine ⟨theta, hwinding, ?_⟩
   rw [hmin, Real.sqrt_sq (by positivity : 0 ≤ Real.pi / 432)]
 
+/-- The sparse determinant half-turn puts the whole phase on one carrier
+mode, while the minimum distributes it evenly. Their squared RMS costs differ
+strictly under the normalized Hilbert--Schmidt metric. -/
+theorem wzCarrier_uniform_beats_sparse_halfTurn :
+    (Real.pi / 432) ^ 2 <
+      (∑ i : Fin 432, (if i = 0 then Real.pi else 0) ^ 2) / 432 := by
+  have hsparse :
+      (∑ i : Fin 432, (if i = 0 then Real.pi else 0) ^ 2) = Real.pi ^ 2 := by
+    rw [Finset.sum_eq_single (0 : Fin 432)]
+    · simp
+    · intro b _ hne
+      simp [hne]
+    · simp
+  rw [hsparse]
+  have hpi := Real.pi_pos
+  nlinarith [sq_pos_of_pos hpi]
+
+/-- The mean phase is the central direction; deviations from it are the
+traceless directions in the phase subspace. -/
+def wzPhaseMean {n : ℕ} (theta : Fin n → ℝ) : ℝ :=
+  (∑ i, theta i) / n
+
+def wzPhaseVariance {n : ℕ} (theta : Fin n → ℝ) : ℝ :=
+  (∑ i, (theta i - wzPhaseMean theta) ^ 2) / n
+
+/-- Quadratic phase cost with independently weighted central and traceless
+directions, as for a bi-invariant Riemannian metric on a unitary group. -/
+def wzBiInvariantPhaseCost {n : ℕ} (centralWeight tracelessWeight : ℝ)
+    (theta : Fin n → ℝ) : ℝ :=
+  centralWeight * (wzPhaseMean theta) ^ 2 + tracelessWeight * wzPhaseVariance theta
+
+theorem wzPhaseMean_abs_lower_bound (n : ℕ) (hn : 0 < n) (theta : Fin n → ℝ)
+    (hwinding : ∃ k : ℤ, (∑ i, theta i) = (2 * (k : ℝ) + 1) * Real.pi) :
+    Real.pi / n ≤ |wzPhaseMean theta| := by
+  have hnreal : (0 : ℝ) < n := by exact_mod_cast hn
+  obtain ⟨k, hk⟩ := hwinding
+  have hodd : (1 : ℝ) ≤ |2 * (k : ℝ) + 1| := by
+    rcases (show 0 ≤ k ∨ k ≤ -1 by omega) with hkpos | hkneg
+    · have hcoeff : (1 : ℝ) ≤ 2 * (k : ℝ) + 1 := by
+        exact_mod_cast (show (1 : ℤ) ≤ 2 * k + 1 by omega)
+      rw [abs_of_nonneg (by linarith)]
+      exact hcoeff
+    · have hcoeff : 2 * (k : ℝ) + 1 ≤ -1 := by
+        exact_mod_cast (show 2 * k + 1 ≤ (-1 : ℤ) by omega)
+      rw [abs_of_nonpos (by linarith)]
+      linarith
+  have htotal : Real.pi ≤ |∑ i, theta i| := by
+    rw [hk, abs_mul, abs_of_pos Real.pi_pos]
+    nlinarith [mul_nonneg (sub_nonneg.mpr hodd) (le_of_lt Real.pi_pos)]
+  rw [wzPhaseMean, abs_div, abs_of_pos hnreal]
+  exact (div_le_div_iff_of_pos_right hnreal).2 htotal
+
+theorem wzBiInvariantPhaseCost_lower_bound {n : ℕ} (hn : 0 < n)
+    (centralWeight tracelessWeight : ℝ) (hc : 0 < centralWeight)
+    (ht : 0 < tracelessWeight) (theta : Fin n → ℝ)
+    (hwinding : ∃ k : ℤ, (∑ i, theta i) = (2 * (k : ℝ) + 1) * Real.pi) :
+    centralWeight * (Real.pi / n) ^ 2 ≤
+      wzBiInvariantPhaseCost centralWeight tracelessWeight theta := by
+  have hnreal : (0 : ℝ) < n := by exact_mod_cast hn
+  have hm := wzPhaseMean_abs_lower_bound n hn theta hwinding
+  have hmean : (Real.pi / n) ^ 2 ≤ (wzPhaseMean theta) ^ 2 := by
+    have hsq : (Real.pi / n) ^ 2 ≤ |wzPhaseMean theta| ^ 2 :=
+      (sq_le_sq₀ (by positivity) (abs_nonneg _)).2 hm
+    simpa only [sq_abs] using hsq
+  have hvar : 0 ≤ wzPhaseVariance theta := by
+    apply div_nonneg
+    · exact Finset.sum_nonneg fun i _ => sq_nonneg _
+    · exact le_of_lt hnreal
+  unfold wzBiInvariantPhaseCost
+  nlinarith [mul_nonneg (le_of_lt hc) (sub_nonneg.mpr hmean),
+    mul_nonneg (le_of_lt ht) hvar]
+
+/-- Every positive central/traceless weighting has the same evenly distributed
+minimum in the determinant half-turn sector. -/
+theorem wzBiInvariantPhaseCost_uniform_minimum (centralWeight tracelessWeight : ℝ) :
+    ∃ theta : Fin 432 → ℝ,
+      (∃ k : ℤ, (∑ i, theta i) = (2 * (k : ℝ) + 1) * Real.pi) ∧
+      wzBiInvariantPhaseCost centralWeight tracelessWeight theta =
+        centralWeight * (Real.pi / 432) ^ 2 := by
+  refine ⟨fun _ => Real.pi / 432, ⟨0, ?_⟩, ?_⟩
+  · simp
+    field_simp
+  · simp [wzBiInvariantPhaseCost, wzPhaseMean, wzPhaseVariance]
+
 /-- Repeating 16 spinor phases over 27 modes preserves their normalized mean square. -/
 theorem wzSpinorOnly_meanSquare (theta : Fin 16 → ℝ) :
     (∑ p : Fin 16 × Fin 27, theta p.1 ^ 2) / 432 =

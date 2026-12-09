@@ -149,12 +149,22 @@ spectrum, minimize the normalized Hilbert--Schmidt phase length over carrier
 holonomies with determinant `-1`. The exact Lean theorem
 `wzCarrierMeanSquare_phase_lower_bound` proves the lower bound
 `(pi/432)^2`, and `wzCarrierMeanSquare_phase_minimum` proves it is attained by
-uniform phases. Taking the square root gives `pi/432` without dividing a WZ
-lift. The normalized L1 and operator-norm phase costs have the same minimum
-value in this determinant sector, though their minimizers differ. This is a
-substantive conditional bridge, not yet a CHO derivation: the rank-432 carrier,
-its determinant half-turn sector, and the dynamical choice of a shortest
-holonomy action still need independent justification. The carrier bundle
+uniform phases. The Lean theorem `wzCarrier_uniform_beats_sparse_halfTurn`
+proves that this squared cost is strictly below the sparse one-mode half-turn
+cost, by a factor of 432; the RMS length is lower by `sqrt(432)`. Under
+normalized L1, those representatives tie, so the preference depends on the
+chosen metric. Lean also proves the minimum for a quadratic cost with
+independently chosen positive weights on central and traceless phase directions.
+Those are the two independent scales in a bi-invariant Riemannian metric on
+`U(N)`; the phase-list theorem says both scales still select uniform
+distribution. A sweep of normalized `Lp` costs shows all tested norms with
+`p>1` favor it, `p=1` ties, and the non-norm `p=1/2` favors the sparse phase.
+Taking the square root gives `pi/432` without dividing a WZ lift. This is a
+substantive conditional bridge, not yet a CHO derivation: the
+rank-432 carrier, its determinant half-turn sector, and the dynamical choice
+of a shortest holonomy action still need independent justification. It is a
+different functional from sphere Yang--Mills energy and does not overturn its
+result. The carrier bundle
 realizing the determinant sector also needs construction; if its determinant
 line is the nontrivial Berry line, it inherits the known obstruction to
 extension over `OP^2`. For factorized `16 x 27` holonomy, Lean checks that a

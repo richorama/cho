@@ -2739,6 +2739,10 @@ example :
 #print axioms wzCarrierMeanSquare_phase_minimum
 #print axioms wzCarrierRms_phase_lower_bound
 #print axioms wzCarrierRms_phase_minimum
+#print axioms wzCarrier_uniform_beats_sparse_halfTurn
+#print axioms wzPhaseMean_abs_lower_bound
+#print axioms wzBiInvariantPhaseCost_lower_bound
+#print axioms wzBiInvariantPhaseCost_uniform_minimum
 #print axioms wzSpinorOnly_meanSquare
 #print axioms wzSpinorOnlyRms_phase_lower_bound
 #print axioms wzSpinorOnlyRms_phase_minimum
