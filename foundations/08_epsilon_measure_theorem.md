@@ -22,7 +22,7 @@ The key distinction is whether the normalized transition trace is forced by the 
 |---|---|---|
 | H1 | The transition phase space is `A_Weyl x J3(O)`, dimensions `16 x 27` | Strong geometric support: `16 = T(OP2) = Delta9`, `27 = dim J3(O)`, and the gauge/flavour `Spin(9)` seam is reduced to a frame choice |
 | H2 | `P_transition` is primitive rank one | Supported by [compute/epsilon_rank_one_kernel.py](../compute/epsilon_rank_one_kernel.py): primitive = rank one = pure single-generation idempotent |
-| H3 | The angular weight is the Berry half-turn `pi` | Supported by the action/free-action/two-level audits; residual is the microscopic origin of the `A4` flavour symmetry |
+| H3 | The angular weight is the Berry half-turn `pi` | Geometric on the chosen slice and loop with the projected Berry connection. The [selection test](../experiments/pi432_action_search/option_map.md#selection-test-the-information-link-action-cannot-see-the-determinant) shows that the normalized projector link score does not distinguish opposite determinant sectors. Selection of the connection and loop remains open |
 | H4 | The measure is the normalized invariant transition trace on the product | **Open live theorem hypothesis** |
 | H5 | The same transition operator feeds the eventual Yukawa/seesaw construction | Open to Phase 3 |
 
@@ -59,7 +59,7 @@ This is a useful narrowing: the alternatives fail by named structural criteria r
 
 ## 4. What Remains To Prove
 
-The live theorem is H4:
+The normalization theorem targeted here is H4; it does not discharge H3:
 
 ```text
 The CHO action induces the normalized invariant transition trace on

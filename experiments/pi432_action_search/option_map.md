@@ -562,6 +562,79 @@ connection, or a CHO-derived selection rule. It shows that the determinant
 sector is additional connection data even with the clutching law fixed; it
 does not supply the missing physical principle.
 
+### A CHO half-turn symmetry: conditional success, selection still missing
+
+`CHO/BerryHalfTurnSymmetry.lean` finds an explicit symmetry of the Albert
+Jordan algebra: exchange its first two matrix coordinates. Lean verifies
+linearity, the unit, involution and the Jordan product. On the constructed
+Berry sphere it acts as the orientation-preserving rotation
+`(x,y,z) -> (x,-y,-z)`, exchanging the two hemispheres and preserving the
+equator. A constant unitary also intertwines the Berry-plus-431-trivial
+carrier projectors at the rotated points. These are genuine geometric and
+fiber symmetries of this model, not yet a symmetry of a selected connection.
+
+Lean proves the conditional flux argument for continuous axisymmetric
+determinant-curvature profiles: if the profile is invariant under the
+half-turn (`f(-z)=f(z)`) and its normalized total flux is one, each
+hemisphere has normalized flux `1/2`. If the determinant holonomy is the
+exponential of the hemisphere flux, it is therefore `−1`. The flux-to-holonomy
+identity is an explicit hypothesis in the general statement, not a formal
+general Stokes theorem.
+
+The test also identifies what the symmetry must rule out. For the earlier
+fixed-clutching central-shift family, the added global one-form changes sign
+under the half-turn. Its determinant-curvature profile is `1/2 + 432*c*z`;
+it is invariant exactly when `c=0`. Lean checks that the total normalized flux
+remains one for every `c`, that the hemisphere flux agrees with the
+independently computed chart holonomy, and that `c=1/432` gives determinant
+`+1`. Thus the Albert and carrier symmetries do not by themselves establish
+connection invariance: the current construction permits a symmetry-breaking
+connection form with the same clutching data. The counterexample remains at
+chart-form level, not a bundled Chern-class or CHO-dynamics theorem.
+
+**Verdict:** this is a viable *conditional* route to the determinant
+half-turn, not a derivation from CHO. A further principle must select the
+slice and loop and require the relevant determinant connection or curvature
+to respect the half-turn. Even then, a separate action must favor the
+uniformly distributed phases; the Yang--Mills result remains unchanged.
+
+### Selection test: the information-link action cannot see the determinant
+
+The normalized `log cos` action in
+[`PRIMITIVE_PROJECTOR_BRIDGE.md`](../../PRIMITIVE_PROJECTOR_BRIDGE.md) compares
+projectors, not phases. `CHO/BerrySelectionPrinciple.lean` verifies that it gives
+exactly the same score after any unit scalar multiplies a link transport:
+the transported ray kernel `(Tv)(Tv)*` does not change. For the explicit
+fixed-clutching equator family, this holds at every angular increment and for
+every test projector and input ray, while the complete loop can have
+determinant `−1` or `+1`. The same score is invariant under positive rescaling
+of the transition operator. In particular, a rank-selection result obtained
+with `Tr(O)=pi` imposed does not select that trace.
+
+An unconstrained loop cost also fails on this family: take all `w_i=1/432`
+and the common shift `c=-1/432`. The winding-one clutching is unchanged and
+the whole equatorial holonomy is the identity. Any nonnegative distance to the
+identity then has minimum zero, not `pi/432`. This concerns a loop cost alone,
+not an action with other independently motivated terms.
+
+The existing projected derivative `P d` is a geometric rule for the chosen
+complex slice. Its reference forms exchange under the half-turn, and it does
+produce determinant `−1`. Lean checks that the full holonomy is
+`diag(−1,1,…,1)`, with principal-phase RMS `pi/sqrt(432)`, not the equally
+distributed phase. The normalized information action does not pick `P d`;
+the kinetic-plus-Berry action separately fails the equator stationarity test,
+and the assembled boundary WZ action imports its Berry term. The separate
+two-state quantization gate can fix its level conditional on the carrier
+identification, but does not choose the carrier connection or the loop.
+
+**Decision:** keep the half-turn as an input to loop-cost minimization. A
+productive next test would require an independently derived phase-sensitive
+transport or boundary term, with the oriented Bargmann product on the chosen
+slice as a reference. It must distinguish the fixed-clutching central shifts
+without inserting determinant `−1`, and selecting the slice, loop and carrier
+would still need justification. The no-go here is for the tested score and
+unconstrained loop cost, not all actions built from projectors.
+
 The bounded comparison adds a concrete variational advantage: the uniform
 phase's squared RMS cost is strictly below the sparse one-mode half-turn
 (`(pi/432)^2` versus `pi^2/432`), a factor `432` in squared cost. Its RMS
