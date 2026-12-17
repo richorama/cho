@@ -2,6 +2,10 @@
 Does a higher-order O(eps0^2) bridge correction explain the split?  No -- it deflates.
 ================================================================================
 
+HISTORICAL DATA SNAPSHOT: the reported seven-row spread and verdict use
+mixed-scale mass inputs and are superseded. Exact trigonometry remains valid;
+see INVERSE_EVIDENCE_AUDIT.md for the source refresh.
+
 The lead (epsilon_rg_running_estimate.py [D])
 ---------------------------------------------
 After RG running was disfavoured, the named "better lead" for the eps0 power-split
@@ -53,7 +57,8 @@ What the test finds (DATA; printed, never asserted)
     pushing the mixing PROBABILITIES further up (sin^2 th13 +0.49% -> +0.86%). It
     moves amplitudes and probabilities the SAME way (arcsin > linear for both), so
     it cannot close a gap in which amplitudes are low and probabilities are high.
-  * The mass ratios (which take no correction) keep a ~0.5-1.2% spread on their own.
+  * HISTORICAL SNAPSHOT ONLY: the old mass ratios (which take no correction)
+    showed a ~0.5-1.2% spread; this is not a current common-scale result.
 
 So the natural O(eps0^2) geometric correction is the right size but the WRONG shape:
 it does not differentially raise amplitudes and lower probabilities, and it cannot
@@ -132,6 +137,9 @@ def banner(t):
 
 def main() -> bool:
     banner("DOES AN O(eps0^2) BRIDGE CORRECTION EXPLAIN THE SPLIT?  (no -- deflates)")
+    print("\n  HISTORICAL DATA SNAPSHOT: the reported seven-row spread and verdict use")
+    print("  mixed-scale mass inputs and are superseded; exact trigonometry remains.")
+    print("  See INVERSE_EVIDENCE_AUDIT.md for the source refresh and verdict.")
     print(f"\n  theory eps0 = sqrt(pi/432) = {EPS0:.6f}")
 
     # ---- [A] the sin-correction is exact trig of the right size ----------

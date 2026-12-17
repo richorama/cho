@@ -2,18 +2,25 @@
 1-Loop RG Running Analysis
 ============================
 
-CONCLUSION: CHO mass predictions are ratios within a sector (m_c/m_t, m_s/m_b,
-m_μ/m_τ). These are RG-invariant at 1-loop because same-sector quarks share
-the same anomalous dimension γ_m. The running factors cancel in the ratio.
+CONCLUSION: CHO mass predictions include same-sector ratios (m_c/m_t, m_s/m_b,
+m_μ/m_τ). The QCD running factors cancel for quark ratios only when both masses
+are expressed in the same scheme at the same scale. Published masses quoted at
+different scales must be run to a common scale before comparison.
 
-Mass ratios do NOT need running to a common scale.
+The one-loop examples below are diagnostics, not precision determinations.
+In particular, converting the direct top mass to MS-bar is approximate, and
+the reported m_c/m_t comparison inherits that scheme uncertainty.
+The numerical anchors in this legacy example are PDG 2024 values; use
+mass_ratio_rg_audit.py for the explicitly sourced PDG 2026 mass comparison.
 
 What DOES need RG running:
 - sin²θ_W: predicted = 1/4 at Λ_QCD, runs to 0.231 at M_Z via SU(2)×U(1) RGE
 - α_em: predicted ≈ 1/134 at Λ_QCD, runs to 1/137.036 at low energy
 
-This module provides the running machinery for reference and for the gauge
-coupling predictions. Mass ratio predictions require no scale choice.
+This module provides running machinery for reference and gauge-coupling
+predictions. A same-sector ratio is scale independent after both masses have
+been expressed in the same scheme and scale; comparing inputs quoted at
+different scales still requires running them consistently.
 """
 import numpy as np
 
@@ -70,8 +77,7 @@ def run_all_to_2GeV():
     alpha_mb = alpha_s_running(M_B_MSBAR, M_Z, ALPHA_S_MZ, nf=5)
     # m_b → m_c (nf=4)  [b quark decouples below m_b]
     alpha_mc = alpha_s_running(M_C_MSBAR, M_B_MSBAR, alpha_mb, nf=4)
-    # m_c → 2 GeV (nf=4) [we're above m_c so still nf=4... actually m_c=1.27 < 2 GeV]
-    # Wait: μ=2 GeV is above m_c=1.27, so nf=4 at μ=2
+    # m_c → 2 GeV (nf=4); 2 GeV is above the charm threshold.
     alpha_2 = alpha_s_running(2.0, M_C_MSBAR, alpha_mc, nf=4)
     
     print(f"\n  αs running (1-loop):")
@@ -145,8 +151,9 @@ def run_all_to_2GeV():
           f"{(2.25 - ratio_d)/ratio_d*100:>+6.1f}%")
     
     print(f"\n  NOTE: Mass RATIOS within the same sector are RG-invariant at")
-    print(f"  1-loop (same anomalous dimension cancels). This is why those")
-    print(f"  predictions work without specifying a renormalization scale.")
+    print(f"  1-loop only when both masses are evaluated in the same scheme at")
+    print(f"  the same scale. The predicted ratio is then scale-independent,")
+    print(f"  but input masses at different scales must be run before comparison.")
     print(f"  Inter-sector PRODUCTS that pair a quark ratio with a like-sector")
     print(f"  quark/lepton ratio (m_s m_t/(m_b m_c), the Georgi-Jarlskog 8/3)")
     print(f"  are also invariant because the QCD running cancels within each")
@@ -167,7 +174,7 @@ def run_all_to_2GeV():
     print(f"  • m_H = v√(π/12): pole mass (scale-independent)")
     print(f"")
     print(f"  The fermion mass formulas (ε₀², 3ε₀², 8ε₀², 1/4, 9/4, 1/4π)")
-    print(f"  predict RATIOS, which are RG-invariant. No scale choice needed.")
+    print(f"  predict ratios; numerical comparisons need common-scale inputs.")
     
     return {
         'm_t_2GeV': m_t_at_2,

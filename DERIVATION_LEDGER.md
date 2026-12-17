@@ -20,6 +20,27 @@ existing scoreboard credit are unchanged. See
 [Theorem B](PAPER_JORDAN_THEOREMS.md#4-theorem-b--schur-rigidity-of-the-invariant-mean)
 and [the corrected gate](foundations/08_epsilon_measure_theorem.md).
 
+**Mass-scale correction (2026-12-09).** Earlier mass-ratio comparisons used
+`m_s(2 GeV)` with `m_b(m_b)` and treated the numerical ratio as RG invariant.
+Same-sector QCD running cancels only after both masses are expressed in the
+same scheme at the same scale. The source refresh and one-loop 2 GeV diagnostic
+in [INVERSE_EVIDENCE_AUDIT.md](INVERSE_EVIDENCE_AUDIT.md) and
+`compute/mass_ratio_rg_audit.py` give `m_s/m_b ~= 0.01985` versus
+`3 pi/432 ~= 0.02182`, and the corresponding
+`m_mu m_b/(m_tau m_s) ~= 3.00` versus `8/3`. These are not precision
+exclusions (higher-loop, threshold, `alpha_s`, correlated experimental and
+bridge uncertainties remain); the old sub-percent agreement is not a valid
+same-scale comparison. `m_c/m_t` is not refreshed because the direct top mass
+is not an unambiguous MS-bar mass. This correction supersedes the older
+scale-free numerical comparison wording in M2, M6 and M8 pending a
+scheme-consistent calculation. It also supersedes the empirical pulls in the
+historical `epsilon_free_mass_mixing_bridge.py` and the mass-row contributions
+to `epsilon_knob_consistency.py`, `epsilon_power_split_test.py`,
+`epsilon_rg_running_estimate.py`, and `epsilon_higher_order_split_test.py`.
+Their exact count arithmetic and trigonometric identities remain true, but
+their measured mass comparisons and conclusions drawn from those comparisons
+are not current evidence.
+
 ## Status Key
 
 | Status | Meaning | What would strengthen it |
@@ -169,7 +190,7 @@ Do not mix these counts without explaining the grouping.
 - `compute/sector_projector_derivation.py` — sector-count diagnostic for the Fock-grade ranks; later epsilon modules derive the mass ranks `1`, `3`, and `8` as number-operator traces and identify the lepton `1/(4 pi)` as the transition-sphere measure, leaving their selection by one CHO Yukawa operator open.
 - `compute/first_generation_audit.py` — confronts the `m_e` `-3.75 sigma` audit outlier: decomposes each first-generation mass error (M9-M11) into intrinsic bridge-factor error (against measured inputs) vs propagated error (from feeding predicted 2nd/3rd-gen masses into squared ratios). Shows the headline `-5.6%` on `m_e` is mostly propagation and isolates the genuine `1/(4pi)` proof obligation at ~2%.
 - `compute/scale_look_elsewhere.py` — log-axis look-elsewhere for the power-of-three SCALE relations (`M_W = M_P/3^36`, `M_R = M_P/3^9`, `Lambda^(1/4) = (11/12) M_P/(sqrt(2) 3^64)`), which `look_elsewhere.py` deliberately excludes. With the same simple prefactor vocabulary a `prefactor x integer-exponent` pair covers `~88-100%` of one exponent window (mean `~93%`), so these hierarchy hits are CHEAP: the real content is the integer exponent plus an `O(1)` prefactor, not a forced number. The `Lambda` row (prefactor `11/12 / sqrt(2)`) is weakest (`100%` coverage, CHO rank 30). A base sweep (`2, 3, e, pi`) shows base 3 is not uniquely forced by the data either. This is the honest counterpart to the `12/12 simplest fitter` headline, which applies only to the dimensionless coefficients.
-- `compute/mass_ratio_rg_audit.py` — per-relation renormalization-scale audit. Classifies each headline mass relation as 1-loop RG-invariant (same-sector ratios whose QCD anomalous dimensions cancel: `m_c/m_t`, `m_s/m_b`, `m_mu/m_tau`, and the products `m_s m_t/(m_b m_c)`, `m_mu m_b/(m_tau m_s)`) vs scale-dependent. Only `m_b/m_tau = 7/3` (M5) is scale-dependent (lone quark/lepton ratio); it holds at `mu ~ m_b` (0.8%) and drifts to `-70%` at the GUT scale. Corrects the previously incorrect claim in `rg_running.py` that all lepton-involving inter-sector ratios are RG-invariant.
+- `compute/mass_ratio_rg_audit.py` — per-relation renormalization-scale audit. Same-sector anomalous dimensions cancel only for masses compared at a common scale and scheme; this mathematical invariance does not validate the historical mixed-scale inputs. The refreshed `m_s/m_b` comparison runs `m_b` to 2 GeV at one loop; see the dated correction above. `m_b/m_tau` remains scale-dependent and must be quoted at a stated scale. Corrects the previously incorrect claim in `rg_running.py` that all lepton-involving inter-sector ratios are RG-invariant.
 - `FLAVOUR_DERIVATION.md` — companion memo explaining the scaffold, its inputs, and what remains to be proven by a full CHO Yukawa operator.
 - `compute/jordan_eigenvalue_generations.py` (Lever A) — spectral route to "three": the Freudenthal cubic of J3(O) has degree 3 with three real roots (verified on 4000 random Hermitian samples) and three orthogonal primitive idempotents resolving the identity; "three" is the rank of the algebra, immune to the triality mirror obstruction. Honest negative on physical content (a diagonal element returns only its seeded spectrum).
 - `compute/ko_dimension_chirality.py` (Lever B) — builds Cl(0,7) from left-multiplications, the chirality grading and the complex-conjugation real structure, and computes (epsilon, epsilon'') = (+1, -1) -> KO-dimension 6, the Connes value for chirality without fermion doubling. The structural cure for the mirror pair that downgrades G1.

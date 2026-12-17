@@ -3,6 +3,10 @@ Can the sqrt(n)-vs-n bridge rule itself make the eps0 split?  Elimination + a
 validation of the RMS convention.
 ================================================================================
 
+HISTORICAL DATA SNAPSHOT: empirical split and RMS conclusions below use
+mixed-scale mass inputs and are superseded. Algebraic checks remain valid.
+See INVERSE_EVIDENCE_AUDIT.md for the source refresh and verdict.
+
 The lead (epsilon_power_split_test.py)
 --------------------------------------
 The eps0 back-solve shows a power-correlated split: power-1 AMPLITUDES give eps0
@@ -84,6 +88,9 @@ def banner(t: str) -> None:
 
 def main() -> bool:
     banner("CAN THE sqrt(n)-vs-n BRIDGE RULE MAKE THE SPLIT?  (elimination)")
+    print("\n  HISTORICAL DATA SNAPSHOT: empirical split and RMS conclusions use mixed-scale")
+    print("  mass inputs and are superseded. The algebraic checks remain valid.")
+    print("  See INVERSE_EVIDENCE_AUDIT.md for the source refresh and verdict.")
     print(f"\n  theory eps0 = sqrt(pi/432) = {EPS0_TH:.6f}")
 
     # ---- [A] the rule is self-consistent: single eps0 -> no split ---------

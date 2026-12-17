@@ -3,8 +3,11 @@
 ## Theory: Algebraic Emergence from Octonionic Causal Information Geometry
 
 For the logical status of each claim, see [DERIVATION_LEDGER.md](DERIVATION_LEDGER.md). For methodology caveats on postdictions, statistical dependence, continuum/RG gaps, dimensional counting, and null tests, see [METHODOLOGY_LIMITS.md](METHODOLOGY_LIMITS.md). For future-facing tests frozen before the next generation of data, see [FUTURE_TESTS.md](FUTURE_TESTS.md).
+For a retrospective, freely estimated shared-parameter comparison that does not assume `π/432`, see [INVERSE_EVIDENCE_AUDIT.md](INVERSE_EVIDENCE_AUDIT.md).
 
 Counting convention: the papers use **23 grouped predictions**. The compute summary table lists **25 rows** because `m_c`, `m_s`, and `m_mu` are displayed explicitly rather than only through the grouped sector relations.
+
+**Mass-scale caveat:** the snapshot mass ratios are not all quoted at matched renormalization scales. In particular, the `m_s/m_b` and derived `8/3` numerical comparisons are superseded by the 2 GeV source audit in [INVERSE_EVIDENCE_AUDIT.md](INVERSE_EVIDENCE_AUDIT.md); do not quote their earlier sub-percent agreement as a scale-consistent result.
 
 Language convention: most numerical agreements below are **retrodictive relations** against already-known constants, not confirmed predictions in the historical sense. The project now uses **few-input** wording: the audit does not fit a separate continuous low-energy parameter for each observable, but it does rely on explicit algebraic inputs and bridge assumptions.
 

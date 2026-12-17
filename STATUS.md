@@ -144,15 +144,15 @@ diagnostic and neither moved the scoreboard** (still `ln B = −3.2`).
   moment), so a finite-⊗-continuous product triple is required. Every gate
   converges on the **same one missing object** — a derived `F4`-breaking action —
   so the internal structural line has converged, not closed.
-- **The `eps0`-free predictions web** (six `compute/` diagnostics,
-  `epsilon_free_mixing_web` … `epsilon_higher_order_split_test`): the one-knob
-  `eps0^2 = pi/432` hypothesis holds to `~1–2%`, and its single `~2σ` structured
-  residual (amplitudes `~0.8%` low, probabilities `~0.8%` high) is provably **not**
-  a wrong `pi/432` (exclusion theorem), **not** the `√n`-vs-`n` bridge rule,
-  **not** dominantly RG running, and **not** a single `O(eps0^2)` geometric
-  correction — so it deflates toward noise. The web also exposes parameter-free,
-  `pi/432`-independent cross-sector relations (`sin^2 θ13 = (3/7)|V_us|^2`, the
-  completeness sum rule, `m_s/m_b = sin^2 θ13`) that hold at `~1σ` today.
+- **Historical `eps0`-free predictions diagnostics**: exact count identities and
+  their algebraic rescaling properties remain valid, but the reported seven-row
+  shared-parameter split, significance, and RG/higher-order verdicts used
+  mixed-scale quark masses. The old numerical claims—including the `~1σ`
+  `m_s/m_b = sin^2 θ13` comparison—are superseded, not current evidence. The
+  common-scale source refresh in [INVERSE_EVIDENCE_AUDIT.md](INVERSE_EVIDENCE_AUDIT.md)
+  finds `m_s/m_b ~= 0.01985` versus `3 pi/432 ~= 0.02182` under approximate
+  one-loop running and leaves the overall verdict inconclusive. The purely
+  mixing-only comparisons are not affected by this mass-scale correction.
 
 ## How to resume
 

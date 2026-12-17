@@ -123,6 +123,9 @@ def banner(t: str) -> None:
 
 def main() -> bool:
     banner("IS THE ONE KNOB ONE KNOB?  eps0 back-solved from every count relation")
+    print("\n  HISTORICAL DATA SNAPSHOT: mass rows include mixed-scale inputs.")
+    print("  The power-correlated clustering is not a current shared-parameter test.")
+    print("  See INVERSE_EVIDENCE_AUDIT.md for the source refresh and verdict.")
     print(f"\n  theory   eps0 = sqrt(pi/432) = {EPS0_TH:.6f}")
 
     # ---- [A] the back-solve inverts the forward relation exactly ----------

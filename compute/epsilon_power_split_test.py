@@ -2,6 +2,10 @@
 Is the eps0 power-split real?  Significance + an exact exclusion theorem.
 ================================================================================
 
+HISTORICAL DATA SNAPSHOT: the reported split and significance use mixed-scale
+mass inputs and are superseded. The algebraic rescaling identity remains valid.
+See INVERSE_EVIDENCE_AUDIT.md for the source refresh and verdict.
+
 The lead (epsilon_knob_consistency.py)
 --------------------------------------
 Back-solving eps0 from every count relation showed a power-correlated split: the
@@ -78,6 +82,9 @@ def banner(t: str) -> None:
 
 def main() -> bool:
     banner("IS THE eps0 POWER-SPLIT REAL?  significance + exclusion theorem")
+    print("\n  HISTORICAL DATA SNAPSHOT: the reported split uses mixed-scale mass inputs.")
+    print("  Its empirical significance is superseded; exact algebraic identities remain.")
+    print("  See INVERSE_EVIDENCE_AUDIT.md for the source refresh and verdict.")
 
     # back-solved eps0 (data + counts only)
     amp = [(r.name, *eps0_from(r)) for r in RELATIONS if r.power == 1]

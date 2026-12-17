@@ -2,6 +2,10 @@
 Could RG running cause the eps0 power-split?  Order-of-magnitude YES, structure NO.
 ================================================================================
 
+HISTORICAL DATA SNAPSHOT: the RG verdict below relies on mixed-scale mass rows
+and is superseded. The rate arithmetic remains a scale estimate; see
+INVERSE_EVIDENCE_AUDIT.md for the common-scale source refresh.
+
 HONEST STATUS UP FRONT.  Unlike the exact-arithmetic gates in this eps0 series,
 this module is a PHYSICS ESTIMATE.  Almost nothing here is "proved"; the asserted
 content is limited to (a) the one-loop top-Yukawa rate as an arithmetic identity
@@ -29,7 +33,8 @@ tests that -- and finds it is the right SIZE but the wrong STRUCTURE.
     (~1-2 decade) separation between the scales at which amplitudes and
     probabilities are effectively defined.  Size: PLAUSIBLE.
 
-[B] STRUCTURE -- but most of the split lives in RG-INVARIANT observables.
+[B] HISTORICAL STRUCTURE RESULT -- but most of the split lives in RG-INVARIANT
+    observables in the old mixed-scale data snapshot.
     Classify the 7 back-solved observables by their KNOWN RG behaviour:
       * m_c/m_t, m_s/m_b, m_mu/m_tau (3 of the 5 PROBABILITIES): 1-loop
         RG-INVARIANT -- same-sector mass ratios, QCD running cancels
@@ -97,6 +102,9 @@ def banner(t: str) -> None:
 
 def main() -> bool:
     banner("COULD RG RUNNING CAUSE THE eps0 SPLIT?  size YES, structure NO")
+    print("\n  HISTORICAL DATA SNAPSHOT: the RG verdict relies on mixed-scale mass rows.")
+    print("  The rate arithmetic remains a scale estimate; the verdict is superseded.")
+    print("  See INVERSE_EVIDENCE_AUDIT.md for the common-scale source refresh.")
     print("\n  (PHYSICS ESTIMATE -- only the arithmetic + RG-invariance structure is")
     print("   asserted; running directions, bridge scale, and verdict are reported.)")
 

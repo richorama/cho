@@ -45,12 +45,12 @@ plus the derivation-frontier experiments (the "can the algebra do more?" set):
  20. epsilon_channel_coefficients — T1.3: mass-sector ranks (1,3,8) as Fock traces
  21. epsilon_mixing_coefficients  — M11: mixing counts (7,3,4,4/7) as Fano lines + 1/(4pi)
   *  epsilon_free_mixing_web      — eps0-free web: dividing the mixing relations cancels pi/432 -> parameter-free rationals (sin^2 th13=(3/7)|V_us|^2; sum rule); all <~1.2 sigma
-  *  epsilon_free_mass_mixing_bridge — eps0-free mass<->mixing: counts (1,3,8)&(3,4,7) share eps0^2 -> m_s/m_b=sin^2 th13 exactly (~0.5 sigma); |V_us|^2-anchored rows in tension
-  *  epsilon_knob_consistency     — is the one knob ONE knob: back-solve eps0 from every relation -> amplitudes ~0.8% low, probabilities ~0.8% high (power-correlated ~2% spread)
-  *  epsilon_power_split_test     — significance + exclusion theorem: the spread is reference-invariant (wrong-pi/432 excluded); perfect split p=1/21 (~2 sigma); b~-2a / geometric-mean hint
-  *  epsilon_bridge_rule_split_test — sqrt(n)-vs-n rule is self-consistent (single eps0 -> no split); the mean-vs-RMS alternative is ~7x too big -> bridge-rule cause eliminated, RMS validated
-  *  epsilon_rg_running_estimate  — physics ESTIMATE: RG is the right SIZE (~1%/decade) but wrong STRUCTURE (split lives in RG-invariant observables) -> disfavoured; O(eps0^2) bridge term is the lead
-  *  epsilon_higher_order_split_test — tests that O(eps0^2) lead and CLOSES it (negative): the sin-vs-angle correction is the right size but does NOT tighten the split (loosens mixing-only 1.73->2.21%) and cannot touch the mass ratios -> the ~2 sigma split deflates toward noise + mass-bridge imprecision
+  *  epsilon_free_mass_mixing_bridge — exact count identities remain; historical mass pulls use mixed-scale inputs and are superseded
+  *  epsilon_knob_consistency     — historical seven-row back-solve; mixed-scale mass rows make its clustering non-current evidence
+  *  epsilon_power_split_test     — exact rescaling identity remains; historical split/significance use mixed-scale mass inputs
+  *  epsilon_bridge_rule_split_test — algebraic bridge checks remain; empirical split/RMS conclusions are historical
+  *  epsilon_rg_running_estimate  — rate arithmetic remains a scale estimate; its RG verdict from mixed-scale mass rows is superseded
+  *  epsilon_higher_order_split_test — exact trig remains; its seven-row empirical verdict is historical
  21b.lepton_yukawa_action        — Item 2: conditional charged-lepton Yukawa candidate
  21c.sector_sphere_dichotomy     — Item 2 seam: pi<=>continuous (lepton) vs rational<=>discrete (quark) shapes
  22. epsilon_vcb_halfangle        — C2: |V_cb| coefficient 1/2 = SU(2) spinor half-angle
@@ -369,22 +369,22 @@ ARTIFACTS = [
      "eps0-free mixing web: dividing the measured mixing relations (|V_us|^2=7eps0^2, sin^2 th13=3eps0^2, dm21/dm31=4eps0^2) cancels pi/432, leaving parameter-free exact rationals -- sin^2 th13=(3/7)|V_us|^2 (the 3/7 twin of the 4/7 octant bet) and the sum rule sin^2 th13+dm21/dm31=|V_us|^2; all hold <~1.2 sigma. Asserts only the exact arithmetic + knob-cancellation; data printed. Diagnostic, no row promoted.",
      epsilon_free_mixing_web.main),
     ("epsilon_free_mass_mixing_bridge",
-     "eps0-free mass<->mixing bridge: the mass counts (1,3,8) and mixing counts (3,4,7) share eps0^2, forcing m_s/m_b=sin^2 th13 exactly (shared 3; ~0.5 sigma) and m_c/m_t=(1/3)sin^2 th13 (~0.04 sigma). Lepton-anchored identities <~1.4 sigma; |V_us|^2-anchored ones in tension, pinpointing |V_us|=sqrt7 eps0 as the weak link. Asserts only the exact arithmetic; data printed. Diagnostic, no row promoted.",
+     "Historical eps0-free mass<->mixing snapshot: exact count arithmetic still implies parameter-free rational identities, including m_s/m_b=sin^2 th13. Its old sigma pulls and weak-link diagnosis use mixed-scale mass inputs and are superseded; see INVERSE_EVIDENCE_AUDIT.md. Diagnostic, no row promoted.",
      epsilon_free_mass_mixing_bridge.main),
     ("epsilon_knob_consistency",
-     "Is the one knob ONE knob: back-solves eps0 from every count relation; the two amplitudes (power 1) sit ~0.8% below sqrt(pi/432) and the five probabilities (power 2) ~0.8% above -- a power-correlated ~2% spread, not a single bad count. Asserts only the exact inversion + counts; the clustering is printed (sigma-pulls are precision-dominated). Diagnostic, no row promoted.",
+     "Historical seven-row eps0 back-solve. Its mass rows include mixed-scale inputs, so its power-correlated spread is not a current shared-parameter test; see INVERSE_EVIDENCE_AUDIT.md. Exact inversion and counts remain arithmetic; diagnostic, no row promoted.",
      epsilon_knob_consistency.main),
     ("epsilon_power_split_test",
-     "Power-split significance + exclusion theorem: PROVES the back-solved-eps0 spread is reference-invariant, so no value of pi/432 can create or remove the split (the 'wrong constant' reading is excluded); the perfect amplitude/probability separation has exact permutation p=1/21 (~2 sigma); a printed b~-2a / geometric-mean hint. Diagnostic, no row promoted.",
+     "Historical power-split analysis: the reference-rescaling identity and permutation combinatorics are exact, but the reported separation and significance depend on the stale seven-row dataset with mixed-scale mass inputs. Do not treat its empirical result as current evidence; see INVERSE_EVIDENCE_AUDIT.md.",
      epsilon_power_split_test.main),
     ("epsilon_bridge_rule_split_test",
      "Can the sqrt(n)-vs-n bridge rule make the split: PROVES the rule is self-consistent (a single eps0 -> no split) and that the one concrete alternative (mean resultant vs RMS: ratios 1, 2sqrt2/pi, sqrt(pi/4)) is ~7x too big and n-dependent -- eliminating the bridge-rule cause AND validating the framework's RMS convention. Diagnostic, no row promoted.",
      epsilon_bridge_rule_split_test.main),
     ("epsilon_rg_running_estimate",
-     "Could RG running cause the split (a physics ESTIMATE, flagged as such): the top-Yukawa rate kappa=y_t^2/(16 pi^2)~0.0056/e-fold makes ~1% the right SIZE, but the split lives mostly in RG-invariant observables (the three same-sector mass ratios + Cabibbo), so RG is disfavoured as the dominant cause; the size-matched O(eps0^2)=0.73% bridge correction is the better lead. Asserts only the arithmetic + RG-invariance structure; verdict printed. Diagnostic, no row promoted.",
+     "Historical physics estimate: top-Yukawa rate arithmetic remains a scale estimate, but its verdict that RG is disfavoured relies on stale mass rows whose scales were mismatched. The refreshed common-scale comparison is in INVERSE_EVIDENCE_AUDIT.md; no current RG verdict is claimed.",
      epsilon_rg_running_estimate.main),
     ("epsilon_higher_order_split_test",
-     "Tests the O(eps0^2) bridge-correction lead and CLOSES it with a NEGATIVE result: the natural sin-vs-angle / half-angle refinement (the framework's own |V_cb| via tan(pi/8)) is the right SIZE (~0.1-0.9%) but the WRONG SHAPE -- it raises amplitudes and probabilities together so it does NOT tighten the back-solved-eps0 spread (mixing-only 1.73% -> 2.21%), and it cannot apply to the mass ratios (not sines) that carry much of the split. With wrong-pi/432, the sqrt(n)-vs-n rule, and RG already excluded, the ~2 sigma split deflates toward noise + a possible ~1% mass-bridge imprecision. Asserts only the exact trig; data printed. Diagnostic, no row promoted.",
+     "Historical empirical split test: the exact trigonometric correction is unchanged, but its seven-row spread and negative conclusion use stale mass inputs and are not current evidence. See INVERSE_EVIDENCE_AUDIT.md.",
      epsilon_higher_order_split_test.main),
     ("lepton_yukawa_action",
      "Item 2: assembles a conditional charged-lepton Yukawa candidate using the chosen transition sphere. The slice phase pi and invariant-average factor 1/(4pi) are geometric identities, but this candidate action does not select the slice; the physical measure and trilinear from CHO equations remain open. The 8 Fock trace and cascade square are separate inputs; tau:mu:e gives mu -2.2%, e -6.3% (known M11 outlier).",

@@ -3,6 +3,10 @@ eps0-free mass<->mixing bridge -- one scale pi/432 ties quark masses to lepton
 mixing, parameter-free.
 ================================================================================
 
+HISTORICAL DATA SNAPSHOT: the old m_s/m_b input mixes 2 GeV and m_b scales.
+Its empirical pulls below are superseded; only the exact count arithmetic remains.
+See INVERSE_EVIDENCE_AUDIT.md for the common-scale source refresh.
+
 The pivot (ledger M3/C1/N2/N3, epsilon_channel_coefficients.py, chi_squared.py)
 ------------------------------------------------------------------------------
 The framework drives BOTH the charged-mass hierarchy and the mixing sector with
@@ -54,9 +58,8 @@ PROVED here (exact Fraction / integer arithmetic, asserted):
 These are parameter-free: no value of pi/432 can move them.
 
 CHECKED against data (PDG/NuFIT-class central values; PRINTED, never asserted):
-  - the lepton-mixing-anchored identities (vs sin^2 theta13 and dm21^2/dm31^2)
-    hold at < ~1.4 sigma; the headline m_s/m_b = sin^2 theta13 at ~0.5 sigma and
-    m_c/m_t = (1/3) sin^2 theta13 at ~0.04 sigma.
+  - HISTORICAL SNAPSHOT ONLY: these pulls used mixed-scale mass inputs, so none
+    of the mass-anchored sigma comparisons below is current evidence.
   - the |V_us|^2-anchored identities are in genuine TENSION (up to ~7.6 sigma for
     the lepton ratio), because |V_us| is the most precisely measured of the three
     mixing observables AND the framework's own |V_us| = sqrt(7) eps0 is a ~0.6%-high
@@ -149,6 +152,9 @@ def banner(title: str) -> None:
 
 def main() -> bool:
     banner("eps0-FREE MASS<->MIXING BRIDGE -- one pi/432 ties masses to mixing")
+    print("\n  HISTORICAL DATA SNAPSHOT: the old m_s/m_b input mixes 2 GeV and m_b scales.")
+    print("  Its empirical pulls are superseded; only the exact count arithmetic remains.")
+    print("  See INVERSE_EVIDENCE_AUDIT.md for the common-scale source refresh.")
 
     # ---- [A] the two count families and the shared integer 3 --------------
     print("\n[A] Six measured observables = (integer) * eps0^2; eps0 cancels in ratios")
@@ -220,7 +226,7 @@ def main() -> bool:
     print("    so |V_us|=sqrt(7)eps0 is the framework's least-accurate count relation")
     print("    (~0.6% high); squaring + cross-scaling AMPLIFIES that ~2.5 sigma offset,")
     print("    which is why the |V_us|^2-anchored cross identities are in tension while")
-    print("    the lepton-anchored ones (and m_s/m_b = sin^2 th13) sit at < ~1.4 sigma.")
+    print("    HISTORICAL SNAPSHOT ONLY: old lepton-anchored and mass pulls follow.")
     print("    The eps0-free web thus PINPOINTS |V_us| = sqrt(7) eps0 as the weak link,")
     print("    rather than averaging the discrepancy away -- a falsifiable diagnostic.")
 
@@ -230,11 +236,11 @@ def main() -> bool:
     print("    => a parameter-free web linking quark masses to lepton mixing.")
     print("    mass<->mass ratios live in chi_squared.py; mixing<->mixing in")
     print("    epsilon_free_mixing_web.py; this fills the cross mass<->mixing cell.")
-    print("    cleanest bet: m_s/m_b = sin^2(theta13) (~0.5 sigma); weak link: |V_us|.")
+    print("    historical snapshot: m_s/m_b comparison ~0.5 sigma; old |V_us| diagnosis.")
 
     print("\n[V] Sandbox verdict")
     print("    mass {1,3,8} & mixing {3,4,7} share exactly {3}        : PASS")
-    print("    m_s/m_b = sin^2(theta13) exactly (shared 3)            : PASS (~0.5s data)")
+    print("    exact count identity holds; historical data pull is not current evidence.")
     print("    eps0 = sqrt(pi/432) cancels from every cross ratio     : PASS")
     print("    lepton-anchored cross identities < ~1.4 sigma          : PASS (data, printed)")
     print("    |V_us|^2-anchored identities in tension                : REPORTED (weak link)")

@@ -787,62 +787,55 @@ CONTRACTS = {
         ("M3", "C1", "N2", "N3"),
         STATUS_DIAGNOSTIC,
         VERDICT_DIAGNOSTIC,
-        "State only that the mass counts (1,3,8) and mixing counts (3,4,7) share eps0^2, "
-        "forcing m_s/m_b=sin^2 th13 (shared 3, ~0.5 sigma). Report the |V_us|^2-anchored "
-        "tension honestly; do not bury it. Tests the counting GIVEN the open count "
-        "assignments, not a derivation.",
+        "State that the mass counts (1,3,8) and mixing counts (3,4,7) imply exact "
+        "parameter-free rational identities, including m_s/m_b=sin^2 th13. Mark the "
+        "numerical pulls as historical: the old m_s/m_b input mixed scales, so its "
+        "sigma claims and weak-link diagnosis are superseded by INVERSE_EVIDENCE_AUDIT.md.",
     ),
     "epsilon_knob_consistency": contract(
         "epsilon_knob_consistency",
         ("C1", "C2", "N2", "N3", "M3"),
         STATUS_DIAGNOSTIC,
         VERDICT_DIAGNOSTIC,
-        "State only the back-solved-eps0 clustering (amplitudes ~0.8% below, probabilities "
-        "~0.8% above sqrt(pi/432)) as a printed observation. Use the fractional deviation, "
-        "not the precision-dominated sigma-pull, as the framework metric.",
+        "Mark the seven-row clustering as historical, not a current shared-parameter test: "
+        "the mass rows include mixed-scale inputs. Refer to INVERSE_EVIDENCE_AUDIT.md for "
+        "the source refresh and its inconclusive verdict; do not promote the old clustering.",
     ),
     "epsilon_power_split_test": contract(
         "epsilon_power_split_test",
         ("C1", "N3"),
         STATUS_DIAGNOSTIC,
         VERDICT_DIAGNOSTIC,
-        "Claim only the proved exclusion theorem (the back-solved-eps0 spread is "
-        "reference-invariant, so no value of pi/432 creates or removes the split) and the "
-        "exact permutation p=1/21. State the split as ~2 sigma suggestive, not decisive; "
-        "flag the b~-2a / geometric-mean coincidence as not asserted.",
+        "Keep the exact reference-rescaling identity distinct from the empirical result. "
+        "Mark the reported split and permutation significance as historical because the "
+        "seven-row input includes mixed-scale mass ratios; see INVERSE_EVIDENCE_AUDIT.md.",
     ),
     "epsilon_bridge_rule_split_test": contract(
         "epsilon_bridge_rule_split_test",
         ("C1", "N3"),
         STATUS_DIAGNOSTIC,
         VERDICT_DIAGNOSTIC,
-        "Claim only that the sqrt(n)-vs-n rule is self-consistent (a single eps0 gives no "
-        "split) and that the mean-vs-RMS alternative is ~7x too big and n-dependent, so the "
-        "bridge-rule cause is eliminated and the RMS convention is validated. Do not claim "
-        "the surviving cause is settled.",
+        "Keep the sqrt(n)-vs-n algebraic self-consistency separate from the historical "
+        "empirical split and RMS-validation conclusions, which use stale mixed-scale mass "
+        "inputs. Do not present those conclusions as current evidence.",
     ),
     "epsilon_rg_running_estimate": contract(
         "epsilon_rg_running_estimate",
         ("M3", "C1", "N3"),
         STATUS_DIAGNOSTIC,
         VERDICT_DIAGNOSTIC,
-        "Flag this as a PHYSICS ESTIMATE, not exact arithmetic: assert only the top-Yukawa "
-        "rate kappa~0.0056/e-fold (size) and the same-sector mass-ratio RG-invariance "
-        "(structure, per mass_ratio_rg_audit). State the verdict as RG-disfavoured-as-"
-        "dominant-cause and the O(eps0^2) bridge term as the size-matched lead; a full "
-        "multi-scale RGE run is the only decider.",
+        "Flag this as a historical PHYSICS ESTIMATE: the top-Yukawa rate arithmetic remains "
+        "a scale estimate, but its RG-disfavoured verdict relied on mass ratios entered at "
+        "mismatched scales. Do not make a current RG verdict from this artifact.",
     ),
     "epsilon_higher_order_split_test": contract(
         "epsilon_higher_order_split_test",
         ("C1", "N3", "M3"),
         STATUS_DIAGNOSTIC,
         VERDICT_DIAGNOSTIC,
-        "State the NEGATIVE result honestly: the sin-vs-angle O(eps0^2) correction is the "
-        "right size but does NOT tighten the back-solved-eps0 split (it loosens the "
-        "mixing-only spread and cannot apply to the mass ratios), so the ~2 sigma split "
-        "deflates toward noise plus a possible mass-bridge imprecision. Do not present the "
-        "correction as a successful explanation or a confirmed test; assert only the exact "
-        "trigonometry, print all data.",
+        "Keep exact trigonometry distinct from the historical seven-row spread and negative "
+        "empirical conclusion, which use stale mixed-scale mass inputs. Do not present the "
+        "old result as current evidence; refer to INVERSE_EVIDENCE_AUDIT.md.",
     ),
     "lepton_yukawa_action": contract(
         "lepton_yukawa_action",
