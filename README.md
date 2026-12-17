@@ -11,9 +11,10 @@ A few-input algebraic framework for the Standard Model, built from the tensor pr
 > [INVERSE_EVIDENCE_AUDIT.md](INVERSE_EVIDENCE_AUDIT.md) for sources,
 > assumptions, and the inconclusive verdict.
 
-> **Status (2026-06-12): closed.** [STATUS.md](STATUS.md) is the canonical
-> current-state snapshot — the PROVED-vs-NOT scorecard, the one live external
-> lever (`sin^2(theta23) = 4/7`), and a "how to resume" section.
+> **Status (2026-12-17): closed.** The final real-loop test found a protected
+> sign, but the charge operator did not preserve the proposed sector. `π/432`
+> remains underived. See [why we stopped](STATUS.md#why-we-stopped-2026-12-17)
+> and [what would justify resuming](STATUS.md#how-to-resume).
 
 > **Scope (updated 2026-06-12).** This project is framed as *an algebraic
 > framework for Standard Model parameters from division algebras* — **not** a
@@ -28,8 +29,8 @@ A few-input algebraic framework for the Standard Model, built from the tensor pr
 > **Probation note.** The durable core is the theorem-level mathematics:
 > [PAPER_JORDAN_THEOREMS.md](PAPER_JORDAN_THEOREMS.md), the `J3(O)`
 > idempotent-frame result, compact Schur averaging, the Freudenthal cubic seesaw, and the
-> `OP^2`/Berry geometry. The SM-constant physics claim is on probation. The only
-> active internal route is the one named by
+> `OP^2`/Berry geometry. The SM-constant physics claim is on probation. The outstanding
+> requirement is the one named by
 > [compute/f0_sigma_model_closeout.py](compute/f0_sigma_model_closeout.py): derive
 > an `F4`-breaking dynamical action whose flux gives `pi/432` and whose spectrum
 > gives the seed. If that route fails without hand-inserting the scale or seed,

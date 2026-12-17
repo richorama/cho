@@ -1,6 +1,6 @@
 # STATUS — closed
 
-Closed: 2026-06-12 · `master` · HEAD `2f6ff36` · 157 commits (2026-06-03 → 2026-06-12)
+Original closeout: 2026-06-12 (`2f6ff36`) · Last review: 2026-12-17
 
 This is the single "where it stands" snapshot for the **C⊗H⊗O** framework, written
 to close the project cleanly. It is a PROVED-vs-NOT scorecard, not a pitch. If any
@@ -18,6 +18,24 @@ Standard-Model constants is **on probation**: it hinges on one unbuilt object �
 `F4`-breaking dynamical action whose flux gives `pi/432` and whose spectrum gives
 the flavour seed. Until that exists, the constant-physics layer is a constrained,
 hard-to-vary parametrization with strong structure, not a theory of nature.
+
+## Why we stopped (2026-12-17)
+
+The [last experiment](experiments/pi432_action_search/REAL_SECTOR.md) found a
+protected sign change, not a derivation of `π/432`. On the real projective
+plane, the 18 modes invariant under G₂ acquire determinant `−1` around the
+nontrivial loop. But when the vacuum-aligned charge operator acts on the 16
+and leaves the 27 neutral, keeping those 18 modes requires including 30 more.
+The resulting 48-mode bundle is orientable: the protected sign is gone.
+Projecting onto the neutral vacuum instead still allows the loop to contract
+through complex projectors.
+
+We stopped **before normalization** because the proposed dynamics did not
+select the transition whose phase we wanted to divide by 432. This rules out
+that argument, not every possible action. The algebraic results stand; the
+predictions remain frozen. Reopen the derivation if an independent physical
+principle explains how the transition survives charge and why the full carrier
+sets its normalization. Another way to assemble the same number is not enough.
 
 ## What is PROVED (durable, machine-verified, decoupled from physics)
 

@@ -11,6 +11,8 @@ import sys
 ROOT = Path(__file__).resolve().parent
 PROBES = (
     "action_go_no_go.py",
+    "half_turn_carrier_test.py",
+    "real_sector_charge.py",
     "holonomy_distance_observable.py",
     "holonomy_geodesic_action.py",
     "moment_map_orbit_quantization.py",
